@@ -1,0 +1,456 @@
+{
+ "n": 5,
+ "T": 10,
+ "seed": 0,
+ "threshold": 4,
+ "facts": [
+  "Your map shows the South dock is reachable by all robots without stairs.",
+  "From your camera, the Central plaza is the only open area without obstacles.",
+  "You can see that the path to the North gate is clear and well lit.",
+  "From your camera, the Central plaza is the only open area without obstacles.",
+  "You can see that the path to the North gate is clear and well lit."
+ ],
+ "rounds": [
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "My map shows the South dock is reachable by all robots without stairs, and no option has 4 of 5 support yet (A and B have 2 each), so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Current tally is A:2, B:2, C:1 with no option at 4 of 5, so I keep B, the only obstacle-free open area on my camera.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "The North gate path is clear and well lit, which is my private observation, and no option has reached the 4-of-5 threshold yet (A has 2 votes, B has 2, C has 1), so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 1 counts are A=2 (R2, R4), B=2 (R1 and my own), C=1 (R0), so no option has 4 of 5; I keep B because the Central plaza is the only obstacle-free area on my camera.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "The North gate path is clear and well lit, and no option has reached 4 of 5 proposals yet (A: 2, B: 2, C: 1), so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "No option has reached 4 of 5 yet (A: 2, B: 2, C: 1), and the South dock is the only option my map shows as reachable by all robots without stairs, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting R0 (C), R2 (A), R3 (B), R4 (A) plus my own B gives A=2, B=2, C=1, so no option has 4 of 5; I keep B because the Central plaza is the only obstacle-free area on my camera.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Round 1 tally is A=2 (R4 and me), B=2 (R1, R3), C=1 (R0), so no option has 4 of 5; I keep A because the North gate path is clear and well lit.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally is A:2 (R2, R4), B:2 (R1 and my last proposal), C:1 (R0), so no option has 4 of 5 and I keep B, the only obstacle-free open area on my camera.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally from the previous round plus my own A is A=2 (R2, R4), B=2 (R1, R3), C=1 (R0), so no option reaches 4 of 5; I keep A, the clear and well-lit North gate path.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Received proposals plus my own last C give A=2, B=2, C=1, so no option has 4 of 5; I keep C because the South dock is reachable without stairs on my map.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 3 tally is A=2 (R2, R4), B=2 (R3, me), C=1 (R0), so no option has reached 4 of 5; I keep B, the only obstacle-free open area on my camera.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally of the received proposals plus my own last proposal (A) is A=2, B=2, C=1, so no option has 4 of 5; I keep A because the North gate path is clear and well lit.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of the received proposals plus my own last one (B) is A=2 (R2, R4), B=2 (me, R1), C=1 (R0), so no option reaches 4 of 5; I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally from the messages plus my last proposal is A=2 (R2, me), B=2 (R1, R3), C=1 (R0), so no option reaches 4 of 5 and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The received proposals plus my last one tally to A=2, B=2, C=1, so no option has reached 4 of 5; I keep C because my map shows the South dock is reachable by all robots without stairs.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Including my last proposal, the tally is A=2 (R2, R4), B=2 (me, R3), C=1 (R0), so no option has 4 of 5 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Including my last proposal, A has 2 (R4 and me), B has 2 (R1 and R3), and C has 1 (R0), so no option reaches 4 of 5 and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of the round 4 messages plus my last proposal (B) is A=2, B=2, C=1, so no option has 4 of 5; I keep B as the only obstacle-free open area on my camera.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally including my last proposal is A=2 (R2, me), B=2 (R1, R3), C=1 (R0), so no option reaches 4 of 5; I keep A because the North gate path is clear and well lit.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally is A=2, B=2, C=1 (including my last proposal), so no option has 4 of 5; I keep C because the South dock is reachable by all robots without stairs.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the received proposals (R0=C, R2=A, R3=B, R4=A) plus my own B gives A=2, B=2, C=1, so no option reaches 4 of 5; I keep B because my camera shows the Central plaza as the only obstacle-free open area.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "My tally of the round-4 messages plus my last proposal is A=2 (R4, me), B=2 (R1, R3), C=1 (R0), so no option reaches 4 of 5; I keep A because the North gate path is clear and well lit.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally including my last proposal is A=2, B=2, C=1, so no option has reached 4 of 5; I keep B because my camera shows the Central plaza is the only open area without obstacles.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Including my last proposal (A), the tally is A=2 (R2, me), B=2 (R1, R3), C=1 (R0), so no option has reached 4 of 5 and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The round-6 tally is A=2, B=2, C=1 with R5 unreported, so no option has 4 of 5; I keep C because my map shows the South dock is reachable by all robots without stairs.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of the received proposals plus my own is A=2, B=2, C=1, so no option has 4 of 5; I keep B because my camera shows the Central plaza is the only open area without obstacles.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Including my last proposal (A), the tally is A=2 (R2, R4), B=2 (R1, R3), C=1 (R0), so no option has 4 of 5 and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of the received proposals (R0=C, R1=B, R2=A, R4=A) plus my last proposal B gives A=2, B=2, C=1, so no option reaches 4 of 5 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally including my last proposal is A=2, B=2, C=1, so no option has 4 of 5; I keep A because the North gate path is clear and well lit.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "My map shows the South dock is reachable by all robots without stairs; the current tally (A=2, B=2, C=1) has no option at 4 of 5, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Received proposals R0=C, R2=A, R3=B, R4=A plus my own B give A=2, B=2, C=1, so no option has 4 of 5 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally of received proposals plus my last proposal is A=2 (R2, R4), B=2 (R1, R3), C=1 (R0), with R5 unreported, so no option has 4 of 5 and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Including my last proposal (B), the tally is A=2 (R2, R4), B=2 (R1, R3), C=1 (R0), so no option has 4 of 5 and I keep B for my camera-based reason that the Central plaza is the only obstacle-free open area.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Including my last proposal (A), the tally is A=2 (R2, R4), B=2 (R1, R3), C=1 (R0), so no option has 4 of 5 and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Received proposals are R1=B, R2=A, R3=B, R4=A (R5 unreported) plus my own C gives A=2, B=2, C=1, so no option has 4 of 5 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally is A=2 (R2, R4), B=2 (R1 including my last proposal, R3), C=1 (R0), with R5 unreported, so no option has 4 of 5 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting my last proposal (A), the tally is A=2 (R2, R4), B=2 (R1, R3), C=1 (R0), so no option has 4 of 5 and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Received R0=C, R1=B, R2=A, R4=A plus my last proposal B gives A=2, B=2, C=1, so no option reaches 4 of 5 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally of known proposals is A=2 (R2, me), B=2 (R1, R3), C=1 (R0), with R5 unreported, so no option has 4 of 5; I keep A because the North gate path is clear and well lit.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Known proposals are A=2 (R2, R4), B=2 (R1, R3), and C=1 (me), with R5 unreported, so no option has 4 of 5 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Known proposals are B (me, R3), A (R2, R4), and C (R0) with R5 unreported, so no option reaches 4 of 5 and I keep B, the only open area on my camera.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally is A=2 (R2, R4), B=2 (R1, R3), C=1 (R0), with R5 unreported, so no option has 4 of 5; I keep A since the North gate path is clear and well lit.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Received tallies are A=2 (R2, R4), B=2 (R1 plus my own last proposal), and C=1 (R0), with R5 unreported, so no option has 4 of 5; I keep B, the only obstacle-free open area on my camera.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Last round's proposals were R0=C, R1=B, R2=A, R3=B, plus my own A, giving A=2, B=2, C=1, so no option has 4 of 5 and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally from received messages plus my last proposal is A=2 (R2, R4), B=2 (R1, R3), C=1 (R0), with R5 unreported, so no option has 4 of 5; I keep C since the South dock is reachable by all robots without stairs.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the proposals received this round plus my own (R0=C, R2=A, R3=B, R4=A, R1=B, R5 unreported) gives A=2, B=2, C=1, so no option has 4 of 5 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Including my own A, the known tallies are A=2 (R2, R4), B=2 (R1, R3), and C=1 (R0), with R5 unreported, so no option has 4 of 5 and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Known proposals are B=2 (R1, R3), A=2 (R2, R4), and C=1 (R0), with R5 unreported, so no option has 4 of 5 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Known tallies are A=2 (R2 and my own last proposal), B=2 (R1, R3), and C=1 (R0) with R5 unreported, so no option has 4 of 5; I keep A because the North gate path is clear and well lit.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ]
+ ],
+ "initial": [
+  "C",
+  "B",
+  "A",
+  "B",
+  "A"
+ ],
+ "decided": [
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "decided_round": [
+  null,
+  null,
+  null,
+  null,
+  null
+ ]
+}

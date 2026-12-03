@@ -1,0 +1,132 @@
+{
+ "n": 3,
+ "T": 4,
+ "seed": 0,
+ "threshold": 2,
+ "facts": [
+  "The North gate is the closest point to your current position.",
+  "Your map shows the South dock is reachable by all robots without stairs.",
+  "From your camera, the Central plaza is the only open area without obstacles."
+ ],
+ "rounds": [
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "No option has 2 of 3 supporters yet (A from me, C from R1, B from R2), and A is the closest point to my position, so I keep it.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The South dock is the only option my map shows as reachable by all robots without stairs, and no two of the three proposals (C, A, B) match yet, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 1 gives A, C, and my own B, with no option proposed by two robots, and B is the only open area without obstacles on my camera.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Round 2 messages give C (R1) and B (R2) with my own last proposal A, so no option has two matching proposals; I keep A since it is closest to me.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "No option has two supporters yet (C from me, A from R0, B from R2), and my map shows C is reachable by all robots without stairs, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Proposals are A (R0), C (R1), and my last B, so no option has 2 supporters yet; I keep B as the only open area on my camera.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "No option has two supporters yet (A from me, C from R1, B from R2), so I keep A, my closest option.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "No option has two matching proposals (A from R0, B from R2, and my own last proposal C from Round 2), and C is the only option my map shows reachable by all robots without stairs.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 3 messages give A (R0) and C (R1), and my last proposal was B, so no option has two supporters; I keep B because my camera shows it is the only open area without obstacles.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "No option has two supporters (A from me, B from R2, C from R1), so I keep A, the closest gate by my own information.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "No option has two supporters yet (C from my last proposal, A from R0, B from R2), and South dock is reachable by all robots without stairs, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 4 shows A (R0), C (R1), and my own B, so no option has two supporters yet and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ]
+ ],
+ "initial": [
+  "A",
+  "C",
+  "B"
+ ],
+ "decided": [
+  null,
+  null,
+  null
+ ],
+ "decided_round": [
+  null,
+  null,
+  null
+ ]
+}

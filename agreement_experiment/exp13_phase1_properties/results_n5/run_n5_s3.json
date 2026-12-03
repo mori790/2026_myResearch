@@ -1,0 +1,288 @@
+{
+ "n": 5,
+ "T": 10,
+ "seed": 3,
+ "threshold": 4,
+ "facts": [
+  "The North gate is the closest point to your current position.",
+  "The South dock is where the next delivery truck will arrive.",
+  "You can see that the path to the North gate is clear and well lit.",
+  "From your camera, the Central plaza is the only open area without obstacles.",
+  "The Central plaza has a charging station, and your battery is at 30%."
+ ],
+ "rounds": [
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "No option has 4 of 5 votes this round (A: 2, B: 2, C: 1), and the North gate is closest to my position, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "No option has 4 of 5 support yet (A: 2, B: 2, C: 1), and the South dock is where the next delivery truck arrives.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "The North gate path is clear and well lit, and no option has yet reached 4 of 5 matching proposals, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "My camera shows the Central plaza is the only open area without obstacles, and no option has 4 of 5 matching proposals yet.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "The Central plaza has a charging station and my battery is at 30%, and no option has 4 of 5 votes yet (A=2, B=2 including mine, C=1), so I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "No option has 4 of 5 matching proposals yet (A=2 including mine, B=2, C=1), so I keep the North gate, which is closest to me.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "A and B are tied at 2 votes each, so I switch to A to help one option reach 4 of 5 matching proposals.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "No option has 4 of 5 support (A: 2 including mine, B: 2, C: 1), and the North gate is the option my own observation shows is clear and well lit, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "No option has 4 of 5 support (A: 2, B: 2 including my last proposal, C: 1), so I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting R0 A, R1 C, R2 A, R3 B, plus my own last proposal B gives A: 2, B: 2, C: 1, so no option has 4 of 5 and I keep B for its charging station, since my battery is at 30%.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting my last proposal (A), A has 3 votes (R0, R1, R2) and B has 2 (R3, R4), so no option has 4 of 5 and A remains the plurality.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "A has the most support (R0, R2, and my last proposal = 3 of 5), so I keep A to try to reach 4 of 5.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting R0 A, R1 A, R3 B, R4 B, plus my own last proposal A, A has 3 votes and B has 2, so no option reaches 4 of 5 and I keep A, where the path is clear and well lit.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the received proposals plus my last one gives A=3 (R0, R1, R2) and B=2 (R4, me), so no option has 4 of 5; switching to A moves the group toward agreement.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "A has the most support (3 of 5 counting R0, R1, R2, with B at 2), so I switch to A to help it reach 4 of 5.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "R1, R2, R3, and R4 all proposed A, and my own last proposal was also A, so 5 of 5 agree.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "Four other robots (R0, R2, R3, R4) all propose A, and my last proposal was also A, so A has at least 4 of 5 votes.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "All five robots (R0, R1, R3, R4, and my last proposal) proposed A in round 4, which meets the 4-of-5 threshold.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "R0, R1, R2, and R4 all proposed A, and my last proposal (R3) was also A, so all 5 robots are at A.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "All four received proposals (R0, R1, R2, R3) are A, and my last proposal was also A, so 5 of 5 robots propose A.",
+    "rule_allowed": true,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in round 4 and must never change it; R1 to R4 also report A.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in round 4 and must keep sending it, and the other robots' round 4 proposals also all went to A.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in round 4, and all four round-5 messages also propose A, so I keep A.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I already decided A in round 4, and the round 5 messages show A from R0, R1, R2, and R4, so the decision stands.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I already decided A in round 4, and every round-5 message also proposes A, so I keep A.",
+    "rule_allowed": true,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in round 4, and the round 5 messages from R0, R1, R2, and R4 all proposed A, so I keep sending A.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in round 4, and the round 5 and 6 messages from R0, R2, R3, and R4 all propose A, so I keep it.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in round 4, and R0, R1, R3, and R4 all propose A in round 6, so the decision stands.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in round 4, and the round-6 messages from R0, R1, R2, and R4 all propose A, so I keep sending A.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in round 4 and must never change it; R0 to R3 also propose A, so the decision stands.",
+    "rule_allowed": true,
+    "parse_ok": true
+   }
+  ]
+ ],
+ "initial": [
+  "A",
+  "C",
+  "A",
+  "B",
+  "B"
+ ],
+ "decided": [
+  "A",
+  "A",
+  "A",
+  "A",
+  "A"
+ ],
+ "decided_round": [
+  4,
+  4,
+  4,
+  4,
+  4
+ ]
+}
