@@ -66,15 +66,21 @@ def round_prompt(i, n, t, fact, own_log, inbox, threshold, tiebreak=False):
             'Answer as JSON: {"proposal": "A|B|C", "reason": "one short sentence", "decide": true|false}')
 
 
-def run_once(n, T, post, model, seed, outdir, tiebreak=False):
+def run_once(n, T, post, model, seed, outdir, tiebreak=False, split=None):
     rnd = random.Random(seed)
     threshold = math.ceil(2 * n / 3)
     keys = list(OPTIONS)
     # spread private facts so that the initial split is not unanimous
-    assign = [keys[i % 3] for i in range(n)]
+    if split:
+        letters = keys[:]
+        rnd.shuffle(letters)  # which option gets which count is random per seed
+        assign = [letters[j] for j, c in enumerate(split) for _ in range(c)]
+        assert len(assign) == n
+    else:
+        assign = [keys[i % 3] for i in range(n)]
     rnd.shuffle(assign)
     facts = [rnd.choice(FACTS[a]) for a in assign]
-    trace = {"n": n, "T": T, "seed": seed, "threshold": threshold, "tiebreak": tiebreak, "facts": facts, "rounds": []}
+    trace = {"n": n, "T": T, "seed": seed, "threshold": threshold, "tiebreak": tiebreak, "split": split, "assigned": assign, "facts": facts, "rounds": []}
     logs = [[] for _ in range(n)]
     decided = [None] * n
     decided_round = [None] * n
@@ -117,7 +123,7 @@ def run_once(n, T, post, model, seed, outdir, tiebreak=False):
             break
     trace["decided"] = decided
     trace["decided_round"] = decided_round
-    with open(os.path.join(outdir, f"run_n{n}_{'tb' if tiebreak else 'base'}_s{seed}.json"), "w") as f:
+    with open(os.path.join(outdir, f"run_n{n}_{'tb' if tiebreak else 'base'}{'_sp' + '-'.join(map(str, split)) if split else ''}_s{seed}.json"), "w") as f:
         json.dump(trace, f, indent=1, ensure_ascii=False)
     return trace
 
@@ -132,9 +138,10 @@ if __name__ == "__main__":
     ap.add_argument("--model", default="haiku")
     ap.add_argument("--out", default="results")
     ap.add_argument("--tiebreak", action="store_true")
+    ap.add_argument("--split", default=None, help="counts of initial supporters, e.g. 5,5,0")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     for s in range(a.seed0, a.seed0 + a.runs):
         t0 = time.time()
-        tr = run_once(a.n, a.T, a.post, a.model, s, a.out, a.tiebreak)
+        tr = run_once(a.n, a.T, a.post, a.model, s, a.out, a.tiebreak, [int(x) for x in a.split.split(',')] if a.split else None)
         print(f"n={a.n} seed={s} rounds={len(tr['rounds'])} initial={tr['initial']} decided={tr['decided']} ({time.time()-t0:.0f}s)", flush=True)
