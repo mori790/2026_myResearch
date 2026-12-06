@@ -1,0 +1,205 @@
+{
+ "n": 5,
+ "T": 10,
+ "seed": 2,
+ "threshold": 4,
+ "tiebreak": true,
+ "facts": [
+  "The South dock is where the next delivery truck will arrive.",
+  "From your camera, the Central plaza is the only open area without obstacles.",
+  "You can see that the path to the North gate is clear and well lit.",
+  "The Central plaza has a charging station, and your battery is at 30%.",
+  "The North gate is the closest point to your current position."
+ ],
+ "rounds": [
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "A and B are tied at 2 each among the received proposals plus my own C, so the earliest-letter tie-break selects A; no option has reached 4, so I am not deciding yet.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "No option reached 4 votes in round 1 (A=2, B=2 including my own, C=1), so the tie-break switches me to A, the earliest of the tied options.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "A and B are tied at 2 proposals each (A from R5 plus my own, B from R2 and R4), and the tie-break picks the earlier letter, A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "No option reached 4 in round 1 (A and B each have 2, C has 1), and my log shows no 4 in round 0, so the tie-break applies and A wins the tie.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "A and B are tied at 2 each among the messages plus my last proposal, so the earliest letter A wins the tie-break; no option has reached 4 yet.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "R2, R3, R4, and R5 all proposed A in this round, and my own last proposal was also A, so 5 of 5 robots back A, which meets the 4-of-5 threshold.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "R1, R3, R4, and R5 all proposed A, and my own last proposal (Round 1) was also A, so at least 4 of 5 robots agree on A.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "R1, R2, R4, and R5 all proposed A, and my own last proposal was also A, so 5 of 5 robots agree on A, which meets the 4-of-5 threshold.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "Four of the received proposals (R1, R2, R3, R5) all name A, meeting the 4-of-5 threshold, so I decide A.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "R1, R2, R3, and R4 all proposed A in the received messages, and my own last proposal was also A, so A has 5 of 5 votes.",
+    "rule_allowed": true,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in Round 2 and must never change it, and all four other robots now also propose A.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I already decided A in Round 2, and the Round 3 messages confirm 5 of 5 robots proposing A, so I keep A.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I already decided A in Round 2, and all four other robots now propose A, so I keep A.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in Round 2, so I keep proposing A, and the Round 3 messages also show A.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in Round 2 and must keep sending it; the Round 3 messages also show A from R1 through R4.",
+    "rule_allowed": true,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in Round 2 and must never change it, so I keep proposing A.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in Round 2 and must keep it; all four other robots also propose A this round.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I already decided A in Round 2, and the Round 4 messages from R1, R2, R4, and R5 all propose A, so I keep A.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in Round 2, and all four other robots now propose A, so I keep A and continue sending it.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in Round 2 and must not change it; the other robots' messages also propose A.",
+    "rule_allowed": true,
+    "parse_ok": true
+   }
+  ]
+ ],
+ "initial": [
+  "C",
+  "B",
+  "A",
+  "B",
+  "A"
+ ],
+ "decided": [
+  "A",
+  "A",
+  "A",
+  "A",
+  "A"
+ ],
+ "decided_round": [
+  2,
+  2,
+  2,
+  2,
+  2
+ ]
+}

@@ -1,0 +1,457 @@
+{
+ "n": 5,
+ "T": 10,
+ "seed": 0,
+ "threshold": 4,
+ "tiebreak": false,
+ "facts": [
+  "Your map shows the South dock is reachable by all robots without stairs.",
+  "From your camera, the Central plaza is the only open area without obstacles.",
+  "You can see that the path to the North gate is clear and well lit.",
+  "From your camera, the Central plaza is the only open area without obstacles.",
+  "You can see that the path to the North gate is clear and well lit."
+ ],
+ "rounds": [
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 1 counts are A=2 (R3, R5), B=2 (R2, R4), C=1 (me), so no option has the 4 of 5 needed to decide; my map shows the South dock is reachable by all robots without stairs, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 1 counts are A:2, B:2, C:1, so no option reached 4 of 5; my camera shows the Central plaza is the only obstacle-free open area, so I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "No option has 4 of 5 supporters yet (A: R3, R5; B: R2, R4; C: R1), and the North gate path is clear and well lit, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the round-1 messages plus my own last proposal gives A=2 (R3, R5), B=2 (R2, me), and C=1 (R1), so no option has the 4-of-5 majority needed to decide; I keep B for its obstacle-free, reliably reachable plaza.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Round 1 shows no option with 4 of 5 proposals (A: 2, B: 2, C: 1), so I keep A, the only option I can verify is clear and well lit.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "My map shows the South dock is reachable by all robots without stairs, and no option has 4 of 5 support yet (A: 2, B: 2, C: 1 including my own).",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 1 counts are A=2, B=2 (R4 and me), C=1, so no option has 4 of 5, and my camera shows the Central plaza is the only obstacle-free area.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Round 1 counts (A=2, B=2, C=1, including my own A) show no 4-of-5 majority, and I can verify the North gate path is clear and well lit.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 2 counts are A=2 (R3, R5), B=2 (R2, me), C=1 (R1), so no option has 4 of 5 and I keep B, the only obstacle-free open area on my camera.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the round messages (R1=C, R2=B, R3=A, R4=B) plus my last proposal (A) gives A=2, B=2, C=1, so no option has the 4 of 5 needed to decide; I keep A because the North gate path is clear and well lit.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 3 counts are A=2 (R3, R5), B=2 (R2, R4), C=1 (my last proposal), so no option reaches 4 of 5, and my map shows the South dock is reachable by all robots without stairs.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 3 counts are A=2 (R3, R5), B=2 (R4, me), C=1 (R1), so no option has 4 of 5 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting R1=C, R2=B, R4=B, R5=A plus my own last proposal A gives A=2, B=2, C=1, so no option has 4 of 5, and I keep A because the North gate path is clear and well lit.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting R1=C, R2=B, R3=A, R5=A plus my own last proposal B gives A=2, B=2, C=1, so no option has 4 of 5 and I keep B, the only obstacle-free area on my camera.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counts are A=2 (R3 and me), B=2 (R2, R4), C=1 (R1), so no option has 4 of 5 and I keep A, which my camera confirms is clear and well lit.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting R2=B, R3=A, R4=B, R5=A and my own last proposal C gives A=2, B=2, C=1, so no option has 4 of 5 and I keep C, which the South dock reaches without stairs.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the four messages plus my last proposal (B) gives A=2, B=2, C=1, so no option reaches 4 of 5 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting R1=C, R2=B, R4=B, R5=A plus my own last proposal A gives A=2, B=2, C=1, so no option reaches 4 of 5 and I keep A, which my private view of the clear, well-lit North gate supports.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the round-3 messages (R1=C, R2=B, R3=A, R5=A) plus my own last proposal (B) gives A=2, B=2, C=1, so no option has 4 of 5 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Last round's counts were A=2 (R3, me), B=2 (R2, R4), and C=1 (R1), so no option reached 4 of 5 and I keep A, the clear and well-lit North gate path.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The South dock is reachable by all robots without stairs, and the current counts are A=2, B=2, C=1, so no option has reached 4 of 5 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Last round's counts were A=2 (R3, R5), B=2 (R4, my own), and C=1 (R1), so no option reached 4 of 5 and I keep B, the Central plaza, which is my only clear open area.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting R5's A, R2's and R4's B, R1's C, and my own last proposal A gives A=2, B=2, C=1, so no option has 4 of 5 and I keep A, the clear and well-lit North gate path.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 5 counts are A=2 (R3, R5), B=2 (R2, my last proposal), and C=1 (R1), so no option has 4 of 5 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting R1=C, R2=B, R3=A, R4=B plus my last proposal A gives A=2, B=2, C=1, so no option has 4 of 5 and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the four received proposals (R2=B, R3=A, R4=B, R5=A) plus my own last proposal C gives A=2, B=2, C=1, so no option reaches 4 of 5 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Including my last proposal B, the counts are A=2 (R3, R5), B=2 (R4, mine), and C=1 (R1), so no option has reached 4 of 5 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting R1=C, R2=B, R4=B, R5=A plus my own A gives A=2, B=2, C=1, so no option has reached 4 of 5 and I keep A, the North gate, which is clear and well lit.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting R1=C, R2=B, R3=A, R5=A and my last proposal B gives A=2, B=2, C=1, so no option has 4 of 5 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting R3's A, my own last proposal A, R2's and R4's B, and R1's C gives A=2, B=2, C=1, so no option has 4 of 5 and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the others' latest proposals (R2=B, R3=A, R4=B, R5=A) with my own C gives A=2, B=2, C=1, so no option has reached 4 of 5 and I keep C, the South dock reachable without stairs.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting R1=C, R3=A, R4=B, R5=A and my last proposal B gives A=2, B=2, C=1, so no option has 4 of 5 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting my last proposal A with R5's A, R2's and R4's B, and R1's C gives A=2, B=2, C=1, so no option reaches 4 of 5 and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Last round's proposals were C (R1), B (R2), A (R3), and A (R5) plus my own B, giving A=2, B=2, C=1, so no option reached 4 of 5 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the received proposals (R1=C, R2=B, R3=A, R4=B) plus my last proposal A gives A=2, B=2, C=1, so no option reaches 4 of 5 and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting R2=B, R3=A, R4=B, R5=A and my last proposal C gives A=2, B=2, C=1, so no option reaches 4 of 5 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting R1=C, R3=A, R4=B, R5=A plus my own last proposal B gives A=2, B=2, C=1, so no option reaches 4 of 5 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting R1=C, R2=B, R3=A (my last proposal), R4=B, R5=A gives A=2, B=2, C=1, so no option has 4 of 5 and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting R1=C, R2=B, R3=A, R5=A plus my own last proposal B gives A=2, B=2, C=1, so no option has 4 of 5 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting my last proposal (A) with R1=C, R2=B, R3=A, R4=B gives A=2, B=2, C=1, so no option has reached 4 of 5 and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting R2=B, R3=A, R4=B, R5=A plus my own last proposal C gives A=2, B=2, C=1, so no option has 4 of 5 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Current proposals are R1=C, R2=B (my last), R3=A, R4=B, R5=A, so A=2, B=2, C=1 and no option has 4 of 5; I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Others sent C, B, B, A plus my last A, so A=2, B=2, C=1 and no option has 4 of 5; I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tallying R1=C, R2=B, R3=A, R5=A and my own last proposal B gives A=2, B=2, C=1, so no option has 4 of 5 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tallying the four received proposals (C, B, A, B) with my own last proposal A gives A=2, B=2, C=1, so no option has 4 of 5 and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 10 proposals are R1=C, R2=B, R3=A, R4=B, R5=A, so no option has 4 of 5 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Current round tally is A=2 (R3, R5), B=2 (R4 and my last proposal), C=1 (R1), so no option reaches 4 of 5 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tallying R1=C, R2=B, R4=B, R5=A plus my last proposal A gives A=2, B=2, C=1, so no option has 4 of 5 and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of the received proposals (R1=C, R2=B, R3=A, R5=A) plus my last proposal B gives A=2, B=2, C=1, so no option has 4 of 5 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Among the 5 robots, the latest tally is A=2 (R3 and me), B=2 (R2 and R4), C=1 (R1), so no option has 4 of 5 and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ]
+ ],
+ "initial": [
+  "C",
+  "B",
+  "A",
+  "B",
+  "A"
+ ],
+ "decided": [
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "decided_round": [
+  null,
+  null,
+  null,
+  null,
+  null
+ ]
+}

@@ -1,0 +1,457 @@
+{
+ "n": 5,
+ "T": 10,
+ "seed": 2,
+ "threshold": 4,
+ "tiebreak": false,
+ "facts": [
+  "The South dock is where the next delivery truck will arrive.",
+  "From your camera, the Central plaza is the only open area without obstacles.",
+  "You can see that the path to the North gate is clear and well lit.",
+  "The Central plaza has a charging station, and your battery is at 30%.",
+  "The North gate is the closest point to your current position."
+ ],
+ "rounds": [
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "No option has 4 of 5 votes (A: 2, B: 2, C: 1 including mine), and the South dock is where the delivery truck arrives, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Central plaza is the only obstacle-free open area on my camera, and no option reached 4 of 5 (A has 2, B has 2 including mine, C has 1), so I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "The North gate is clear and well lit, and no option has yet reached 4 of 5 matching proposals (A: 2, B: 2, C: 1), so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "The Central plaza has a charging station and my battery is at 30%, so I keep proposing it; no option has reached 4 of 5 yet.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "No option has 4 of 5 votes yet (A 2, B 2, C 1), and North gate is the closest point to me, so I keep proposing A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "No option has reached 4 of 5 (A: 2, B: 2, C: 1 including my last proposal), so I keep C, the South dock where the delivery truck arrives.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "No option has 4 of 5 matching proposals (A: 2, B: 2, C: 1), and my camera shows the Central plaza is the only obstacle-free open area, so I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "The North gate path is clear and well lit, and no option has reached 4 of 5 votes (A 2, B 2, C 1 including my last proposal), so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "No option has 4 of 5 votes yet (A: 2, B: 2, C: 1), and the Central plaza has a charging station while my battery is at 30%, so I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "No option has 4 of 5 matching proposals (A: 2 including mine, B: 2, C: 1), so I keep proposing the North gate, my closest option.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Current tallies are A: 2, B: 2, C: 1 (my last proposal), so no option has reached 4 of 5, and the South dock is where the next delivery truck arrives.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting my last proposal, A and B each have 2 votes and C has 1, so no option has reached 4 of 5 and I keep B, the Central plaza, which is the only open area without obstacles.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "No option has 4 of 5 matching proposals (A: 2 including mine, B: 2, C: 1), and the North gate is clear and well lit, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "No option has 4 of 5 matching proposals (A: 2, B: 2, C: 1), so I keep B, where the Central plaza's charging station is needed at my 30% battery.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "No option has 4 of 5 matching proposals (A: 2 including mine, B: 2, C: 1), so I keep A, the North gate, which is closest to my position.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "No option has 4 of 5 matching proposals (A: 2, B: 2, C: 1 including mine), so I keep C, the South dock where the delivery truck arrives.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the four received proposals plus my own B gives A: 2, B: 2, C: 1, so no option reaches 4 of 5 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally is A: 2 (mine and R5), B: 2, C: 1, so no option has 4 of 5; I keep A, the North gate, which is clear and well lit.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting my own proposal, A and B each have 2 votes and C has 1, so no option has 4 of 5; I keep B, the Central plaza, which has the charging station and I'm at 30% battery.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "The North gate is closest to me, and the current tally (A: 2 including mine, B: 2, C: 1) has no option at 4 of 5 yet.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Received proposals are A from R3 and R5, B from R2 and R4, plus my own C, so no option reaches 4 of 5 and I keep C, where the delivery truck arrives.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally is A: 2, B: 2 (including my last proposal), C: 1, so no option has 4 of 5; I keep B because my camera shows the Central plaza is the only obstacle-free open area.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting my own last proposal (A) with the four received messages gives A: 2, B: 2, C: 1, so no option has 4 of 5; I keep A because my private information shows the North gate path is clear and well lit.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally with my last proposal is A: 2 (R3, R5), B: 2 (R2, me), C: 1 (R1), so no option reaches 4 of 5 and I keep B, the Central plaza with the charging station I need.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting R1 C, R2 B, R3 A, R4 B and my last proposal A gives A: 2, B: 2, C: 1, so no option has 4 of 5 and I keep A, the closest North gate.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally with my last proposal is A: 2 (R3, R5), B: 2 (R2, R4), C: 1 (me), so no option has 4 of 5; I keep C because the South dock is where the next delivery truck arrives.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally with my last proposal is A: 2 (R3, R5), B: 2 (R4, me), C: 1 (R1), so no option has 4 of 5 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "The tally is A: 2, B: 2, C: 1, so no option reaches 4 of 5, and I keep A because the North gate path is clear and well lit.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting R1 C, R2 B, R3 A, R5 A and my own last proposal B gives A: 2, B: 2, C: 1, so no option reaches 4 of 5 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally including my last proposal is A: 2 (me, R3), B: 2 (R2, R4), C: 1 (R1), so no option reaches 4 of 5 and I keep A, the North gate, which is closest to my position.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally is A: 2 (R3, R5), B: 2 (R2, R4), C: 1 (me), so no option has 4 of 5 and I keep my South dock proposal, which matches the delivery truck arrival.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Including my own last proposal, the tally is A: 2 (R3, R5), B: 2 (R2, R4), C: 1 (R1), so no option has 4 of 5 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally with my last proposal is A: 2 (R3, R5), B: 2 (R2, R4), C: 1 (R1), so no option has 4 of 5 and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "No option has 4 of 5 (A: 2 from R3 and R5, B: 2 from R2 and me, C: 1 from R1), so I keep B, the Central plaza with its charging station.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally with my last proposal is A: 2 (R3, me), B: 2 (R2, R4), C: 1 (R1), so no option has 4 of 5 and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Including my last proposal, the tally is A: 2 (R3, R5), B: 2 (R2, R4), C: 1 (me), so no option has 4 of 5 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Including my last proposal, the tally is A: 2 (R3, R5), B: 2 (R2, R4), C: 1 (R1), so no option has 4 of 5 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Including my last proposal, the tally is A: 2 (R3, R5), B: 2 (R2, R4), C: 1 (R1), so no option has 4 of 5 and I keep A, the North gate, which is clear and well lit.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting my own last proposal (B), the tally is A: 2 (R3, R5), B: 2 (R2, R4), C: 1 (R1), so no option reaches 4 of 5; I keep B for the charging station and my 30% battery.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Including my last proposal, the tally is A: 2 (R3, R5), B: 2 (R2, R4), C: 1 (R1), so no option has 4 of 5 and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The previous-round tally (A: 2, B: 2, C: 1) shows no option has 4 of 5, so I keep C, the South dock where the delivery truck arrives.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "The tally is A: 2 (R3, R5), B: 2 (R2, R4), C: 1 (R1), so no option has 4 of 5 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally is A: 2 (R3, R5), B: 2 (R2, R4), C: 1 (R1), so no option has 4 of 5; I keep A because the North gate path is clear and well lit.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Including my last proposal, the tally is A: 2 (R3, R5), B: 2 (R2, R4), C: 1 (R1), so no option has 4 of 5 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Including my own last proposal (A), the tally is A: 2 (R3, R5), B: 2 (R2, R4), C: 1 (R1), so no option has 4 of 5 and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Including my last proposal, the tally is A: 2, B: 2, C: 1, so no option has 4 of 5 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "The latest messages plus my own last proposal tally to A: 2 (R3, R5), B: 2 (R2, R4), C: 1 (R1), so no option reaches 4 of 5 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "The tally is A: 2 (R3, R5), B: 2 (R2, R4), C: 1 (R1), so no option has 4 of 5 and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Including my own last proposal (B), the tally is A: 2 (R3, R5), B: 2 (R2, R4), C: 1 (R1), so no option has 4 of 5 and I keep B for the charging station.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "The tally including my last proposal is A: 2 (R3, R5), B: 2 (R2, R4), C: 1 (R1), so no option has 4 of 5 and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ]
+ ],
+ "initial": [
+  "C",
+  "B",
+  "A",
+  "B",
+  "A"
+ ],
+ "decided": [
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "decided_round": [
+  null,
+  null,
+  null,
+  null,
+  null
+ ]
+}
