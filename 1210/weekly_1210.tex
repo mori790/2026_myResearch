@@ -32,11 +32,10 @@
 \begin{frame}{This Week at a Glance}
   \centering
   \begin{tikzpicture}[s/.style={box, text width=2.5cm, minimum height=1.4cm}]
-    \node[s] (a) {\textbf{Last meeting}\\concept talk feedback};
-    \node[s, right=0.3cm of a] (b) {\textbf{Define}\\Phase 1 properties};
-    \node[s, right=0.3cm of b] (c) {\textbf{Test}\\58 runs with\\5--10 agents};
-    \node[s, right=0.3cm of c] (d) {\textbf{Finding}\\safety held,\\termination failed};
-    \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
+    \node[s] (b) {\textbf{Define}\\Phase 1 properties};
+    \node[s, right=0.4cm of b] (c) {\textbf{Test}\\58 runs with\\5--10 agents};
+    \node[s, right=0.4cm of c] (d) {\textbf{Finding}\\safety held,\\termination failed};
+    \draw[arr] (b)--(c); \draw[arr] (c)--(d);
   \end{tikzpicture}
 
   \bigskip
@@ -45,27 +44,6 @@
 \end{frame}
 
 % =============================================================== 3
-\begin{frame}{Last Meeting: Feedback on the Concept Talk}
-  \small
-  \centering
-  \begin{tabular}{>{\raggedright\arraybackslash}p{6.0cm}>{\raggedright\arraybackslash}p{6.4cm}}
-    \toprule
-    Feedback & Status \\
-    \midrule
-    Cite published versions of papers & done (NeurIPS, TOSEM, Sci.\ Adv.) \\
-    Add access dates to non-paper sources & done \\
-    What are the other failure types in [1]? & answered (system design 44.2\%, verification 23.5\%) \\
-    Enforced: re-run agreement when outputs keep failing & idea kept for Phase 2 \\
-    Why not use only enforced? & needs evidence: \kw{this week's topic} \\
-    \bottomrule
-  \end{tabular}
-
-  \medskip
-  \raggedright
-  Decision: first define \kw{Agreement, Validity, Termination} for LLM agents, then test where they break
-  \refbox{[1] M. Cemri et al., ``Why Do Multi-Agent LLM Systems Fail?,'' in Proc.\ NeurIPS (Datasets and Benchmarks Track), 2025.}
-\end{frame}
-
 % =============================================================== 4
 \begin{frame}{Introduction: Agreement Properties Are Not Yet Defined for LLM Agents}
   \footnotesize
@@ -78,9 +56,9 @@
     \toprule
     Work & What it shows & Relation to this work \\
     \midrule
-    Berdoz et al.\ [2] & LLM agents often fail to \textbf{finish} agreement & we add formal properties and a decision event \\
-    De Marzo et al.\ [3] & LLM agents follow the majority & explains how our agents converge \\
-    Ben-Or [4] & random coin breaks ties & what our agents lack \\
+    Berdoz et al.\ [1] & LLM agents often fail to \textbf{finish} agreement & we add formal properties and a decision event \\
+    De Marzo et al.\ [2] & LLM agents follow the majority & explains how our agents converge \\
+    Ben-Or [3] & random coin breaks ties & what our agents lack \\
     \bottomrule
   \end{tabular}
 
@@ -88,9 +66,9 @@
   \raggedright
   \textbf{Motivation}: define the properties so they can be \textbf{measured}, then find where they break
   \refbox{%
-  [2] F. Berdoz et al., ``Can AI Agents Agree?,'' arXiv:2603.01213, 2026.\\
-  {}[3] G. De Marzo et al., ``AI Agents Can Coordinate via Majority-Following Beyond Human Scale,'' Science Advances 12(33), eaea6091, 2026.\\
-  {}[4] M. Ben-Or, ``Another Advantage of Free Choice: Completely Asynchronous Agreement Protocols,'' in Proc.\ ACM PODC, 1983.}
+  [1] F. Berdoz et al., ``Can AI Agents Agree?,'' arXiv:2603.01213, 2026.\\
+  {}[2] G. De Marzo et al., ``AI Agents Can Coordinate via Majority-Following Beyond Human Scale,'' Science Advances 12(33), eaea6091, 2026.\\
+  {}[3] M. Ben-Or, ``Another Advantage of Free Choice: Completely Asynchronous Agreement Protocols,'' in Proc.\ ACM PODC, 1983.}
 \end{frame}
 
 % =============================================================== 6
@@ -211,7 +189,7 @@
       \begin{itemize}\footnotesize
         \item With an advisory rule, failures are in \textbf{liveness}, not safety
         \item Agents add an unwritten ``follow the majority'' rule
-        \item This acts like a \textbf{biased coin}: strong with a clear majority, weak at a tie, where Ben-Or needs it most [4]
+        \item This acts like a \textbf{biased coin}: strong with a clear majority, weak at a tie, where Ben-Or needs it most [3]
       \end{itemize}
     \end{column}
     \begin{column}{0.48\textwidth}
@@ -223,7 +201,7 @@
       \end{itemize}
     \end{column}
   \end{columns}
-  \refbox{[4] M. Ben-Or, ``Another Advantage of Free Choice: Completely Asynchronous Agreement Protocols,'' in Proc.\ ACM PODC, 1983.}
+  \refbox{[3] M. Ben-Or, ``Another Advantage of Free Choice: Completely Asynchronous Agreement Protocols,'' in Proc.\ ACM PODC, 1983.}
 \end{frame}
 
 % =============================================================== 14
