@@ -1,0 +1,4 @@
+n=10 seed=3 rounds=10 initial=['B', 'C', 'A', 'A', 'A', 'B', 'B', 'C', 'C', 'A'] decided=[None, None, None, None, None, None, None, None, None, None] (180s)
+n=10 seed=4 rounds=10 initial=['C', 'C', 'A', 'B', 'A', 'A', 'C', 'B', 'B', 'A'] decided=[None, None, None, None, None, None, None, None, None, None] (179s)
+n=10 seed=5 rounds=10 initial=['C', 'A', 'B', 'A', 'C', 'B', 'A', 'C', 'B', 'A'] decided=[None, None, None, None, None, None, None, None, None, None] (137s)
+n=10 seed=6 rounds=5 initial=['C', 'C', 'A', 'B', 'A', 'C', 'A', 'B', 'B', 'A'] decided=['A', 'A', 'A', 'A', 'A', 'A', 'A', 'A', 'A', 'A'] (56s)
