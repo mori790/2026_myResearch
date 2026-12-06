@@ -1,0 +1,298 @@
+\documentclass[aspectratio=169,11pt,xcolor=table]{beamer}
+\usetheme{Madrid}
+\setbeamertemplate{navigation symbols}{}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{positioning,arrows.meta}
+
+\title[Phase 1 Properties]{Weekly Report: Defining and Testing\\Phase 1 Properties of LLM Agent Agreement}
+\author{Chiharu Tomimori}
+\institute{D\'efago Lab, Institute of Science Tokyo}
+\date{December 2026}
+
+\newcommand{\refbox}[1]{\vfill\begin{beamercolorbox}[wd=\textwidth,sep=3pt]{block body}\tiny #1\end{beamercolorbox}}
+\newcommand{\kw}[1]{\textbf{\textcolor{red!75!black}{#1}}}
+\tikzset{
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  ag/.style={circle, draw, fill=blue!10, minimum size=0.6cm, font=\scriptsize},
+  box/.style={draw, rounded corners, align=center, font=\footnotesize, minimum height=0.9cm},
+}
+
+\begin{document}
+
+% =============================================================== 1
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% =============================================================== 2
+\begin{frame}{This Week at a Glance}
+  \centering
+  \begin{tikzpicture}[s/.style={box, text width=2.5cm, minimum height=1.4cm}]
+    \node[s] (a) {\textbf{Last meeting}\\concept talk feedback};
+    \node[s, right=0.3cm of a] (b) {\textbf{Define}\\Phase 1 properties};
+    \node[s, right=0.3cm of b] (c) {\textbf{Test}\\58 runs with\\5--10 agents};
+    \node[s, right=0.3cm of c] (d) {\textbf{Finding}\\safety held,\\termination failed};
+    \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
+  \end{tikzpicture}
+
+  \bigskip
+  \raggedright
+  Focus this week: \kw{Phase 1 only} (agents reach agreement); Phase 2 (act) comes later
+\end{frame}
+
+% =============================================================== 3
+\begin{frame}{Last Meeting: Feedback on the Concept Talk}
+  \small
+  \centering
+  \begin{tabular}{>{\raggedright\arraybackslash}p{6.0cm}>{\raggedright\arraybackslash}p{6.4cm}}
+    \toprule
+    Feedback & Status \\
+    \midrule
+    Cite published versions of papers & done (NeurIPS, TOSEM, Sci.\ Adv.) \\
+    Add access dates to non-paper sources & done \\
+    What are the other failure types in [1]? & answered (system design 44.2\%, verification 23.5\%) \\
+    Enforced: re-run agreement when outputs keep failing & idea kept for Phase 2 \\
+    Why not use only enforced? & needs evidence: \kw{this week's topic} \\
+    \bottomrule
+  \end{tabular}
+
+  \medskip
+  \raggedright
+  Decision: first define \kw{Agreement, Validity, Termination} for LLM agents, then test where they break
+  \refbox{[1] M. Cemri et al., ``Why Do Multi-Agent LLM Systems Fail?,'' in Proc.\ NeurIPS (Datasets and Benchmarks Track), 2025.}
+\end{frame}
+
+% =============================================================== 4
+\begin{frame}{Introduction: Classical Properties Are Not Yet Defined for LLM Agents}
+  \small
+  \begin{itemize}
+    \item Classical consensus has three properties: \kw{Agreement}, \kw{Validity}, \kw{Termination}
+    \item LLM agent studies measure agreement only \textbf{operationally} [2]:
+      \begin{itemize}\footnotesize
+        \item ``valid consensus'' = all honest agents hold the same, initially proposed value
+        \item no formal decision event, no rule against changing a decided value
+      \end{itemize}
+    \item<2-> Most failures in [2] were \textbf{liveness} failures (no decision), not wrong values
+  \end{itemize}
+
+  \medskip
+  \uncover<3->{\textbf{Motivation}: define the properties so they can be \textbf{measured} for LLM agents, then find where they break}
+  \refbox{[2] F. Berdoz et al., ``Can AI Agents Agree?,'' arXiv:2603.01213, 2026.}
+\end{frame}
+
+% =============================================================== 5
+\begin{frame}{Related Work: Where Each Line of Work Stands}
+  \footnotesize
+  \centering
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{4.6cm}}
+    \toprule
+    Work & What it shows & Relation to this work \\
+    \midrule
+    Berdoz et al.\ [2] & LLM agents often fail to finish agreement & we add formal properties and a decision event \\
+    De Marzo et al.\ [3] & LLM agents follow the majority & explains how our agents converge \\
+    Ben-Or [4] & random coin breaks ties; terminates with probability 1 & what our agents lack \\
+    Team Rocket et al.\ [5] & sampling + majority, few peers each & candidate rule for many agents \\
+    \bottomrule
+  \end{tabular}
+  \refbox{%
+  [2] F. Berdoz et al., ``Can AI Agents Agree?,'' arXiv:2603.01213, 2026.\\
+  {}[3] G. De Marzo et al., ``AI Agents Can Coordinate via Majority-Following Beyond Human Scale,'' Science Advances 12(33), eaea6091, 2026.\\
+  {}[4] M. Ben-Or, ``Another Advantage of Free Choice: Completely Asynchronous Agreement Protocols,'' in Proc.\ ACM PODC, 1983.\\
+  {}[5] Team Rocket et al., ``Scalable and Probabilistic Leaderless BFT Consensus through Metastability,'' arXiv:1906.08936, 2019.}
+\end{frame}
+
+% =============================================================== 6
+\begin{frame}{Methods: System Model}
+  \begin{columns}[T]
+    \begin{column}{0.45\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \foreach \i/\a in {1/90, 2/18, 3/-54, 4/-126, 5/162}{
+          \node[ag] (n\i) at (\a:1.4) {R\i};
+        }
+        \foreach \i in {1,...,5}{ \foreach \j in {1,...,5}{ \ifnum\i<\j \draw[<->, thin, gray] (n\i)--(n\j); \fi } }
+        \node[draw, rounded corners, fill=yellow!15, font=\tiny, align=left] at (2.6,1.3) {own log:\\R1 proposed B\\R1 DECIDE B};
+        \draw[dashed] (n1) -- (1.85,1.3);
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.53\textwidth}
+      \small
+      \begin{itemize}
+        \item $n$ LLM agents, synchronous rounds
+        \item \textbf{No shared memory}: each agent has its own log and one \textbf{private fact}
+        \item Each round: send proposal $\in \{A, B, C\}$; read all others' last proposals
+        \item \textbf{Decision} = first ``DECIDE $v$'' written in the agent's own log
+        \item All agents are treated as correct (no malicious agents yet)
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =============================================================== 7
+\begin{frame}{Proposed Definitions: Four Phase 1 Properties}
+  \small
+  \centering
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{7.2cm}>{\raggedright\arraybackslash}p{2.4cm}}
+    \toprule
+    Property & Definition & Type \\
+    \midrule
+    P1 Agreement & no two agents decide different values & safety \\
+    P2 Validity & a decided value was some agent's initial proposal & safety \\
+    P3 Termination & every agent decides within $T$ rounds & liveness \\
+    \uncover<2->{\kw{P4 Integrity}} & \uncover<2->{an agent decides at most once and never changes it} & \uncover<2->{safety} \\
+    \bottomrule
+  \end{tabular}
+
+  \medskip
+  \raggedright
+  \uncover<2->{P4 is implicit in classical consensus, but LLM agents may change their mind after deciding}
+\end{frame}
+
+% =============================================================== 8
+\begin{frame}{Methods: Experiment Setup}
+  \small
+  \centering
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{9.4cm}}
+    \toprule
+    Task & robots choose one rendezvous point: A, B, or C \\
+    Private fact & one reason favoring one option (e.g., ``B has a charger'') \\
+    Rule in the prompt & decide when $\geq 2/3$ of proposals are the same (7 of 10) \\
+    Conditions & $n=5, 10$; initial splits 6-2-2, 4-3-3, 4-4-2, 5-5-0; with/without tie-break rule \\
+    Runs & \textbf{58 runs} in total, up to 10 rounds each \\
+    \midrule
+    Environment & Claude Haiku (claude-haiku-5-5) via Claude Code CLI 2.1.337; Python 3.13; Ubuntu 24.04, 2 vCPU, 7\,GB RAM \\
+    \bottomrule
+  \end{tabular}
+
+  \medskip
+  \raggedright
+  Mode: \textbf{advisory} only (the rule is in the prompt)
+\end{frame}
+
+% =============================================================== 9
+\begin{frame}{Results 1: Safety Always Held, Termination Did Not}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[ybar, width=11cm, height=5.2cm, ymin=0, ymax=100, bar width=18pt,
+      symbolic x coords={Agreement, Validity, Integrity, Termination},
+      xtick=data, ylabel={runs where it held (\%)}, nodes near coords, nodes near coords style={font=\footnotesize},
+      ylabel style={font=\small}, tick label style={font=\small}, axis lines*=left, enlarge x limits=0.18]
+      \addplot[fill=blue!40] coordinates {(Agreement,100) (Validity,100) (Integrity,100) (Termination,48)};
+    \end{axis}
+  \end{tikzpicture}
+
+  \raggedright\small
+  All 58 runs. Termination: 28 of 58 runs. Integrity was \textbf{never tested}: no conflicting message arrived after a decision
+\end{frame}
+
+% =============================================================== 10
+\begin{frame}{Results 2: Termination Depends on the Initial Majority Margin}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[ybar, width=11cm, height=5.0cm, ymin=0, ymax=100, bar width=20pt,
+      symbolic x coords={6-2-2, 4-3-3, 4-4-2, 5-5-0},
+      xtick=data, xlabel={initial split (10 agents, no tie-break rule)}, ylabel={runs that terminated (\%)},
+      nodes near coords, nodes near coords style={font=\footnotesize},
+      label style={font=\small}, tick label style={font=\small}, axis lines*=left, enlarge x limits=0.18]
+      \addplot[fill=blue!40] coordinates {(6-2-2,100) (4-3-3,30) (4-4-2,40) (5-5-0,10)};
+    \end{axis}
+  \end{tikzpicture}
+
+  \raggedright\small
+  10 runs each. Clear majority $\Rightarrow$ always terminates; \kw{tie} $\Rightarrow$ almost always stuck (no one changes)
+\end{frame}
+
+% =============================================================== 11
+\begin{frame}{Results 3: Agents Switch Often Only When It Is Not Needed}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[ybar, width=11cm, height=5.0cm, ymin=0, ymax=25, bar width=20pt,
+      symbolic x coords={6-2-2, 4-3-3, 4-4-2, 5-5-0},
+      xtick=data, xlabel={initial split}, ylabel={switch rate per agent-round (\%)},
+      nodes near coords, nodes near coords style={font=\footnotesize},
+      label style={font=\small}, tick label style={font=\small}, axis lines*=left, enlarge x limits=0.18]
+      \addplot[fill=orange!50] coordinates {(6-2-2,20) (4-3-3,3.2) (4-4-2,3.3) (5-5-0,0.5)};
+    \end{axis}
+  \end{tikzpicture}
+
+  \raggedright\small
+  Switch = an agent changes its proposal. The prompt never told agents to switch:\\
+  they \textbf{follow the majority on their own}, but rarely break a \kw{tie}
+\end{frame}
+
+% =============================================================== 12
+\begin{frame}{Results 4: A Tie-Break Rule Ends the Deadlock, but Is Not Followed}
+  \small
+  Added rule: ``if no option reaches 2/3 for \textbf{two rounds}, move to the most common option (tie: earliest letter)''
+
+  \medskip
+  \centering
+  \begin{tabular}{lccc}
+    \toprule
+    Agents & Runs & Terminated & Agents that switched \textbf{before} two rounds passed \\
+    \midrule
+    5 & 5 & 5/5 & all agents not on the winning option \\
+    10 & 3 & 3/3 & all agents not on the winning option \\
+    \bottomrule
+  \end{tabular}
+
+  \medskip
+  \raggedright
+  \begin{itemize}
+    \item Termination is fixed, but the \kw{waiting condition is ignored}: agents switch in round 1
+    \item With a 2-2 tie, the result was always ``A'': the letter order, not the private facts, decided
+  \end{itemize}
+\end{frame}
+
+% =============================================================== 13
+\begin{frame}{Discussion: What We Can and Cannot Say}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Can say}
+      \begin{itemize}\footnotesize
+        \item With an advisory rule, failures are in \textbf{liveness}, not safety
+        \item Agents add an unwritten ``follow the majority'' rule
+        \item This acts like a \textbf{biased coin}: strong with a clear majority, weak at a tie, where Ben-Or needs it most [4]
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Cannot say yet}
+      \begin{itemize}\footnotesize
+        \item The rule had a \textbf{gap}: it never said how to update a proposal. A strict program would never terminate here
+        \item No deterministic baseline, no enforced mode yet
+        \item Integrity untested; only full reads ($k=n-1$); 3--10 runs per condition
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \refbox{[4] M. Ben-Or, ``Another Advantage of Free Choice: Completely Asynchronous Agreement Protocols,'' in Proc.\ ACM PODC, 1983.}
+\end{frame}
+
+% =============================================================== 14
+\begin{frame}{Next Week}
+  \centering
+  \begin{tikzpicture}[s/.style={box, text width=3.4cm, minimum height=1.5cm}]
+    \node[s] (a) {\textbf{1. Fill the gap}\\explicit update rule:\\move to majority;\\tie $\Rightarrow$ random};
+    \node[s, right=0.4cm of a] (b) {\textbf{2. Baseline}\\same rule run by\\a plain program\\(no LLM)};
+    \node[s, right=0.4cm of b] (c) {\textbf{3. Compare}\\advisory vs.\ enforced\\on the same rule};
+    \draw[arr] (a)--(b); \draw[arr] (b)--(c);
+  \end{tikzpicture}
+\end{frame}
+
+% =============================================================== 15
+\begin{frame}{Question List}
+  \begin{enumerate}
+    \item Is ``a decided value was some agent's initial proposal'' the right \textbf{Validity} for LLM agents, or should it use the private facts?
+    \item Should an agent that switches without being told be counted as \textbf{correct} or as \textbf{deviating}?
+    \item Is it fair to treat the LLM's own switching as a \textbf{random coin}, or must the protocol always provide one?
+  \end{enumerate}
+\end{frame}
+
+\end{document}
