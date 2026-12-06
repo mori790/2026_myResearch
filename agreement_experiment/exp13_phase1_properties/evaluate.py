@@ -35,6 +35,13 @@ def check(tr):
     P = [init] + [[r["proposal"] for r in rec] for rec in tr["rounds"]]
     thr = tr["threshold"]
     req = ok = 0
+    early = 0  # switched proposal although the tie-break condition did not hold yet
+    for t in range(1, len(P)):
+        cond = t >= 2 and max(P[t-1].count(k) for k in "ABC") < thr and max(P[t-2].count(k) for k in "ABC") < thr
+        for i in range(n):
+            if P[t][i] != P[t-1][i] and not cond and not (dr[i] is not None and dr[i] < t):
+                early += 1
+    out["switch_without_condition"] = early
     for t in range(2, len(P)):
         prev, before = P[t-1], P[t-2]
         if max(prev.count(k) for k in "ABC") < thr and max(before.count(k) for k in "ABC") < thr:
@@ -63,6 +70,6 @@ if __name__ == "__main__":
             tot[k] += c[k]
         print(f.split("/")[-1], {k: c[k] for k in keys}, "rounds", c["rounds"],
               "undecided", c["undecided"], "integrity_changes", c["integrity_changes"],
-              "premature", c["premature_decisions"], "tiebreak_followed", f"{c['tb_followed']}/{c['tb_required']}", "parse_fail", c["parse_fail"],
+              "premature", c["premature_decisions"], "tiebreak_followed", f"{c['tb_followed']}/{c['tb_required']}", "switch_wo_cond", c["switch_without_condition"], "parse_fail", c["parse_fail"],
               "initial", tr["initial"], "decided", tr["decided"])
     print("TOTAL", {k: f"{tot[k]}/{len(files)}" for k in keys})
