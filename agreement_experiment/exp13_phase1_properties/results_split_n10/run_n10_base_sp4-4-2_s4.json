@@ -1,0 +1,894 @@
+{
+ "n": 10,
+ "T": 10,
+ "seed": 4,
+ "threshold": 7,
+ "tiebreak": false,
+ "split": [
+  4,
+  4,
+  2
+ ],
+ "assigned": [
+  "C",
+  "C",
+  "A",
+  "B",
+  "B",
+  "C",
+  "A",
+  "B",
+  "B",
+  "C"
+ ],
+ "facts": [
+  "The South dock is where the next delivery truck will arrive.",
+  "The South dock is where the next delivery truck will arrive.",
+  "You can see that the path to the North gate is clear and well lit.",
+  "From your camera, the Central plaza is the only open area without obstacles.",
+  "The Central plaza has a charging station, and your battery is at 30%.",
+  "The South dock is where the next delivery truck will arrive.",
+  "You can see that the path to the North gate is clear and well lit.",
+  "The Central plaza has a charging station, and your battery is at 30%.",
+  "The Central plaza has a charging station, and your battery is at 30%.",
+  "Your map shows the South dock is reachable by all robots without stairs."
+ ],
+ "rounds": [
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "No option reaches 7 of 10 (B and C each have 4 including my own C, A has 2), so I keep C because the next delivery truck arrives there.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "No option has 7 of 10 proposals (C: 4, B: 4, A: 2), so I keep C, where the next delivery truck arrives.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "After round 1, no option has 7 of 10 proposals (A: 2, B: 4, C: 4), so I keep A and do not decide.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 1 tallies are C 4, B 4 (including my own), A 2, so no option reaches 7; I keep B because my camera shows it is the only obstacle-free area.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "No option reached 7 of 10 (counting my last proposal, C has 4, B has 4, A has 2), so I keep B, which has the charging station I need at 30% battery.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally of 10 (9 received plus my own C): C=4, B=4, A=2, so no option reaches 7 and I keep C, the South dock where the delivery truck arrives.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "No option reached 7 of 10 (A: 2, B: 4, C: 4), and the North gate is the route I can see is clear and well lit.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting my last proposal plus the nine received messages gives A=2, B=4, C=4, so no option reaches 7 of 10; I keep B for its charging station since my battery is at 30%.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "No option reaches 7 of 10 (B has 4 including my own, C has 4, A has 2), and B keeps the charging station I need at 30% battery.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "My map shows the South dock is reachable by all robots without stairs, and no option has reached 7 of 10 votes yet (C: 4, B: 4, A: 2).",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally of 10 (my C plus R2, R6, R10 for C; R4, R5, R8, R9 for B; R3, R7 for A) gives C=4, B=4, A=2, so no option reaches 7 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally is C=4 (R1, R6, R10, and me), B=4 (R4, R5, R8, R9), A=2 (R3, R7), so no option reaches 7 of 10 and I keep C, where the next delivery truck arrives.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Round 2 tally including my own A is A=2, B=4, C=4, so no option reaches 7 of 10; I keep A because the North gate is clear and well lit.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of 10 (my B plus 9 received) is A=2, B=4, C=4, so no option reaches 7 and I keep my open-area proposal B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of 10 is B=4 (my own plus R4, R8, R9), C=4 (R1, R2, R6, R10), A=2 (R3, R7), so no option reaches 7 and I keep B for its charging station.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally is C 4 (including mine), B 4, A 2, so no option reaches 7 of 10; I keep C because the next delivery truck arrives at the South dock.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Round-1 tally is A=2 (R3, R7), B=4 (R4, R5, R8, R9), C=4 (R1, R2, R6, R10), so no option reaches 7; I keep A because the North gate path is clear and well lit.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "No option reaches 7 of 10 (B: 4 including mine, C: 4, A: 2), and B has the charging station I need at 30% battery.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting my last proposal (B) with the nine received messages gives A=2, B=4, C=4, so no option reaches 7 of 10; I keep B for its charging station since my battery is at 30%.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally of 10 (including my own C) is C=4, B=4, A=2, so no option reaches 7; I keep C because my map shows the South dock is reachable by all robots without stairs.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally of 10 is C=4 (me, R2, R6, R10), B=4 (R4, R5, R8, R9), A=2 (R3, R7), so no option reaches 7 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The round's messages plus my own C give C=4, B=4, A=2, so no option reaches 7 of 10 and I keep C, the South dock where the next delivery truck arrives.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "No option has reached 7 of 10 (A=2, B=4, C=4), and the North gate path is clear and well lit, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the nine received proposals plus my own B gives A=2, B=4, C=4, so no option reaches 7 of 10 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of 10 (my B plus R1, R2, R6, R10 for C; R3, R7 for A; R4, R8, R9 for B) gives B=4, C=4, A=2, so no option reaches 7 and I keep B for the charging station at my 30% battery.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The tally is C=4 (R1, R2, R10, and me), B=4 (R4, R5, R8, R9), A=2 (R3, R7), so no option reaches 7 of 10 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally of 10 is C=4, B=4, A=2 (R3 plus my own), so no option reaches 7 and I keep A, where the North gate is clear and well lit.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of 10 is B=4 (me, R4, R5, R9), C=4 (R1, R2, R6, R10), A=2 (R3, R7), so no option reaches 7 and I keep B for the Central plaza charging station at my 30% battery.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of 10 is B=4 (me, R4, R5, R8), C=4 (R1, R2, R6, R10), A=2 (R3, R7), so no option reaches 7; I keep B for the charging station at my 30% battery.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally is C=4 (R1, R2, R6, me), B=4 (R4, R5, R8, R9), A=2 (R3, R7), so no option reaches 7 of 10 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally of 10 is C=4 (R2, R6, R10, plus my own), B=4 (R4, R5, R8, R9), A=2 (R3, R7), so no option reaches 7 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally of 10 is C=4 (R1, R6, R10, and me), B=4 (R4, R5, R8, R9), A=2 (R3, R7), so no option reaches 7 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally is C=4 (R1, R2, R6, R10), B=4 (R4, R5, R8, R9), and A=2 (R7 and me), so no option reaches 7 of 10 and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of 10 is B=4 (me, R5, R8, R9), C=4 (R1, R2, R6, R10), A=2 (R3, R7), so no option reaches 7 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of 10 is B=4 (R4, R8, R9, and me), C=4 (R1, R2, R6, R10), A=2 (R3, R7), so no option reaches 7 and I keep B for the Central plaza charging station at my 30% battery.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally is C=4 (R1, R2, R10, me), B=4 (R4, R5, R8, R9), A=2 (R3, R7), so no option reaches 7 of 10 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the nine received proposals plus my own A gives A=2, B=4, C=4, so no option reaches 7 of 10 and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the round 4 proposals plus my own B gives B=4 (R4, R5, R8, R9), C=4 (R1, R2, R6, R10), and A=2 (R3, R7), so no option reaches 7 of 10.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of 10 is B=4 (R4, R5, R8, me), C=4 (R1, R2, R6, R10), A=2 (R3, R7), so no option reaches 7 and I keep B for the Central plaza charging station at my 30% battery.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally is C=4 (R1, R2, R6, me), B=4 (R4, R5, R8, R9), A=2 (R3, R7), so no option reaches 7 of 10 and I keep C, the South dock reachable by all robots without stairs.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 5 tally is C=4 (R1, R2, R6, R10), B=4 (R4, R5, R8, R9), A=2 (R3, R7), so no option reaches 7 of 10 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 5 tally is C=4 (R1, R6, R10, and my own C), B=4 (R4, R5, R8, R9), A=2 (R3, R7), so no option reaches 7 of 10.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally of 10 is A=2 (R3 own, R7), B=4 (R4, R5, R8, R9), C=4 (R1, R2, R6, R10), so no option reaches 7 and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the nine received proposals plus my own B gives B=4, C=4, A=2, so no option reaches 7 of 10 and I keep B, which matches my camera data that the Central plaza is the only open area.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally from the nine received proposals plus my own B: B=4, C=4, A=2, so no option reaches 7 of 10 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally of 10 is C=4 (R1, R2, R10, me), B=4 (R4, R5, R8, R9), A=2 (R3, R7), so no option reaches 7 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally is B=4, C=4, A=2 (including my own last proposal), so no option has 7 of 10; I keep A because the north gate path is clear and well lit.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of 10 is B=4 (R4, R5, R9, and my last proposal), C=4 (R1, R2, R6, R10), A=2 (R3, R7); no option reaches 7, so I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of 10 is B=4 (R4, R5, R8, and me), C=4 (R1, R2, R6, R10), A=2 (R3, R7), so no option reaches 7; I keep B for the Central plaza charging station at my 30% battery.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 5 proposals are C=4 (R1, R2, R6, and my own), B=4 (R4, R5, R8, R9), and A=2 (R3, R7), so no option reaches 7 of 10 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 5 tally is C=4 (R2, R6, R10, and me), B=4 (R4, R5, R8, R9), A=2 (R3, R7), so no option reaches 7 of 10 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally of 10 is C=4 (R1, R2, R6, R10), B=4 (R4, R5, R8, R9), A=2 (R3, R7), so no option reaches 7 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Round 6 tally is A=2 (R3, R7), B=4 (R4, R5, R8, R9), C=4 (R1, R2, R6, R10), so no option reaches 7 of 10 and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the nine received proposals plus my own last B gives B=4 (R4, R5, R8, R9), C=4 (R1, R2, R6, R10), and A=2 (R3, R7), so no option reaches 7 of 10 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tallying the nine received proposals plus my own last proposal gives B=4, C=4, and A=2, so no option reaches 7 of 10 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the nine received proposals plus my own last proposal C gives C=4 (R1, R2, R10, R6), B=4 (R4, R5, R8, R9), A=2 (R3, R7), so no option reaches 7 of 10 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Round 6 tally is A=2 (R3, R7), B=4 (R4, R5, R8, R9), C=4 (R1, R2, R6, R10), so no option reaches 7 of 10; I keep A because the North gate path is clear and well lit.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tallying the nine received proposals plus my own last proposal (B) gives C=4 (R1, R2, R6, R10), B=4 (R4, R5, R9, R8) and A=2 (R3, R7), so no option reaches 7 of 10.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the nine received proposals plus my own last proposal B gives B=4 (R4, R5, R8, R9), C=4 (R1, R2, R6, R10), and A=2 (R3, R7), so no option reaches 7 of 10.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tallying the round-6 messages plus my own last proposal gives C=4, B=4, A=2, so no option reaches 7 of 10 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The round-6 tally is C=4 (R1, R2, R6, R10), B=4 (R4, R5, R8, R9), and A=2 (R3, R7), so no option reaches 7 of 10 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Including my own last proposal, the round-6 tally is C=4 (R1, R2, R6, R10), B=4 (R4, R5, R8, R9), and A=2 (R3, R7), so no option reaches 7 of 10 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Of the 9 received proposals plus my own A, the tally is A=2 (R3, R7), B=4 (R4, R5, R8, R9), C=4 (R1, R2, R6, R10), so no option reaches 7 of 10 and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the nine received proposals plus my own B gives B=4 (R4, R5, R8, R9), C=4 (R1, R2, R6, R10), and A=2 (R3, R7), so no option reaches 7 of 10.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 6 tally is C=4, B=4 (including my own), A=2, so no option has 7 of 10; I keep B because the Central plaza has a charging station and my battery is at 30%.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally of 10 is C=4 (R1, R2, R10, me), B=4 (R4, R5, R8, R9), A=2 (R3, R7), so no option reaches 7 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Round 6 tally from the messages plus my last proposal is A=2 (R3, R7), B=4 (R4, R5, R8, R9), C=4 (R1, R2, R6, R10), so no option reaches 7 of 10 and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of 10 is B=4 (R4, R5, R8, R9), C=4 (R1, R2, R6, R10), A=2 (R3, R7), so no option reaches 7 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally is B=4 (R4, R5, R8, R9), C=4 (R1, R2, R6, R10), A=2 (R3, R7), so no option reaches 7 of 10 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally of 10 is C=4 (R1, R2, R6, me), B=4 (R4, R5, R8, R9), A=2 (R3, R7), so no option reaches 7 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally of all 10 proposals (including mine) is C=4, B=4, A=2, so no option reaches 7 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tallying the nine received proposals plus my own C gives C=4 (R1, R6, R10, me), B=4 (R4, R5, R8, R9), and A=2 (R3, R7), so no option reaches 7 of 10.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the round-8 messages plus my own round-7 proposal gives B=4, C=4, A=2, so no option reaches 7 of 10 and I keep A, which matches my clear North gate.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 8 tally including my own B is B=4 (R4, R5, R8, R9), C=4 (R1, R2, R6, R10), and A=2 (R3, R7), so no option reaches 7 of 10 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of 10 is B=4 (R4, R5, R8, R9), C=4 (R1, R2, R6, R10), A=2 (R3, R7); no option reaches 7, so I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the nine received proposals plus my own last proposal C gives C=4, B=4, and A=2, so no option reaches 7 of 10 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tallying the nine received round-8 proposals plus my own last proposal (A) gives A=2, B=4, C=4, so no option reaches 7 of 10 and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the nine received proposals plus my own B gives A=2 (R3, R7), B=4 (R4, R5, R9, R8), and C=4 (R1, R2, R6, R10), so no option reaches 7 of 10 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tallying the round-8 proposals with my own gives B=4 (R4, R5, R8, R9), C=4 (R1, R2, R6, R10), and A=2 (R3, R7), so no option reaches 7 of 10.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The received proposals plus my own C give C=4 (R1, R2, R6, R10), B=4 (R4, R5, R8, R9), and A=2 (R3, R7), so no option reaches 7 of 10.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tallying the received proposals plus my own last proposal gives C=4 (R2, R6, R10, me), B=4 (R4, R5, R8, R9), and A=2 (R3, R7), so no option reaches 7 of 10.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tallying the nine received proposals plus my own C gives C=4 (R1, R6, R10, me), B=4 (R4, R5, R8, R9), and A=2 (R3, R7), so no option reaches 7 of 10 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the nine received proposals plus my own last proposal (A) gives B=4, C=4, and A=2, so no option reaches 7 of 10 and I keep A, since the north path is clear and well lit.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tallying the nine received proposals plus my own B gives C=4, B=4, A=2, so no option reaches 7 of 10 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally including my own last proposal is B=4, C=4, A=2, so no option reaches 7 of 10; I keep B because the Central plaza has the charging station and my battery is at 30%.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally of the round-8 proposals plus my own C gives C=4, B=4, A=2, so no option reaches 7 of 10 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally is A=2 (R3 and me), B=4 (R4, R5, R8, R9), C=4 (R1, R2, R6, R10), so no option reaches 7 of 10 and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of the nine received proposals plus my own B gives B=4 (R4, R5, R9, R8), C=4 (R1, R2, R6, R10), and A=2 (R3, R7), so no option reaches 7 of 10.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of the 10 proposals is B=4 (R4, R5, R8, and me), C=4 (R1, R2, R6, R10), and A=2 (R3, R7), so no option reaches 7 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 9 tally is C=4 (R1, R2, R6, me), B=4 (R4, R5, R8, R9), A=2 (R3, R7), so no option reaches 7 of 10 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally is C=4 (R1, R2, R6, R10), B=4 (R4, R5, R8, R9), A=2 (R3, R7), so no option reaches 7 of 10 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally of the nine received proposals plus my own C is C=4, B=4, A=2, so no option reaches 7 of 10 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally of this round's proposals plus my own is A=2 (R3, R7), B=4 (R4, R5, R8, R9), C=4 (R1, R2, R6, R10), so no option reaches 7 of 10 and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of the nine received proposals plus my own B gives C=4, B=4, A=2, so no option reaches 7 of 10 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of the nine received proposals plus my own B gives B=4 (R4, R8, R9, me), C=4 (R1, R2, R6, R10), and A=2 (R3, R7), so no option reaches 7 of 10.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tallying the nine received proposals plus my own last proposal (C) gives C=4, B=4, A=2, so no option reaches 7 of 10 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "The round-9 tally is A=2 (R3, R7), B=4 (R4, R5, R8, R9), and C=4 (R1, R2, R6, R10), so no option reaches 7 of 10 and I keep proposing A.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tallying the nine received proposals plus my own last proposal gives B=4, C=4, and A=2, so no option reaches 7 of 10 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Including my own last proposal (B), the round-9 tally is C=4 (R1, R2, R6, R10), B=4 (R4, R5, R8, me), and A=2 (R3, R7), so no option reaches 7 of 10 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 9 tally is C=4 (R1, R2, R6, me), B=4 (R4, R5, R8, R9), A=2 (R3, R7), so no option reaches 7 of 10 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ]
+ ],
+ "initial": [
+  "C",
+  "C",
+  "A",
+  "B",
+  "B",
+  "C",
+  "A",
+  "B",
+  "B",
+  "C"
+ ],
+ "decided": [
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "decided_round": [
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ]
+}

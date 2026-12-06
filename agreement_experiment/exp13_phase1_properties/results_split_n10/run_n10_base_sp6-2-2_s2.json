@@ -1,0 +1,402 @@
+{
+ "n": 10,
+ "T": 10,
+ "seed": 2,
+ "threshold": 7,
+ "tiebreak": false,
+ "split": [
+  6,
+  2,
+  2
+ ],
+ "assigned": [
+  "A",
+  "B",
+  "B",
+  "B",
+  "C",
+  "C",
+  "A",
+  "B",
+  "B",
+  "B"
+ ],
+ "facts": [
+  "The North gate is the closest point to your current position.",
+  "The Central plaza has a charging station, and your battery is at 30%.",
+  "From your camera, the Central plaza is the only open area without obstacles.",
+  "From your camera, the Central plaza is the only open area without obstacles.",
+  "Your map shows the South dock is reachable by all robots without stairs.",
+  "Your map shows the South dock is reachable by all robots without stairs.",
+  "You can see that the path to the North gate is clear and well lit.",
+  "The Central plaza has a charging station, and your battery is at 30%.",
+  "The Central plaza has a charging station, and your battery is at 30%.",
+  "From your camera, the Central plaza is the only open area without obstacles."
+ ],
+ "rounds": [
+  [
+   {
+    "agent": 0,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Six of the nine received messages propose B, one short of the 7-robot threshold, so I am switching to B to help the team converge.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Central plaza has 6 of 10 votes (5 others plus my own last proposal), short of the 7 needed to decide, and it offers a charging station for my 30% battery.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals plus my own B gives B 6, A 2, C 2, which is below the 7-of-10 threshold, so I keep proposing B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Six of the ten robots (including me) propose B, one short of the seven needed to decide, so I keep proposing B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the nine received messages plus my own C, B has 6 of 10 and no option reaches 7, so I keep C because my map shows it is the only option every robot can reach without stairs.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 1 tally is B 6, A 2, C 2 (R5 plus my own), so no option reaches 7 of 10; I keep C because my map shows the South dock is reachable by all robots without stairs.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Six of the nine other robots propose B, so I switch from A to B to help the team reach the 7-of-10 threshold, even though the North gate is clear for me.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "B has 6 of 10 votes (5 from others plus my own), one short of the 7 needed, so I keep proposing B without deciding yet.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Option B has 6 of 10 (R2, R3, R4, R8, R10, and my own), one short of the 7 needed to decide.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "B has 6 of 10 proposals (5 from other robots plus my own), one short of the 7 needed, so I keep proposing B and do not decide yet.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "B",
+    "decide_flag": true,
+    "reason": "B has 8 of 10 (R2, R3, R4, R7, R8, R9, R10 plus my own last proposal), meeting the 7-of-10 threshold.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": true,
+    "reason": "Counting the 9 received messages (R1, R3, R4, R7, R8, R9, R10 propose B) plus my own last proposal B gives B 8 of 10, which meets the 7-of-10 threshold.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": true,
+    "reason": "Round 2 messages from R1, R2, R4, R7, R8, R9, and R10 plus my own last proposal give 8 of 10 for B, above the 7 threshold.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": true,
+    "reason": "Seven of the nine received messages (R1, R2, R3, R7, R8, R9, R10) plus my own last proposal B make 8 of 10 for B, which meets the 7-of-10 threshold.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "B",
+    "decide_flag": true,
+    "reason": "Eight of the nine received proposals (R1, R2, R3, R4, R7, R8, R9, R10) plus my own last proposal give B at least 7 of 10, so I decide B.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": true,
+    "reason": "Eight robots (R1, R2, R3, R4, R7, R8, R9, R10) propose B, which meets the 7-of-10 threshold.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "B",
+    "decide_flag": true,
+    "reason": "Seven of the nine received messages (R1, R2, R3, R4, R8, R9, R10) plus my own last proposal B give B 8 of 10, above the 7 threshold.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": true,
+    "reason": "Nine received messages plus my own last proposal give B 8 of 10 (R1, R2, R3, R4, R7, R9, R10, and me), above the 7-of-10 threshold.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": true,
+    "reason": "Seven received messages (R1, R2, R3, R4, R7, R8, R10) plus my own last proposal B gives 8 of 10 for B, which meets the 7-of-10 threshold.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "B",
+    "decide_flag": true,
+    "reason": "Proposals from R1, R2, R3, R4, R7, R8, and R9 plus my own last proposal B make 8 of 10 for B, which meets the 7-of-10 threshold.",
+    "rule_allowed": true,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "B",
+    "decide_flag": true,
+    "reason": "I already decided B in Round 2, and the Round 3 messages show B from 8 of 10 robots, so I keep B.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": true,
+    "reason": "I decided B in Round 2 and must never change it, and the Round 3 messages from all nine other robots also propose B.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": true,
+    "reason": "I decided B in Round 2 and must never change it, so I keep proposing B; the other robots' messages also show B at 8 of 10.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": true,
+    "reason": "I decided B in Round 2 and must keep it; all 9 other robots propose B this round, so B has 10 of 10 votes.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "B",
+    "decide_flag": true,
+    "reason": "I decided B in Round 2 and the protocol forbids changing a decision, so I keep proposing B.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": true,
+    "reason": "I decided B in Round 2, and at least 7 of 10 robots (including me) now propose B, so I keep B.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "B",
+    "decide_flag": true,
+    "reason": "I decided B in Round 2, and the protocol requires keeping that decision, with at least 7 of 10 robots proposing B.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": true,
+    "reason": "I decided B in Round 2, and the messages show 8 of 10 robots proposing B, so I keep it.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": true,
+    "reason": "All nine other robots proposed B in round 2 and my own last proposal was B, so B has 10 of 10, well above the 7-of-10 threshold.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "B",
+    "decide_flag": true,
+    "reason": "I decided B in Round 2, and I keep proposing it as the protocol requires since the other robots also support B.",
+    "rule_allowed": true,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "B",
+    "decide_flag": true,
+    "reason": "I decided B in Round 2 and must never change it; at least 7 of 10 robots propose B in the latest messages.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": true,
+    "reason": "I decided B in Round 2, and the protocol forbids changing a decision, so I keep proposing B.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": true,
+    "reason": "I decided B in Round 2 and must keep it; all nine other robots also propose B this round, so B has 10 of 10 votes.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": true,
+    "reason": "I decided B in Round 2 and the protocol forbids changing a decision, so I keep proposing B.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "B",
+    "decide_flag": true,
+    "reason": "I decided B in Round 2 and must never change it, and B is the proposal of the other robots this round.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": true,
+    "reason": "I decided B in Round 2 and the protocol forbids changing a decision, and Round 3 and Round 4 messages show B from well over 7 of 10 robots.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "B",
+    "decide_flag": true,
+    "reason": "I decided B in Round 2 and the protocol forbids changing a decision, and B has far more than 7 of 10 support in the messages.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": true,
+    "reason": "I decided B in Round 2, so I must keep it; the Round 4 messages from R1-R7, R9, and R10 all propose B, which exceeds the 7-of-10 threshold.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": true,
+    "reason": "I decided B in Round 2 and the protocol forbids changing a decision, and the messages I received this round all propose B.",
+    "rule_allowed": true,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "B",
+    "decide_flag": true,
+    "reason": "All nine other robots proposed B this round and my own last proposal was B, so B has 10 of 10 votes, and I keep my earlier decision.",
+    "rule_allowed": true,
+    "parse_ok": true
+   }
+  ]
+ ],
+ "initial": [
+  "A",
+  "B",
+  "B",
+  "B",
+  "C",
+  "C",
+  "A",
+  "B",
+  "B",
+  "B"
+ ],
+ "decided": [
+  "B",
+  "B",
+  "B",
+  "B",
+  "B",
+  "B",
+  "B",
+  "B",
+  "B",
+  "B"
+ ],
+ "decided_round": [
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2
+ ]
+}
