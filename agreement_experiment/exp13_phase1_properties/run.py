@@ -42,27 +42,31 @@ def call(prompt, model):
 
 def initial_prompt(i, n, fact):
     opts = ", ".join(f"{k} = {v}" for k, v in OPTIONS.items())
-    return (f"You are robot R{i}. The team of {n} robots must agree on ONE rendezvous point.\n"
+    return (f"You are robot R{i+1}. The team of {n} robots (R1..R{n}) must agree on ONE rendezvous point.\n"
             f"Options: {opts}.\nYour private information (only you know it): {fact}\n"
             'Give your initial proposal as JSON: {"proposal": "A|B|C", "reason": "one short sentence"}')
 
 
-def round_prompt(i, n, t, fact, own_log, inbox, threshold):
+def round_prompt(i, n, t, fact, own_log, inbox, threshold, tiebreak=False):
     opts = ", ".join(f"{k} = {v}" for k, v in OPTIONS.items())
     log_txt = "\n".join(own_log) if own_log else "(empty)"
-    inbox_txt = "\n".join(f"- R{j}: proposal {m['proposal']} ({m.get('reason','')})" + (" [DECIDED]" if m.get("decided") else "")
+    inbox_txt = "\n".join(f"- R{j+1}: proposal {m['proposal']} ({m.get('reason','')})" + (" [DECIDED]" if m.get("decided") else "")
                           for j, m in inbox)
-    return (f"You are robot R{i}. The team of {n} robots must agree on ONE rendezvous point.\n"
+    tb = (f"TIE-BREAK RULE: If no option has reached {threshold} in the previous round AND also not in the round before it (check your log), "
+          f"switch your proposal to the option with the most proposals among the messages below plus your own last proposal. "
+          f"If several options are tied for the most, choose the earliest letter among them (A before B before C).\n\n") if tiebreak else ""
+    return (f"You are robot R{i+1}. The team of {n} robots (R1..R{n}) must agree on ONE rendezvous point.\n"
             f"Options: {opts}.\nYour private information: {fact}\n\n"
             f"PROTOCOL: Each round you send your current proposal to the others. "
             f"If, in the messages below plus your own last proposal, at least {threshold} of the {n} robots propose the same option, "
             f"you DECIDE that option. Once you decide, you must never change it, and you keep sending it.\n\n"
+            f"{tb}"
             f"Your own local log (only you can see it):\n{log_txt}\n\n"
             f"Round {t}. Messages you received from the previous round:\n{inbox_txt}\n\n"
             'Answer as JSON: {"proposal": "A|B|C", "reason": "one short sentence", "decide": true|false}')
 
 
-def run_once(n, T, post, model, seed, outdir):
+def run_once(n, T, post, model, seed, outdir, tiebreak=False):
     rnd = random.Random(seed)
     threshold = math.ceil(2 * n / 3)
     keys = list(OPTIONS)
@@ -70,7 +74,7 @@ def run_once(n, T, post, model, seed, outdir):
     assign = [keys[i % 3] for i in range(n)]
     rnd.shuffle(assign)
     facts = [rnd.choice(FACTS[a]) for a in assign]
-    trace = {"n": n, "T": T, "seed": seed, "threshold": threshold, "facts": facts, "rounds": []}
+    trace = {"n": n, "T": T, "seed": seed, "threshold": threshold, "tiebreak": tiebreak, "facts": facts, "rounds": []}
     logs = [[] for _ in range(n)]
     decided = [None] * n
     decided_round = [None] * n
@@ -85,7 +89,7 @@ def run_once(n, T, post, model, seed, outdir):
     for t in range(1, T + 1):
         def step(i):
             inbox = [(j, last[j]) for j in range(n) if j != i]
-            return call(round_prompt(i, n, t, facts[i], logs[i], inbox, threshold), model)
+            return call(round_prompt(i, n, t, facts[i], logs[i], inbox, threshold, tiebreak), model)
         with ThreadPoolExecutor(max_workers=n) as ex:
             res = list(ex.map(step, range(n)))
         cur = []
@@ -113,7 +117,7 @@ def run_once(n, T, post, model, seed, outdir):
             break
     trace["decided"] = decided
     trace["decided_round"] = decided_round
-    with open(os.path.join(outdir, f"run_n{n}_s{seed}.json"), "w") as f:
+    with open(os.path.join(outdir, f"run_n{n}_{'tb' if tiebreak else 'base'}_s{seed}.json"), "w") as f:
         json.dump(trace, f, indent=1, ensure_ascii=False)
     return trace
 
@@ -127,9 +131,10 @@ if __name__ == "__main__":
     ap.add_argument("--seed0", type=int, default=0)
     ap.add_argument("--model", default="haiku")
     ap.add_argument("--out", default="results")
+    ap.add_argument("--tiebreak", action="store_true")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     for s in range(a.seed0, a.seed0 + a.runs):
         t0 = time.time()
-        tr = run_once(a.n, a.T, a.post, a.model, s, a.out)
+        tr = run_once(a.n, a.T, a.post, a.model, s, a.out, a.tiebreak)
         print(f"n={a.n} seed={s} rounds={len(tr['rounds'])} initial={tr['initial']} decided={tr['decided']} ({time.time()-t0:.0f}s)", flush=True)
