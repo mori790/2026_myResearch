@@ -31,4 +31,5 @@
 
 # LaTeX Workshop / build directories
 *.synctex(busy)
-.vscode/*__pycache__/
+.vscode/*
+__pycache__/
