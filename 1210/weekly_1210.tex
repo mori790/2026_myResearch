@@ -4,6 +4,7 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{tikz}
+\usepackage{graphicx}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.17}
 \usetikzlibrary{positioning,arrows.meta}
@@ -94,6 +95,44 @@
 \end{frame}
 
 % =============================================================== 8
+\begin{frame}{Methods: How One Run Works}
+  \centering
+  \begin{tikzpicture}[st/.style={box, text width=2.25cm, minimum height=2.1cm, fill=blue!5}]
+    \node[st] (s1) {\textbf{1. Private fact}\\each robot gets one reason for A, B, or C};
+    \node[st, right=0.35cm of s1] (s2) {\textbf{2. Round 0}\\each robot makes its first proposal};
+    \node[st, right=0.35cm of s2] (s3) {\textbf{3. Each round}\\read the others' last proposals, send own proposal};
+    \node[st, right=0.35cm of s3] (s4) {\textbf{4. Decide}\\if $\geq 7$ of 10 are the same: write ``DECIDE'' in own log};
+    \node[st, right=0.35cm of s4, fill=gray!10] (s5) {\textbf{5. Stop}\\all decided, or round 10 reached};
+    \draw[arr] (s1)--(s2); \draw[arr] (s2)--(s3); \draw[arr] (s3)--(s4); \draw[arr] (s4)--(s5);
+    \draw[arr] ([xshift=4mm]s3.south) -- ++(0,-0.6) -| node[pos=0.25, below, font=\scriptsize]{not yet: next round} ([xshift=-4mm]s3.south);
+  \end{tikzpicture}
+
+  \bigskip
+  \raggedright\small
+  \textbf{LLM}: proposing and deciding (steps 2--4).\quad \textbf{Program}: giving facts, delivering messages, keeping logs
+\end{frame}
+
+% ===============================================================
+\begin{frame}{Methods: The Prompt Each Robot Receives}
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig1210/prompt_round.png}
+
+  \smallskip
+  \raggedright\small
+  The rule (yellow) says only \textbf{when to decide}. It does \kw{not} say how to change a proposal
+\end{frame}
+
+% ===============================================================
+\begin{frame}{Methods: The Code That Builds the Prompt}
+  \centering
+  \includegraphics[width=0.98\textwidth]{fig1210/code_round_prompt.png}
+
+  \medskip
+  \raggedright\small
+  Full code and all run logs: \url{https://github.com/mori790/2026_myResearch} (agreement\_experiment/exp13\_phase1\_properties)
+\end{frame}
+
+% ===============================================================
 \begin{frame}{Methods: Experiment Setup}
   \small
   \centering
