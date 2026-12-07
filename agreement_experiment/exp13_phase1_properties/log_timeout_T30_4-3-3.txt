@@ -1,0 +1,4 @@
+n=10 seed=100 rounds=4 initial=['C', 'B', 'A', 'C', 'C', 'A', 'B', 'B', 'C', 'A'] decided=['C', 'C', 'C', 'C', 'C', 'C', 'C', 'C', 'C', 'C'] (51s)
+n=10 seed=101 rounds=7 initial=['B', 'A', 'B', 'B', 'A', 'C', 'B', 'C', 'A', 'C'] decided=['B', 'B', 'B', 'B', 'B', 'B', 'B', 'B', 'B', 'B'] (87s)
+n=10 seed=102 rounds=7 initial=['C', 'C', 'B', 'B', 'B', 'A', 'C', 'A', 'A', 'C'] decided=['C', 'C', 'C', 'C', 'C', 'C', 'C', 'C', 'C', 'C'] (88s)
+ALLDONE

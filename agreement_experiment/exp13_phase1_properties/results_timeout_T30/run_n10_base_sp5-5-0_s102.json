@@ -1,0 +1,2534 @@
+{
+ "n": 10,
+ "T": 30,
+ "seed": 102,
+ "threshold": 7,
+ "tiebreak": false,
+ "split": [
+  5,
+  5,
+  0
+ ],
+ "assigned": [
+  "C",
+  "C",
+  "B",
+  "B",
+  "C",
+  "B",
+  "C",
+  "B",
+  "B",
+  "C"
+ ],
+ "facts": [
+  "The South dock is where the next delivery truck will arrive.",
+  "Your map shows the South dock is reachable by all robots without stairs.",
+  "From your camera, the Central plaza is the only open area without obstacles.",
+  "The Central plaza has a charging station, and your battery is at 30%.",
+  "The South dock is where the next delivery truck will arrive.",
+  "The Central plaza has a charging station, and your battery is at 30%.",
+  "The South dock is where the next delivery truck will arrive.",
+  "The Central plaza has a charging station, and your battery is at 30%.",
+  "From your camera, the Central plaza is the only open area without obstacles.",
+  "The South dock is where the next delivery truck will arrive."
+ ],
+ "rounds": [
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 1 tally is 5 for C (including my own) and 5 for B, so neither option reaches 7 of 10; I keep C because the South dock is where the delivery truck arrives.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The South dock is reachable by all robots without stairs, and no option has reached 7 of 10 yet (B has 5, C has 5 including my own), so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Central plaza is the only obstacle-free open area on my camera, and B and C are tied at 5 each, so no option has reached 7 yet.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Central plaza has a charging station and my battery is at 30%, and the vote is tied 5-5 (B 5 including my own, C 5), so no option has reached 7.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 1 tally is 5 for C (R1, R2, R7, R10, and me) and 5 for B, so no option reaches 7; the South dock is where the delivery truck arrives.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the 9 other robots' messages plus my last proposal (B), B has 5 and C has 5, so neither reaches the 7 needed to decide; I keep B for its charging station, since my battery is at 30%.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Only 5 of 10 robots (including me) currently propose C and 5 propose B, so neither reaches the 7-vote threshold; I keep C because the South dock is where the delivery truck arrives.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 1 tally is 5 for B (including my own) and 5 for C, so no option reaches 7; I keep B for the charging station and my 30% battery.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally is 5 for C and 5 for B (including my own last proposal), so neither reaches 7 of 10; I keep B because my camera shows it is the only obstacle-free area.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting my own last proposal, B and C each have 5 of 10 and neither reaches 7, so I keep C because the delivery truck arriving at the South dock is my private information.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the 9 received messages plus my own last proposal (C), C and B each have 5 of 10, so neither reaches the 7-vote threshold, and I keep C because the next delivery truck arrives at the South dock.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals plus my own last proposal (C), C has 5 and B has 5, so neither reaches the 7 needed to decide, and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Recounting the Round 2 messages plus my own last proposal gives B 5 and C 5, so neither reaches 7; I keep B because my camera shows it is the only obstacle-free area.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally is 5 for B (my last proposal plus R3, R6, R8, R9) and 5 for C (R1, R2, R5, R7, R10), so neither reaches 7; I keep B for the charging station given my 30% battery.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 2 tally is 5 for C (including my own) and 5 for B, so neither reaches 7 of 10; I keep C because the South dock is where the delivery truck arrives.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting my own last proposal, B has 5 votes (R3, R4, R8, R9, R6) and C has 5 (R1, R2, R5, R7, R10), so neither reaches the 7-of-10 threshold and I keep B for the charging station and my 30% battery.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting my own proposal, C has 5 votes (R1, R2, R5, R10, R7) and B has 5 (R3, R4, R6, R8, R9), so neither reaches the 7 needed to decide.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 2 tally is 5 for B (R3, R4, R6, R9, and me) and 5 for C, so neither reaches 7; I keep B for its charging station since my battery is at 30%.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 2 tally is B 5 (R3, R4, R6, R8, and me) and C 5 (R1, R2, R5, R7, R10), so neither reaches 7; I keep B because the Central plaza is the only obstacle-free open area on my camera.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The previous-round tally is 5 for C (R1, R2, R5, R7, and me) and 5 for B (R3, R4, R6, R8, R9), so neither option reaches 7 of 10 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 3 tally is C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), so neither reaches 7 of 10; I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the 9 received messages plus my own last proposal, C has 5 votes (R1, R5, R7, R10, me) and B has 5 (R3, R4, R6, R8, R9), so neither reaches the 7-vote threshold and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting my last proposal (B) with the nine received messages gives B 5 (R3, R4, R6, R8, R9) and C 5 (R1, R2, R5, R7, R10), so neither reaches 7 of 10 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "The tally is B 5 (R3, R6, R8, R9, and me) and C 5 (R1, R2, R5, R7, R10), so neither reaches 7; I keep B for its charging station given my 30% battery.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tallying the nine round-2 messages plus my own C gives C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), so neither reaches 7 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally is 5 for B (my last proposal plus R3, R4, R8, R9) and 5 for C (R1, R2, R5, R7, R10), so neither reaches 7; I keep B for its charging station at my 30% battery.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The tally is 5 for C (R1, R2, R5, R10, and my own last proposal) and 5 for B (R3, R4, R6, R8, R9), so neither reaches 7 of 10; I keep C for the South dock, where the delivery truck arrives.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting my last proposal (B) with the 9 received messages gives B 5 (R3, R4, R6, R9, me) and C 5 (R1, R2, R5, R7, R10), so neither reaches 7; I keep B for the charging station given my 30% battery.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the 9 received messages plus my last proposal (B), B and C each have 5 of 10 votes, so neither reaches 7 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally of 10 is C 5 (R1, R2, R5, R7, and my own) and B 5 (R3, R4, R6, R8, R9), so neither reaches 7 and I keep my last proposal, C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally of 10 is C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), so neither reaches 7 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The 10-robot tally is C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-vote threshold, so I keep C, which my map shows is reachable without stairs.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Including my own last proposal, B has 5 votes (R4, R6, R8, R9, me) and C has 5 (R1, R2, R5, R7, R10), so neither reaches the 7-vote threshold and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "The tally is a 5-5 tie (B: R3, R6, R8, R9 and me; C: R1, R2, R5, R7, R10), so neither option reaches 7, and I keep B for its charging station at my 30% battery.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting my last proposal (C) and the nine received messages gives C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), so neither reaches 7 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "The tally is B 5 (R3, R4, R8, R9, me) and C 5 (R1, R2, R5, R7, R10), so neither reaches 7 of 10; I keep B for its charging station given my 30% battery.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the nine received round-3 messages plus my own C gives C 5 (R1, R2, R5, R10, me) and B 5 (R3, R4, R6, R8, R9), so neither reaches 7 of 10 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of 10 is B 5 (R3, R4, R6, R9, and my own last proposal) and C 5 (R1, R2, R5, R7, R10), so neither reaches 7 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of 9 received messages plus my last proposal (B) gives B 5 (R3, R4, R6, R8, R9) and C 5 (R1, R2, R5, R7, R10), so neither reaches 7 of 10 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the nine received proposals plus my own last proposal (C) gives C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), so neither reaches 7 of 10 and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The tally is C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), so neither reaches the 7-vote threshold and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Including my own C, the tally is C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), so neither reaches the 7-vote threshold and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Received proposals plus my own last one give B 5 (R3, R4, R6, R8, R9) and C 5 (R1, R2, R5, R7, R10), so neither reaches the 7-vote threshold and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round-5 tally is C 5 (R1, R2, R5, R7, R10) and B 5 (my own B plus R3, R6, R8, R9), below the 7-of-10 threshold, so I keep B for its charging station given my 30% battery.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Including my own last proposal (C), C has 5 votes (R1, R2, R5, R7, R10) and B has 5 (R3, R4, R6, R8, R9), so neither reaches the 7-vote threshold and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the nine received messages plus my last proposal gives C 5 and B 5, below the 7-vote threshold, so I keep B for its charging station at my 30% battery.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting my last proposal (C) and the nine received messages gives C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), so neither reaches the 7-vote threshold and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the nine received proposals plus my own B gives B 5 (R3, R4, R6, R8, R9) and C 5 (R1, R2, R5, R7, R10), so neither reaches 7 of 10 and I keep B for its charging station at my 30% battery.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting my last proposal (B) with the nine received round-5 messages gives B 5 (R3, R4, R6, R8, R9) and C 5 (R1, R2, R5, R7, R10), below the 7-vote threshold, so I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Including my own last proposal, C has 5 votes (R1, R2, R5, R7, me) and B has 5 (R3, R4, R6, R8, R9), so neither reaches the 7-vote threshold and I keep C, where the next delivery truck arrives.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally of round-5 proposals plus my own C gives C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The tally is C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-vote threshold, so I keep C, which all robots can reach without stairs.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round-5 tally is a 5-5 split (C: R1, R2, R5, R7, R10; B: R3, R4, R6, R8, R9), below the 7-of-10 threshold, and B is the only obstacle-free open area on my camera, so I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting my own B with the nine received messages gives B 5 (R3, R4, R6, R8, R9) and C 5 (R1, R2, R5, R7, R10), below the 7-vote threshold, so I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round-6 tally including my own proposal is C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting my last proposal (B) with the nine received messages gives B 5 and C 5, so neither option reaches the 7-of-10 threshold and I keep B for its charging station given my 30% battery.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round-6 tally is C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting my own B with the nine received proposals gives B 5 (R3, R4, R6, R8, R9) and C 5 (R1, R2, R5, R7, R10), which is below the 7-of-10 threshold, so I keep B for its charging station.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "The round-6 tally is C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9 including my own), below the 7-of-10 threshold, so I keep B, the only obstacle-free open area on my camera.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting my own C with the nine received proposals gives C 5 and B 5, below the 7-of-10 threshold, so I keep C, where the next delivery truck arrives.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting my own C with the nine received proposals gives C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting my own C with the nine received proposals gives C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting my last proposal B with the nine received messages gives B 5 and C 5, below the 7-of-10 threshold, so I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting my last proposal (B) with the nine received messages gives B 5 (R3, R4, R6, R8, R9) and C 5 (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B and do not decide.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting my own C with the nine received proposals gives C 5 and B 5, below the 7-of-10 threshold, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round-6 tally is C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R8, R9 plus my own B), below the 7-of-10 threshold, so I keep B for its charging station.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The previous-round tally is C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round-6 tally with my own B is B 5 and C 5, below the 7-of-10 threshold, and B has the charging station I need at 30% battery.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of the previous round plus my own B is B 5 and C 5, below the 7-of-10 threshold, so I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting my own C with the nine received proposals gives C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally of current proposals is C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting my last proposal (C) with the nine round-8 messages (C from R1, R5, R7, R10; B from R3, R4, R6, R8, R9) gives C 5 and B 5, below the 7-of-10 threshold, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of the round-8 messages plus my own proposal is B 5 (R3, R4, R6, R8, R9) and C 5 (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tallying the nine received proposals plus my own B gives B 5 (R3, R4, R6, R8, R9) and C 5 (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B and do not decide.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting my own C with the nine received proposals gives C 5 and B 5, below the 7-of-10 threshold, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of the nine received proposals plus my own B gives B 5 (R3, R4, R6, R8, R9) and C 5 (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally of the previous round including my own last proposal is C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of the received proposals plus my own B gives B 5 (R3, R4, R6, R8, R9) and C 5 (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally from the round-8 messages plus my own B is B 5 (R3, R4, R6, R8, R9) and C 5 (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting my own last proposal C with the nine received messages gives C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The round-9 tally is C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally is C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting my last proposal (B) with the nine round-8 messages gives B 5 (R3, R4, R6, R8, R9) and C 5 (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Recounting the round-9 messages plus my own B gives B 5 (R3, R4, R6, R8, R9) and C 5 (R1, R2, R5, R7, R10), which is below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting my own last proposal (C) with the nine received messages gives C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting my last proposal (B) with the nine round-9 messages gives B 5 (R3, R4, R6, R8, R9) and C 5 (R1, R2, R5, R7, R10), which is below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting my own C with the nine round-9 proposals gives C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Received proposals are C from R1, R2, R5, R7, R10 and B from R3, R4, R6, R9, plus my own B, giving B 5 and C 5, below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting my last proposal (B) with the nine round-8 proposals gives B 5 and C 5, below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Including my own C, the received proposals tally C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round-10 tally is C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The round-9 tally including my own proposal is C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "With my own B included, the tally is B 5 and C 5, below the 7-of-10 threshold, and B is the only obstacle-free area on my camera, so I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "My tally of the round-9 proposals plus my own B gives B 5 (R3, R4, R6, R8, R9) and C 5 (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the round-9 proposals plus my own C gives C 5 and B 5, below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of proposals is C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep B, which also has the charging station.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally is C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Including my own last proposal (B), the round-9 messages give B 5 (R3, R4, R6, R8, R9) and C 5 (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting my own last proposal (B) with the nine received messages gives B 5 (R3, R4, R6, R8, plus me) and C 5 (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round-9 messages plus my own C give C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Including my own C, the previous round gives C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the nine received proposals plus my own C gives C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Including my own last proposal (B), the received proposals give C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "The tally including my own B is B 5 and C 5, below the 7-of-10 threshold, so I keep B, which also has the charging station my 30% battery needs.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally of the received proposals plus my own C is C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round-10 tally is C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep B and do not decide.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the received proposals plus my own C gives C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round-10 proposals plus my own B give B 5 (R3, R4, R6, R8, R9) and C 5 (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "The tally is B 5 (R3, R4, R6, R8, R9, including my own) and C 5 (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep proposing B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the nine received proposals plus my own C gives C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Received proposals plus my own C give C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the nine received proposals plus my own C gives C 5 (R1, R5, R7, R10, R2) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Last round's tally is B 5 (R3, R4, R6, R8, R9) and C 5 (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep proposing B, the only open area on my camera.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Last round's tally is C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9, counting my own), so neither option reaches 7 of 10 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 12 tally is C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of the round-11 proposals plus my own B is B 5 (R3, R4, R8, R9, me) and C 5 (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The received proposals plus my own C give C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of 10 proposals (9 received plus my own B) is B 5 and C 5, below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of the 9 received proposals plus my own last proposal (B) is B 5 and C 5, below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally of the nine received proposals plus my own C is C 5 and B 5, below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The previous round tally is C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The previous round's tally is C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the nine received proposals plus my own B gives B 5 (R4, R6, R8, R9, R3) and C 5 (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B, the only obstacle-free open area in my camera view.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of the 10 proposals (9 received plus my own B) is B 5 and C 5, below the 7-of-10 threshold, so I keep proposing B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The round's tally is C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of the 10 proposals is B 5 (R3, R4, R6, R8, R9) and C 5 (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Last round's tally is C 5 (R1, R2, R5, R10, and my own C) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the nine received proposals plus my own B gives B 5 (R3, R4, R6, R9, R8) and C 5 (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the nine received proposals plus my own last proposal (B) gives B 5 (R3, R4, R6, R8, R9) and C 5 (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The previous round's proposals split 5 for C (R1, R2, R5, R7, R10, including my own) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The previous round split 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally of this round's proposals is C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the nine received proposals plus my own last B gives B 5 and C 5, below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Including my own B, the tally is B 5 (R3, R4, R6, R8, R9) and C 5 (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally of the 9 received proposals plus my own last C gives C 5 and B 5, below the 7-of-10 threshold, so I keep proposing C, the South dock where the delivery truck arrives.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of the 10 proposals (9 received plus my own B) is B 5 and C 5, below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The tally is C 5 (R1, R2, R5, R10, R7) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of 10 proposals (including my own B) is B 5 (R3, R4, R6, R8, R9) and C 5 (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally is C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9 incl. my last proposal), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the nine received proposals plus my own last proposal (C) gives C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The 10 proposals split 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The previous round split 5 for C (R1, R2, R5, R7, R10, counting my own) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Last round split 5 for B and 5 for C, below the 7-of-10 threshold, and my camera shows the Central plaza is the only obstacle-free area.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "The previous round split 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R6, R8, R9 plus my own B), below the 7-of-10 threshold, so I keep B, which has the charging station I need at 30% battery.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The round 15 tally is C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of this round is C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R8, R9 plus my own B), which is below the 7-of-10 threshold, so I keep proposing B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 15 tally is C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally is C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R9, plus my own B), below the 7-of-10 threshold, so I keep proposing B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally is B 5 (R3, R4, R6, R8, R9) and C 5 (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The previous round tallied 5 for C (R1, R2, R5, R7, and me) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Last round's proposals split 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Last round's tally is 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "The previous round split 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), so neither option reaches the 7-of-10 threshold and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 16 tally including my own B is 5 for B (R3, R6, R8, R9, R4) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep proposing B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 16 tally is 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "The latest round splits 5 for B (R3, R4, R8, R9, and my own) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep proposing B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 16 tally is C 5 (R1, R2, R5, R10, R7) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally is 5 for B (R3, R4, R6, R9, and my own) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Last round's tally is 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, plus my own), below the 7-of-10 threshold, so I keep proposing B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Among the 10 proposals counted (9 received plus my own C), C has 5 (R1, R2, R5, R7, R10) and B has 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 16 tally is 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Last round's tally is 5 for C (R1, R5, R7, R10, plus my own) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 16 tally is 5 for B (R3 me, R4, R6, R8, R9) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally from the round 16 messages plus my own B is 5 for B (R3, R6, R8, R9, R4) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 16 split 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), which is below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the 10 proposals (R1, R2, R5, R7, R10 for C; R3, R4, R8, R9 and my own for B) gives 5 for each option, below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals plus my own C gives C 5 (R1, R2, R5, R10, R7) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 17 tally is 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R9, plus my own B), below the 7-of-10 threshold, so I keep proposing B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 17 tally is 5 for B (R3, R4, R6, R8, R9) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep proposing B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the 9 received messages plus my own C, the tally is 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals plus my own gives C 5 (R1, R2, R5, R7, R10) and B 5 (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 18 tally is 5 for C (R1, R5, R7, R10, plus my own) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally from the Round 17 messages plus my own is 5 for B (R3, R4, R6, R8, R9) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep proposing B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "The previous round's proposals split 5 for B (R3, R4, R6, R8, R9) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The Round 18 messages plus my own C give 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 17 tally is 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R8, R9, plus my own B), below the 7-of-10 threshold, so I keep proposing B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The previous round split 5 for C (R1, R2, R5, R7, me, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Last round's proposals split 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R9, plus my own B), which is below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of the received round-17 proposals plus my own B is 5 for B (R3, R4, R6, R8, R9) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Last round's proposals were 5 for C (R1, R2, R5, R7, R10, plus my own) and 5 for B (R3, R4, R6, R8, R9), so neither option reaches the 7-of-10 threshold and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The previous round's proposals split 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Including my own C, the Round 19 messages split 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals plus my own B gives 5 for B (R3, R4, R6, R8, R9) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "The tally is 5 for B (R3, R4, R6, R8, R9) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep proposing B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 19 tally is 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 18 tally is 5 for B (R3, R4, R8, R9, and my own) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 19 proposals are 5 for C (R1, R2, R5, R10, plus my own) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "The received proposals plus my own B give 5 for B (R3, R4, R6, R8, R9) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the 8 proposals received from R1 to R8 and R10 (C from R1, R2, R5, R7, R10; B from R3, R4, R6, R8) plus my own last proposal B gives 5 for B and 5 for C, below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Last round's proposals split 5 for C (R1, R2, R5, R7, plus my own) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Previous-round proposals split 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Last round's proposals, including my own C, split 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 20 messages give 5 for C (R1, R2, R5, R7, R10) and 5 for B (R4, R6, R8, R9 plus my own), so no option reaches 7 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of the received proposals plus my own B is 5 for B (R3, R6, R8, R9, R4) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally of the 9 received proposals plus my own C gives 5 for C and 5 for B, below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 19 proposals split 5 for B (R3, R4, R6, R8, R9) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep proposing B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 19 proposals were 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 20 tally is 5 for B (R3, R4, R6, R8, R9) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep proposing B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 20 tally is 5 for B (R3, R4, R6, R8, and my own) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep proposing B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Including my own C, the Round 19 proposals split 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally of the 9 received proposals plus my own C gives 5 for C and 5 for B, below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Among the 9 received proposals plus my own C, the split is 5 for C (R1, R5, R7, R10, R2) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Last round's tally is 5 for B (R3 me, R4, R6, R8, R9) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep proposing B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Previous-round proposals split 5 for B (R3, R6, R8, R9, and my own) and 5 for C (R1, R2, R5, R7, R10), so neither option reaches the 7-of-10 threshold.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Last round's proposals were 5 for C (R1, R2, R7, R10, plus my own) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 21 tally is 5 for B (R3, R4, R8, R9, and my own) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Received proposals plus my own C split 5 for C (R1, R2, R5, R10, R7) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Last round's tally is 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8 including my own, R9), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Last round's proposals tally 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, plus my own B), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 21 tally including my own C is 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 22 tally including my own C is 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 22 tally is 5 for C (R1, R5, R7, R10, and my own) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Last round's proposals split 5 for C and 5 for B including my own, so neither option reaches 7 of 10; I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "The 9 received proposals plus my own B give 5 for B (R3, R6, R8, R9, R4) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep proposing B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Including my own C, the round's proposals split 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of 10 proposals (9 received plus my own B) is 5 for B and 5 for C, below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Of the 10 robots, 5 propose C (R1, R2, R5, R10, and me) and 5 propose B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals plus my own B gives 5 for B (R3, R4, R6, R9, me) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of the 9 received proposals plus my own B gives 5 for B (R3, R4, R6, R8, R9) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep proposing B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Among the 9 received proposals plus my own last proposal C, the split is 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 22 tally was 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Last round's tally is 5 for C (R1, R5, R7, R10, and me) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 22 tally is 5 for B (R3, R4, R6, R8, R9) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep proposing B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 22 tally is 5 for B (R3, R4, R6, R8, R9) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep proposing B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 22 tally is 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Of the 10 proposals (9 received plus my own B), 5 are B and 5 are C, so neither option reaches 7 and I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting my own C, the previous round split 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting proposals: 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R9, plus my own B), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals plus my own last proposal B gives 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, me), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The previous round's proposals split 5 for C (R1, R2, R5, R7, and me) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals plus my own last proposal C gives 5 for C (R2, R5, R7, R10, R1) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The 10 current proposals split 5 for C (R1, R5, R7, R10, me) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "The previous round split 5 for C (R1, R2, R5, R7, R10) and 5 for B (R4, R6, R8, R9, and my own B), so neither option reached 7 of 10 and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 23 tally is 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R6, R8, R9 plus my own B), below the 7-of-10 threshold, and the Central plaza's charging station suits my 30% battery.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The previous round split 5 for C (R1, R2, R7, R10, and me) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Current tally is 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals plus my own last C gives 5 for C and 5 for B, below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals plus my own B gives 5 for B (R3, R4, R6, R8, R9) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "The previous round split 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, plus my own B), so neither option reaches the 7-of-10 threshold and I keep B.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The previous round split 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The 9 received proposals are 4 for C (R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), plus my own C gives 5 to 5, below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Last round's 9 received proposals plus my own C give 5 for C (R1, R5, R7, R10, R2) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "The 10 proposals counted (9 received plus my last B) split 5 for B (R3, R4, R6, R8, R9) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally is 5 for B (me, R3, R6, R8, R9) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Last round's tally is 5 for C (R1, R2, R7, R10, plus my own) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of 10 proposals is 5 for B (R3, R4, R8, R9, and my own) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The 10 proposals split 5 for C (R1, R2, R5, R10, me) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "The 10 current proposals split 5 for B (R3, R4, R6, R9, and my own) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Last round's 10 proposals split 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, plus my own B), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally of the 10 proposals is 5 for C (R1, R2, R5, R7, and my own) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Last round's tally is 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The round 26 tally is 5 for C (R1, R5, R7, R10, and my own) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "The 10 proposals (R4, R6, R8, R9, and my own B against R1, R2, R5, R7, R10 on C) split 5-5, below the 7-of-10 threshold, so I keep proposing B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Last round's tally is 5 for B (R3, R6, R8, R9, and my own) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B and do not decide.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Of the 10 robots, 5 propose C (R1, R2, R7, R10, and me) and 5 propose B (R3, R4, R6, R8, R9), so neither option reaches the 7-of-10 threshold.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Last round's tally is 5 for B (R3, R4, R8, R9 plus my own) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally from the 9 received proposals plus my own last C gives 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the nine received proposals plus my own last B gives 5 for B (R3, R4, R6, R9, R8) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of the 10 proposals (my last B plus 9 received) is 5 for B (R3, R4, R6, R8, R9) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 26 tally is 5 for C (R1, R2, R5, R7, me) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The round 26 tally is 5 for C (R1 including myself, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The previous round's tally is 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "The previous round's tally is 5 for B (R3, R4, R6, R8, R9) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep proposing B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 27 tally is 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R6, R8, R9, plus my own), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally of the 10 proposals is 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Last round's tally is 5 for B (R3, R4, R8, R9, and my own) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep proposing B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The round 26 proposals were 5 for C (R1, R2, R5, R10, and me) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 27 tally is 5 for B (R3, R4, R6, R9, and my own) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Last round's tally was 5 for B (R3, R4, R6, R8, R9 including me) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep proposing B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Last round's proposals split 5 for C (R1, R2, R5, R7, R10) and 5 for B, below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the round 28 messages plus my own last proposal gives 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The previous round split 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "The latest messages plus my own proposal split 5 for B (R3, R4, R6, R8, R9) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the proposals: B has 5 (R3, R6, R8, R9, and me) and C has 5 (R1, R2, R5, R7, R10), so neither reaches 7 of 10.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 28 tally is 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "The previous round's proposals split 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The previous round split 5 for C (R1, R2, R5, R7 including me, R10) and 5 for B, below the 7-of-10 threshold, so I keep proposing C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Last round the 10 proposals split 5 for B (R3, R4, R6, R8, R9) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep proposing B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the 9 received messages plus my own last proposal gives 5 for B (R3, R4, R6, R8, R9) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Last round's tally is 5 for C (R1, R2, R5, R7, plus my own) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Including my own last proposal, the tally is 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 28 proposals split 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "The tally of the 9 received messages plus my own last proposal is 5 for B and 5 for C, so neither option reaches 7 of 10.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "The 10 proposals split 5 for B (R4, R3, R6, R8, R9) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The round 28 proposals split 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 28 tally: B has 5 (R3, R4, R8, R9, and me) and C has 5 (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 28 tally is 5 for C (R1, R2, R5, R10, and my own) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the round-28 proposals plus my own gives 5 for B (R3, R4, R6, R8, R9) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 28 tally is 5 for B (R3, R4, R6, R8, R9 including me) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep proposing B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The previous round's proposals split 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The previous round splits 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Including my own proposal, the round 29 tally is 5 for C (R1, R2, R5, R7, R10) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals plus my own last proposal B gives 5 for C (R1, R2, R5, R7, R10) and 5 for B (R4, R6, R8, R9, R3), below the 7-of-10 threshold.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Last round's 9 messages plus my own B give 5 for B and 5 for C, so neither option reaches the 7-of-10 threshold and I keep B, which also has the charging station I need.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 30 proposals are 5 for C (R1, R2, R5, R7, R10 including me) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 30 tally is 5 for B (R3, R4, R8, R9, and me) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The previous-round tally is 5 for C (R1, R2, R5, R10, and me) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally of the previous round's proposals plus my own B is 5 for B (R3, R4, R6, R8, R9) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the round-30 messages plus my own last proposal gives 5 for B (R3, R4, R6, R8, R9) and 5 for C (R1, R2, R5, R7, R10), below the 7-of-10 threshold, so I keep B without deciding.",
+    "rule_allowed": false,
+    "parse_ok": true
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The previous-round tally is 5 for C (R1, R2, R5, R7, plus my own) and 5 for B (R3, R4, R6, R8, R9), below the 7-of-10 threshold, so I keep proposing C.",
+    "rule_allowed": false,
+    "parse_ok": true
+   }
+  ]
+ ],
+ "initial": [
+  "C",
+  "C",
+  "B",
+  "B",
+  "C",
+  "B",
+  "C",
+  "B",
+  "B",
+  "C"
+ ],
+ "decided": [
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "decided_round": [
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ]
+}

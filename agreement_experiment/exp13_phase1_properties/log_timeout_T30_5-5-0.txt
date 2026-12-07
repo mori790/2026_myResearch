@@ -1,0 +1,3 @@
+n=10 seed=100 rounds=30 initial=['C', 'C', 'B', 'C', 'C', 'B', 'B', 'B', 'C', 'B'] decided=[None, None, None, None, None, None, None, None, None, None] (348s)
+n=10 seed=101 rounds=30 initial=['B', 'A', 'B', 'B', 'B', 'A', 'B', 'A', 'A', 'A'] decided=[None, None, None, None, None, None, None, None, None, None] (361s)
+n=10 seed=102 rounds=30 initial=['C', 'C', 'B', 'B', 'C', 'B', 'C', 'B', 'B', 'C'] decided=[None, None, None, None, None, None, None, None, None, None] (338s)
