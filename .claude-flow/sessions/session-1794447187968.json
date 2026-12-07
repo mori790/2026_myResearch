@@ -1,0 +1,15 @@
+{
+  "id": "session-1794447187968",
+  "startedAt": "2026-11-12T01:33:07.968Z",
+  "cwd": "/Users/tomimorichiharu/2026_myResearch",
+  "context": {},
+  "metrics": {
+    "edits": 0,
+    "commands": 0,
+    "tasks": 0,
+    "errors": 0
+  },
+  "restoredAt": "2026-11-25T06:54:06.801Z",
+  "endedAt": "2026-11-25T06:55:28.343Z",
+  "duration": 1142540376
+}

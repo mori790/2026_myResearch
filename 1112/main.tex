@@ -1,0 +1,325 @@
+% !TEX program = lualatex
+% 中間発表（日本語）。Overleaf では「LuaLaTeX」でコンパイル（Menu → Compiler → LuaLaTeX）。
+% XeLaTeX でもコンパイル可（Noto Sans CJK JP フォントがある環境）。
+\documentclass[aspectratio=169,11pt,xcolor=table]{beamer}
+\usepackage{iftex}
+\ifLuaTeX
+  \usepackage[haranoaji]{luatexja-preset}
+  \renewcommand{\kanjifamilydefault}{\gtdefault}
+\else
+  \usepackage{fontspec}
+  \setsansfont{Noto Sans CJK JP}
+  \setmainfont{Noto Sans CJK JP}
+  \XeTeXlinebreaklocale "ja"
+  \XeTeXlinebreakskip=0pt plus 1pt
+\fi
+\usetheme{Madrid}
+\setbeamertemplate{navigation symbols}{}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{positioning,arrows.meta,calc}
+
+\title[中央のいないエージェントの合意]{中央のいない LLM エージェントは\\合意して、その合意どおりに動けるか}
+\subtitle{分散システムの視点からの検討（中間発表）}
+\author{富盛 智晴}
+\institute{東京科学大学 情報理工学院}
+\date{2026年11月}
+
+\newcommand{\refbox}[1]{\vfill\begin{beamercolorbox}[wd=\textwidth,sep=3pt]{block body}\tiny #1\end{beamercolorbox}}
+\tikzset{
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  ag/.style={circle, draw, fill=blue!10, minimum size=0.65cm, font=\scriptsize},
+  cb/.style={draw, rounded corners, fill=gray!20, font=\scriptsize, minimum width=1.7cm, minimum height=0.55cm},
+  st/.style={draw, rounded corners, fill=blue!8, align=center, font=\footnotesize, minimum height=1.1cm, text width=2.35cm},
+}
+\definecolor{cbase}{RGB}{150,150,150}
+\definecolor{cadv}{RGB}{70,120,200}
+\definecolor{cenf}{RGB}{220,120,40}
+
+\begin{document}
+
+% ===============================================================
+\begin{frame}
+  \titlepage
+\end{frame}
+
+
+% ===============================================================
+\section{背景}
+\begin{frame}{背景：既存のエージェントは「まとめ役」か「共有の板」に頼る}
+  \centering
+  \begin{tikzpicture}[t/.style={font=\footnotesize\bfseries, align=center, text width=3.6cm},
+                      d/.style={font=\scriptsize, align=center, text width=3.8cm}]
+    \node[t] at (0,2.5) {(1) まとめ役が決める};
+    \node[cb] (m) at (0,1.6) {まとめ役};
+    \node[ag] (x1) at (-1,0.3) {A}; \node[ag] (x2) at (0,0.3) {B}; \node[ag] (x3) at (1,0.3) {C};
+    \draw[arr] (m)--(x1); \draw[arr] (m)--(x2); \draw[arr] (m)--(x3);
+    \node[d] at (0,-0.8) {LangGraph [1], AutoGen [2] など\\多くの既存ツール};
+    \node[t] at (4.6,2.5) {(2) 全員が同じ板を見る};
+    \node[ag] (y1) at (3.6,1.6) {A}; \node[ag] (y2) at (4.6,1.6) {B}; \node[ag] (y3) at (5.6,1.6) {C};
+    \node[cb, minimum width=3cm] (bd) at (4.6,0.3) {共有の板（記録）};
+    \draw[arr] (y1)--(bd); \draw[arr] (y2)--(bd); \draw[arr] (y3)--(bd);
+    \node[d] at (4.6,-0.8) {板を見れば全員同じ答え\\（11/6までの私の実験）};
+    \node[t, text=red!70!black] at (9.2,2.5) {(3) どちらもない};
+    \node[ag] (z1) at (8.2,1.6) {A}; \node[ag] (z2) at (10.2,1.6) {B}; \node[ag] (z3) at (9.2,0.3) {C};
+    \draw[arr,<->] (z1)--(z2); \draw[arr,<->] (z1)--(z3); \draw[arr,<->] (z2)--(z3);
+    \node[d] at (9.2,-0.8) {\textbf{本研究}：話し合って\\決めるしかない};
+    \draw[red!70!black, thick, rounded corners] (7.3,-1.45) rectangle (11.1,2.9);
+  \end{tikzpicture}
+
+  \vspace{0.4em}
+  \pause
+  \small (1)(2) では合意の問題は起きない。別の会社・ツール・セッションのエージェントは (3) になりうる\\[0.3em]
+  \pause
+  \textbf{問い}：(3) のエージェントは、自分たちで合意し、その合意どおりに作業できるか
+  \refbox{[1] LangChain, LangGraph documentation (2026年11月閲覧).\quad
+  [2] Q. Wu et al., ``AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation,'' COLM 2024.}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{なぜ分散システムの問題なのか}
+  \small
+  \begin{tabular}{p{3.6cm}p{4.4cm}p{4.4cm}}
+    \toprule
+     & 分散システム（従来） & LLM エージェント \\
+    \midrule
+    参加者 & 計算機（ノード） & LLM エージェント \\
+    \leavevmode\pause 決め方 & 合意プロトコル [3]、2相コミット [4] & 会話・合意ツール \\
+    \leavevmode\pause 手順を守るか & \textbf{必ず守る}（プログラム） & \textbf{守るとは限らない} \\
+    \leavevmode\pause 故障 & 停止・遅延・離脱 & 停止・遅延・離脱・忘れる \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{1em}
+  \pause
+  合意の理論は「参加者が手順どおりに動く」ことが前提 $\Rightarrow$ LLM でも成り立つかを確かめる
+  \refbox{[3] C. Dwork et al., ``Consensus in the Presence of Partial Synchrony,'' J. ACM 35(2), 1988.\quad
+  [4] J. Gray, ``Notes on Data Base Operating Systems,'' LNCS 60, 1978.}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{関連研究：LLM エージェントの合意・協調}
+  \footnotesize
+  \begin{tabular}{p{4.2cm}p{4.0cm}p{4.2cm}}
+    \toprule
+    研究 & 何を扱っているか & 本研究との違い \\
+    \midrule
+    Zheng et al. [5], Jo et al. [6] & ビザンチン耐性の考え方で\textbf{答えに投票} & 本研究は、後の作業が従う\textbf{決めごと}に合意 \\
+    \leavevmode\pause SagaLLM [7] & 計画の検証とトランザクション保証 & 本研究は、LLM が手順に従うかを測る \\
+    \leavevmode\pause Chac\'on Sartori [8] & 知識が分かれたときの協調の失敗を測定（話し合いなし） & 本研究は、話し合い＋合意手順を与える \\
+    \leavevmode\pause CooperBench [9] & 2体の協調を測るベンチマーク & 本研究は、合意の手順そのものを比較 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.5em}
+  \pause
+  \small\textbf{本研究の立ち位置}：分散した記録の上で、LLM が合意の手順に\textbf{従うか}（Conformance）を測る
+  \refbox{%
+  [5] L. Zheng et al., ``Rethinking the Reliability of Multi-agent System: A Perspective from Byzantine Fault Tolerance,'' arXiv:2511.10400 (preprint), 2025.\\
+  {}[6] Y. Jo et al., ``Byzantine-Robust Decentralized Coordination of LLM Agents,'' arXiv:2507.14928 (preprint), 2025.\\
+  {}[7] E. Y. Chang et al., ``SagaLLM: Context Management, Validation, and Transaction Guarantees for Multi-Agent LLM Planning,'' PVLDB 18(12), 2025.\\
+  {}[8] C. Chac\'on Sartori, ``The Specification Gap: Coordination Failure Under Partial Knowledge in Code Agents,'' arXiv:2603.24284 (preprint), 2026.\\
+  {}[9] A. Khatua et al., ``CooperBench,'' arXiv:2601.13295 (preprint), 2026.}
+\end{frame}
+
+% ===============================================================
+\section{提案手法}
+\begin{frame}{提案手法：エージェントのための「合意の層」}
+  \centering
+  \begin{tikzpicture}[s/.style={draw, rounded corners, fill=blue!8, align=center, font=\footnotesize, minimum height=0.9cm, text width=2.4cm}]
+    \node[s] (p) {提案\\{\scriptsize（値を構造化）}};
+    \node[s, right=0.5cm of p] (v) {全員が賛否\\{\scriptsize（自分の条件で確認）}};
+    \node[s, right=0.5cm of v] (c) {確定\\{\scriptsize（全員の賛成が届いたら）}};
+    \node[s, right=0.5cm of c, fill=orange!20] (w) {確定に従って\\作業する};
+    \draw[arr] (p)--(v); \draw[arr] (v)--(c); \draw[arr] (c)--(w);
+    \draw[arr, red!70!black] (v.south) to[bend left=25] node[below, font=\scriptsize]{反対 $\Rightarrow$ 不成立、出し直し} (p.south);
+  \end{tikzpicture}
+
+  \vspace{0.6em}
+  \pause
+  \small
+  \begin{tabular}{p{3.4cm}p{9.0cm}}
+    \toprule
+    構成要素 & 中身 \\
+    \midrule
+    合意ツール & 上の流れ。結果は\textbf{各自の記録}に残る（共有の記録はない） \\
+    \leavevmode\pause 規則（advisory） & 「確定するまで書かない、確定したら従う」をプロンプトで示す \\
+    \leavevmode\pause 強制（enforced） & 確定前の書き込みを仕組みで止める \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{評価：タスクと環境}
+  \centering
+  \begin{tikzpicture}[m/.style={draw, rounded corners, fill=blue!8, align=center, font=\footnotesize, text width=3.3cm, minimum height=1.35cm}]
+    \node[m] (p) at (0,0) {\textbf{agent1：価格}\\{\scriptsize 単価 \$0.125 がある\\（丸めてはいけない）}};
+    \node[m] (t) at (4.3,0) {\textbf{agent2：税}\\{\scriptsize 行ごとに計算し\\行ごとに四捨五入}};
+    \node[m] (i) at (8.6,0) {\textbf{agent3：請求書}\\{\scriptsize 数量に小数がある\\（0.75 kg）}};
+    \draw[arr] (p)--(t); \draw[arr] (t)--(i);
+  \end{tikzpicture}
+
+  \vspace{0.5em}
+  \pause
+  \small
+  \begin{itemize}
+    \item 各条件は\textbf{本人だけが見られるファイル}にある $\Rightarrow$ 「お金の表し方」を3体で決める必要
+    \item[] 例：「int のセントで統一」は agent1 の \$0.125 を表せない
+    \pause
+    \item メッセージは受け手ごとに 20〜60 秒遅れ、届く順番がそろわない
+    \item 比べる条件：baseline（手順なし）／advisory／enforced
+    \item 成功 = 3体のファイルを組み合わせ、隠しテストにすべて合格
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{具体例：同じ瞬間でも3体の記録が違う}
+  \centering
+  \small
+  \begin{tabular}{p{3.4cm}p{3.4cm}p{3.4cm}}
+    \toprule
+    agent1 の記録 & agent2 の記録 & agent3 の記録 \\
+    \midrule
+    提案 & 提案 & 提案 \\
+    賛成 $\times$2 & 賛成 $\times$2 & 賛成 $\times$1 \\
+    \textbf{確定} & \textbf{確定} & \cellcolor{red!15}\textit{（まだ届いていない）} \\
+    \bottomrule
+  \end{tabular}\\[0.3em]
+  {\scriptsize ある瞬間の3体の記録}
+
+  \vspace{0.8em}
+  \pause
+  \begin{itemize}
+    \item 11/6 までは共有の板があり、全員が同じ順番で見ていた
+    \item[] $\Rightarrow$ 「合意を環境が解いてしまう」との指摘を受け、板を取り除いた
+    \pause
+    \item 今は、自分でコマンドを打ったときに届いたものだけが見える
+  \end{itemize}
+\end{frame}
+
+% ===============================================================
+\section{結果}
+\begin{frame}{結果1：全員一致の手順は成功を大きく上げた}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[ybar, bar width=1.1cm, width=7.5cm, height=4.6cm, ymin=0, ymax=10.8,
+      ylabel={成功回数（10回中）}, symbolic x coords={baseline,advisory},
+      xtick={baseline,advisory}, bar shift=0pt, nodes near coords, enlarge x limits=0.5, axis lines*=left]
+      \addplot[fill=cbase] coordinates {(baseline,1)};
+      \addplot[fill=cadv] coordinates {(advisory,8)};
+    \end{axis}
+  \end{tikzpicture}
+
+  \pause
+  \small
+  \begin{itemize}
+    \item 反対票の理由に本人だけの条件が出た：「計算の前に丸めてはいけない」(agent1)
+    \item[] $\Rightarrow$ 2相コミットで各参加者が自分の状態を確かめるのと同じ働き
+  \end{itemize}
+  {\footnotesize Fisher の正確検定 $p=0.006$。enforced はこの実験では未実施。}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{結果2：記録と矛盾する書き込みは見つからなかった}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[ybar, bar width=0.9cm, width=7.2cm, height=3.9cm, ymin=0, ymax=5.8,
+      ylabel={成功回数（5回中）}, symbolic x coords={baseline,advisory,enforced},
+      xtick={baseline,advisory,enforced}, bar shift=0pt, nodes near coords, enlarge x limits=0.3, axis lines*=left]
+      \addplot[fill=cbase] coordinates {(baseline,3)};
+      \addplot[fill=cadv] coordinates {(advisory,3)};
+      \addplot[fill=cenf] coordinates {(enforced,2)};
+    \end{axis}
+  \end{tikzpicture}
+
+  \pause
+  \small
+  \begin{tabular}{p{6.0cm}p{5.6cm}}
+    \toprule
+    確かめたこと & 結果 \\
+    \midrule
+    自分の記録の決定と矛盾するコード & \textbf{107件中0件} \\
+    古い決定のまま書いたコード & 判定できる例がなく\textbf{未検証} \\
+    \bottomrule
+  \end{tabular}\\[0.2em]
+  {\footnotesize 予備実験（各5回）。条件の間の差は論じられない。}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{結果3：失敗はすべて「抜けた参加者」から起きた}
+  \small
+  \begin{tabular}{p{7.6cm}ccc}
+    \toprule
+    失敗の原因（失敗した回数） & baseline & advisory & enforced \\
+    \midrule
+    A. 黙って作業を終えた参加者の票を全員が待ち続けた & 2 & 0 & 2 \\
+    B. 抜けた参加者の知らないところで決定が変わった & 0 & 2 & 1 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.6em}
+  \pause
+  \textbf{B の具体例}（advisory 5回目）\\[0.2em]
+  \footnotesize
+  \begin{tabular}{rp{11.2cm}}
+    591 秒 & \texttt{line\_tax(region, discount, \textbf{category}, amount)} を確定 \\
+    659 秒 & agent3（請求書）が作業を終えて抜ける \\
+    894 秒 & 税のルール変更 $\Rightarrow$ agent2 が \texttt{category} を \texttt{\textbf{sku}} に変える案を出す \\
+    986 秒 & agent3 抜きで確定 $\Rightarrow$ agent3 のコードは古いまま、\textbf{税額が黙って間違う} \\
+  \end{tabular}
+
+  \vspace{0.3em}
+  \small A は「故障の検出」、B は「メンバー構成の変更」[10] の問題。一部は私のプロトコル設計の欠陥。
+  \refbox{[10] K. Birman et al., ``Reliable Communication in the Presence of Failures,'' ACM TOCS 5(1), 1987.}
+\end{frame}
+
+% ===============================================================
+\section{考察と今後}
+\begin{frame}{分かったこと・分かっていないこと}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{分かったこと}
+      \begin{itemize}
+        \item 知識が分かれているとき、全員一致の手順は成功を 1/10 から 8/10 に上げた
+        \item 確定した決定と矛盾するコードは見つからなかった
+        \item 失敗は分散システムの古典的な問題と同じ形で現れた
+      \end{itemize}
+    \end{column}
+    \pause
+    \begin{column}{0.48\textwidth}
+      \textbf{分かっていないこと}
+      \begin{itemize}
+        \item 古い決定のまま書くか（未検証）
+        \item 長い作業・別のモデルでも従うか
+        \item advisory と enforced の差（回数が少なく、条件に2点の違い）
+        \item タスクが自作の1種類
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ===============================================================
+\begin{frame}{リサーチクエスチョン：ここまでで具体化した問い}
+  \small
+  \textbf{設定}：まとめ役も共有の記録もない LLM エージェント3体が、知識を分け持って1つのシステムを作る
+  \vspace{0.5em}
+
+  \begin{tabular}{p{0.9cm}p{9.0cm}p{2.6cm}}
+    \toprule
+     & 問い & 現状 \\
+    \midrule
+    RQ1 & 全員一致の手順（2相コミット型）を与えると、手順なしより成功率は上がるか & \textbf{答えあり} \\
+    \leavevmode\pause RQ2 & 確定した決定が自分の記録に表示された後、それと矛盾する／古いままのコードを書くか & 一部（矛盾のみ） \\
+    \leavevmode\pause RQ3 & 参加者が止まる・抜けるとき、どんな規則があれば「使う側の知らないうちに決定が変わる」失敗を防げるか & \textbf{次の課題} \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.6em}
+  \pause
+  \footnotesize RQ1・RQ2 は結果1・2で答えた問い、RQ3 は結果3の失敗から生まれた問い
+\end{frame}
+
+
+\end{document}

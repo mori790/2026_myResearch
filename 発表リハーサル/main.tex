@@ -1,0 +1,190 @@
+\documentclass[aspectratio=169,11pt,xcolor=table]{beamer}
+\usetheme{Madrid}
+\setbeamertemplate{navigation symbols}{}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{positioning,arrows.meta,shapes.symbols}
+
+\title[Agreement That Holds]{Agreement That Holds: Comparing Advisory and Enforced\\Consensus for LLM Agents Without Shared Memory}
+\subtitle{Research Concept}
+\author{Chiharu Tomimori}
+\institute{Institute of Science Tokyo}
+\date{2026}
+
+\newcommand{\refbox}[1]{\vfill\begin{beamercolorbox}[wd=\textwidth,sep=3pt]{block body}\tiny #1\end{beamercolorbox}}
+\tikzset{
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  ag/.style={circle, draw, fill=blue!10, minimum size=0.6cm, font=\scriptsize},
+  ob/.style={draw, rounded corners, fill=green!10, font=\scriptsize, minimum width=1.1cm, minimum height=0.45cm},
+  ph/.style={font=\scriptsize\bfseries, text=red!70!black},
+}
+
+\begin{document}
+
+% ===============================================================
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ===============================================================
+\begin{frame}{Context: Many LLM Agents Work Together, and Fail to Stay Aligned}
+  \small
+  \begin{itemize}
+    \item Teams grow large: about 10,000 agents on one math problem [1]
+    \pause
+    \item In 7 multi-agent frameworks, failures came from [2]:
+  \end{itemize}
+  \vspace{0.2em}
+  \centering
+  \begin{tabular}{lr}
+    \toprule
+    Failure category & Share of failures \\
+    \midrule
+    Specification issues & 41.8\% \\
+    \textbf{Inter-agent misalignment} & \textbf{36.9\%} \\
+    \quad incl.\ reasoning--action mismatch & 14.0\% \\
+    Task verification & 21.3\% \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.5em}
+  \pause
+  \raggedright
+  \textbf{Problem}: agents must \textbf{agree} cheaply, and then each must \textbf{act} on the agreement
+  \refbox{%
+  [1] The Neuron, ``Inside OpenAI's Navier--Stokes Claim,'' Sep.\ 9, 2026.\\
+  {}[2] M. Cemri et al., ``Why Do Multi-Agent LLM Systems Fail?,'' arXiv:2503.13657 (preprint), 2025.}
+\end{frame}
+
+% ===============================================================
+\begin{frame}{Agreements: Two Phases, and Existing Work Stops at Phase 1}
+  \begin{columns}[T]
+    \begin{column}{0.45\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.8, transform shape]
+        \node[draw, rounded corners, fill=gray!15, font=\scriptsize] (p) at (-2.1,0) {prompt};
+        \node[cloud, draw, cloud puffs=12, minimum width=3.0cm, minimum height=2.4cm, fill=orange!8] (cl) at (0.6,0) {};
+        \node[ag] (a) at (0.0,0.5) {A}; \node[ag] (b) at (1.2,0.5) {B}; \node[ag] (c) at (0.6,-0.55) {C};
+        \draw[<->, thin] (a)--(b); \draw[<->, thin] (a)--(c); \draw[<->, thin] (b)--(c);
+        \draw[arr] (p) -- (cl.west);
+        \node[ob] (o1) at (0.0,1.95) {output}; \node[ob] (o2) at (3.0,0.5) {output}; \node[ob] (o3) at (2.4,-1.6) {output};
+        \draw[arr] (a)--(o1); \draw[arr] (b)--(o2); \draw[arr] (c)--(o3);
+        \node[ph] at (0.6,-1.65) {Phase 1: agree};
+        \node[ph] at (3.0,1.25) {Phase 2: output};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.53\textwidth}
+      \small
+      \begin{itemize}
+        \item Same input; \textbf{no shared memory}: each agent keeps its own record and \textbf{private} facts
+        \item Each agent outputs a \textbf{checkable} decision (e.g., accept / reject) to its own user
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \pause
+  \scriptsize
+  \begin{tabular}{p{4.0cm}p{2.4cm}p{6.0cm}}
+    \toprule
+    Existing work & Agents & What is measured \\
+    \midrule
+    Protocol, all-to-all [3] & 4--16 & the vote (Phase 1) \\
+    No protocol, emergence [4,5] & up to 1000 & the vote (Phase 1) \\
+    \textbf{This work} & \textbf{many} & \textbf{Phase 1 cost and Phase 2 conformance} \\
+    \bottomrule
+  \end{tabular}
+  \refbox{%
+  [3] M. Berdoz et al., ``Can AI Agents Agree?,'' arXiv:2603.01213 (preprint), 2026.\\
+  {}[4] G. De Marzo et al., ``Large Language Model Agents Can Coordinate Beyond Human Scale,'' arXiv:2409.02822 (preprint).\\
+  {}[5] A. Flint Ashery et al., ``Emergent Social Conventions and Collective Bias in LLM Populations,'' Science Advances 11(20), 2025.}
+\end{frame}
+
+% ===============================================================
+\begin{frame}{Tools for Agreement: State Machine Replication}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \textbf{Distributed systems}
+      \begin{itemize}\small
+        \item Phase 1: replicas agree on a value [6]; sampling protocols need only a few peers each [7]
+        \item Phase 2: replicas are \textbf{deterministic}, so agreeing implies the same output
+      \end{itemize}
+    \end{column}
+    \pause
+    \begin{column}{0.49\textwidth}
+      \textbf{LLM agents}
+      \begin{itemize}\small
+        \item Phase 1: reading a message costs \textbf{tokens}
+        \item Phase 2: same input gives \textbf{different outputs} [8]
+        \item[] $\Rightarrow$ agreeing does \textbf{not} imply acting on it
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \refbox{%
+  [6] F. B. Schneider, ``Implementing Fault-Tolerant Services Using the State Machine Approach,'' ACM Computing Surveys 22(4), 1990.\\
+  {}[7] Team Rocket et al., ``Scalable and Probabilistic Leaderless BFT Consensus through Metastability,'' arXiv:1906.08936 (preprint), 2019.\\
+  {}[8] S. Ouyang et al., ``An Empirical Study of the Non-determinism of ChatGPT in Code Generation,'' arXiv:2308.02828 (preprint).}
+\end{frame}
+
+% ===============================================================
+\begin{frame}{The Core: Advisory vs.\ Enforced on the Cost--Conformance Trade-off}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=6.8cm, height=5.0cm, xmin=0, xmax=10, ymin=0, ymax=1.08,
+          xlabel={cost: messages read per agent $k$, plus checks}, ylabel={outputs that follow the agreement},
+          xtick=\empty, ytick={0,1}, yticklabels={0\%,100\%}, axis lines=left,
+          label style={font=\scriptsize}, tick label style={font=\scriptsize},
+          legend style={font=\scriptsize, at={(0.97,0.03)}, anchor=south east}]
+          \addplot[thick, dashed, blue!70!black, domain=0.3:10, samples=50] {1-0.8*exp(-0.35*x)};
+          \addlegendentry{advisory}
+          \addplot[thick, dashed, orange!80!black, domain=2.0:10, samples=50] {1-0.25*exp(-0.6*(x-2))};
+          \addlegendentry{enforced}
+          \node[font=\scriptsize, text=red!70!black] at (axis cs:6.2,0.5) {hypothesis (not measured)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \small
+      \textbf{Advisory}: the prompt asks agents to follow the agreement
+      \begin{itemize}\footnotesize
+        \item cheap, but no guarantee; with fewer reads, agents know less \textbf{why}
+      \end{itemize}
+      \pause
+      \textbf{Enforced}: each output is checked against the agreement and sent back if it differs
+      \begin{itemize}\footnotesize
+        \item reliable, but checks add cost
+      \end{itemize}
+      \pause
+      \vspace{0.2em}
+      Analogy: the consistency vs.\ latency trade-off in distributed storage
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ===============================================================
+\begin{frame}{Research Questions and One-Year Plan}
+  \small
+  \begin{tabular}{p{0.9cm}p{11.6cm}}
+    \toprule
+    RQ1 & As agents $n$ grow and reads $k$ shrink, how do agreement success and token cost change? \\
+    RQ2 & After agreeing, how often does each agent's output follow the agreement, and how does it depend on $k$? \\
+    RQ3 & Where do \textbf{advisory} and \textbf{enforced} consensus sit on the cost--conformance trade-off, also with a minority of adversarial agents? \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.8em}
+  \pause
+  \centering
+  \begin{tikzpicture}[t/.style={draw, rounded corners, fill=blue!8, align=center, font=\footnotesize, text width=2.6cm, minimum height=1.15cm}]
+    \node[t] (a) {\textbf{Dec--Jan}\\task, system model, survey};
+    \node[t, right=0.25cm of a] (b) {\textbf{Feb--Apr}\\RQ1, RQ2: measure};
+    \node[t, right=0.25cm of b] (c) {\textbf{May--Jul}\\RQ3: advisory vs.\ enforced};
+    \node[t, right=0.25cm of c, fill=orange!20] (d) {\textbf{Summer}\\submit to an international conference};
+    \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
+  \end{tikzpicture}
+\end{frame}
+
+\end{document}

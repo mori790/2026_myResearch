@@ -1,0 +1,199 @@
+\documentclass[aspectratio=169,11pt,xcolor=table]{beamer}
+\usetheme{Madrid}
+\setbeamertemplate{navigation symbols}{}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.symbols}
+
+\title[Agreement That Holds]{Agreement That Holds: Comparing Advisory and Enforced\\Consensus for LLM Agents Without Shared Memory}
+\subtitle{Research Concept}
+\author{Chiharu Tomimori}
+\institute{D\'efago Lab}
+\date{\today}
+
+\newcommand{\refbox}[1]{\vfill\begin{beamercolorbox}[wd=\textwidth,sep=3pt]{block body}\tiny #1\end{beamercolorbox}}
+\tikzset{
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  ag/.style={circle, draw, fill=blue!10, minimum size=0.6cm, font=\scriptsize},
+  ob/.style={draw, rounded corners, fill=green!10, font=\scriptsize, minimum width=1.1cm, minimum height=0.45cm},
+  ph/.style={font=\scriptsize\bfseries, text=red!70!black},
+  bx/.style={draw, rounded corners, align=center, font=\footnotesize, minimum height=0.75cm},
+}
+
+\begin{document}
+
+% ===============================================================
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ===============================================================
+\begin{frame}{Background: Two Requirements}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \textbf{1. Sometimes there is no leader}
+      \begin{itemize}\small
+        \item Many systems use a leader (orchestrator), so agents need not agree
+        \item But in some settings, a leader \textbf{cannot} or \textbf{should not} be used:
+        \begin{itemize}\footnotesize
+          \item across organizations: 150+ organizations use the A2A protocol [1]; \textbf{no one is in charge}
+          \item too many agents: one leader must read \textbf{every} agent's messages
+          \item failure: a leader is a \textbf{single point of failure}
+        \end{itemize}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \uncover<2->{%
+      \textbf{2. Agreeing is not enough}
+      \begin{itemize}\small
+        \item Failures in 7 multi-agent frameworks [2]:
+      \end{itemize}
+      \centering\footnotesize
+      \begin{tabular}{lr}
+        \toprule
+        Inter-agent misalignment & \textbf{36.9\%} \\
+        \quad incl.\ \textbf{reasoning--action mismatch} & \textbf{14.0\%} \\
+        Specification issues & 41.8\% \\
+        Task verification & 21.3\% \\
+        \bottomrule
+      \end{tabular}
+
+      \raggedright\small
+      \vspace{0.3em}
+      $\Rightarrow$ agents say one thing and do another}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.6em}
+  \uncover<3->{\textbf{Problem}: in such settings, agents must agree \textbf{among themselves},\\ and then each must \textbf{act on} the agreement}
+  \refbox{%
+  [1] Linux Foundation, ``A2A Protocol Surpasses 150 Organizations, Lands in Major Cloud Platforms, and Sees Enterprise Production Use in First Year,'' press release, Apr.\ 2026.\\
+  \uncover<2->{[2] M. Cemri et al., ``Why Do Multi-Agent LLM Systems Fail?,'' arXiv:2503.13657 (preprint), 2025.}}
+\end{frame}
+
+% ===============================================================
+\begin{frame}{Agreement in Two Phases}
+  \begin{columns}[T]
+    \begin{column}{0.42\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.78, transform shape]
+        \node[draw, rounded corners, fill=gray!15, font=\scriptsize] (p) at (-2.4,0) {same input};
+        \node[cloud, draw, cloud puffs=13, minimum width=3.6cm, minimum height=3.0cm, fill=orange!8] (cl) at (0.6,-0.1) {};
+        \node[ag] (a) at (0.0,0.75) {A}; \node[ag] (b) at (1.2,0.75) {B}; \node[ag] (c) at (0.6,-0.15) {C};
+        \draw[<->, thin] (a)--(b); \draw[<->, thin] (a)--(c); \draw[<->, thin] (b)--(c);
+        \node[ph] at (0.6,-0.85) {Phase 1: agree};
+        \draw[arr] (p) -- (cl.west);
+        \node[ob] (o1) at (0.0,2.2) {output}; \node[ob] (o2) at (3.4,0.75) {output}; \node[ob] (o3) at (3.4,-0.4) {output};
+        \draw[arr] (a)--(o1); \draw[arr] (b)--(o2); \draw[arr] (c)--(o3);
+        \node[ph] at (3.4,1.45) {Phase 2: act};
+        \node[font=\scriptsize, align=center] at (-2.3,-1.4) {A, B, C:\\LLM agents};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      \small
+      \begin{itemize}\setlength{\itemsep}{0pt}
+        \item No shared memory: each agent has its own log and \textbf{private} facts
+        \item \textbf{Phase 1 (agree)}: agents exchange messages and each decides a value (e.g., accept / reject)
+        \item \textbf{Phase 2 (act)}: each agent sends its own output to its own user
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \pause
+  \vspace{0.1em}
+  \scriptsize
+  \begin{tabular}{>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{2.6cm}}
+    \toprule
+    Work & Agents & Phase 1: what is measured & Phase 2 \\
+    \midrule
+    Protocol, all-to-all [3] & 4--16 & valid-agreement rate; failures to finish & --- \\
+    No protocol, emergence [4,5] & up to 1000 & does a shared choice emerge? largest group size that agrees & --- \\
+    \textbf{This work} & \textbf{10 $\rightarrow$ 1000} & \textbf{valid-agreement rate, as in [3]; tokens read per agent} & \textbf{share of outputs matching} \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.2em}
+  \tiny Range: 10 overlaps [3]; 1000 is the largest scale in [4]. In [3], agreement already degrades as the group grows.
+  \refbox{%
+  [3] M. Berdoz et al., ``Can AI Agents Agree?,'' arXiv:2603.01213 (preprint), 2026.\\
+  {}[4] G. De Marzo et al., ``Large Language Model Agents Can Coordinate Beyond Human Scale,'' arXiv:2409.02822 (preprint).\\
+  {}[5] A. Flint Ashery et al., ``Emergent Social Conventions and Collective Bias in LLM Populations,'' Science Advances 11(20), 2025.}
+\end{frame}
+
+% ===============================================================
+\begin{frame}{Where LLM Agents Differ from State Machine Replication}
+  \small
+  \centering
+  \begin{tabular}{>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{6.2cm}}
+    \toprule
+     & State machine replication assumes [6] & \leavevmode\uncover<2->{LLM agents} \\
+    \midrule
+    Phase 1 & reading a message is \textbf{cheap} & \leavevmode\uncover<2->{each message read costs \textbf{tokens} and context} \\
+    \addlinespace
+    Phase 1 & correct nodes \textbf{always follow} the protocol & \leavevmode\uncover<2->{honest agents \textbf{sometimes deviate}; agreement often fails to finish [3]} \\
+    \addlinespace
+    Phase 2 & replicas are \textbf{deterministic}: same value $\Rightarrow$ same output & \leavevmode\uncover<2->{same input $\Rightarrow$ \textbf{different outputs} [7]} \\
+    \bottomrule
+  \end{tabular}
+
+  \refbox{%
+  [6] F. B. Schneider, ``Implementing Fault-Tolerant Services Using the State Machine Approach,'' ACM Computing Surveys 22(4), 1990.\\
+  \uncover<2->{[7] S. Ouyang et al., ``An Empirical Study of the Non-determinism of ChatGPT in Code Generation,'' arXiv:2308.02828 (preprint).}}
+\end{frame}
+
+% ===============================================================
+\begin{frame}{The Core: Advisory vs.\ Enforced, in Both Phases}
+  \small
+  \textbf{Advisory}: the prompt asks the LLM to follow the rule\\
+  \textbf{Enforced}: a program applies the rule; the LLM only makes the judgment
+  \vspace{0.6em}
+
+  \centering\footnotesize
+  \begin{tabular}{>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{5.6cm}}
+    \toprule
+     & \textbf{Advisory} & \leavevmode\uncover<2->{\textbf{Enforced}} \\
+    \midrule
+    \textbf{Phase 1}\newline(agree) & the prompt explains the protocol; agents count votes and decide by themselves & \leavevmode\uncover<2->{a program counts votes and decides once the threshold is met; the LLM only chooses its vote} \\
+    \addlinespace
+    \textbf{Phase 2}\newline(act) & the prompt says ``follow the agreed value''; the output goes to the user unchecked & \leavevmode\uncover<2->{a checker compares the output with the agreed value and sends it back if they differ} \\
+    \addlinespace
+    \textbf{Expected cost} & no extra cost, but no guarantee & \leavevmode\uncover<2->{the rule holds by construction, but checks and retries cost tokens; retries may not end} \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.5em}
+  \raggedright\small
+  \uncover<3->{\textbf{Question}: as the team grows, which one keeps the agreement at lower cost?}
+\end{frame}
+
+% ===============================================================
+\begin{frame}{Research Questions and One-Year Plan}
+  \small
+  $n$: number of agents \quad $k$: number of other agents whose messages each agent reads
+  \vspace{0.3em}
+
+  \begin{tabular}{>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{10.2cm}}
+    \toprule
+    RQ1 (Phase 1) & As $n$ grows and $k$ shrinks, how do agreement success and token cost change? \\
+    RQ2 (Phase 2) & After agreeing, what share of outputs match the agreement, and how does it depend on $k$? \\
+    RQ3 (both) & Which keeps the agreement at lower cost, \textbf{advisory} or \textbf{enforced}, also with a few adversarial agents? \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.8em}
+  \pause
+  \centering
+  \begin{tikzpicture}[t/.style={draw, rounded corners, fill=blue!8, align=center, font=\footnotesize, text width=2.6cm, minimum height=1.25cm}]
+    \node[t] (a) {\textbf{Dec--Jan}\\task, system model, survey};
+    \node[t, right=0.25cm of a] (b) {\textbf{Feb--Apr}\\RQ1, RQ2\\$n = 10 \rightarrow 100$};
+    \node[t, right=0.25cm of b] (c) {\textbf{May--Jul}\\RQ3; small models up to $n = 1000$};
+    \node[t, right=0.25cm of c, fill=orange!20] (d) {\textbf{Summer}\\submit to a conference};
+    \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
+  \end{tikzpicture}
+\end{frame}
+
+% ===============================================================
+
+
+\end{document}

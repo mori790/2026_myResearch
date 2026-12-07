@@ -1,0 +1,237 @@
+\documentclass[aspectratio=169,xcolor=table]{beamer}
+\usetheme{isct}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{pifont}
+\newcommand{\yes}{\textcolor{green!50!black}{\ding{51}}}
+\newcommand{\kw}[1]{\textbf{\textcolor{red!75!black}{#1}}}
+\newcommand{\no}{\textcolor{red!80!black}{\ding{55}}}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.symbols}
+
+\title[Agreement That Holds]{\LARGE Agreement That Holds: Comparing Advisory and Enforced Consensus for LLM Agents Without Shared Memory}
+% \subtitle{Research Concept}
+\author{Chiharu Tomimori}
+\institute{Science Tokyo --- D\'efago-Lab}
+\date{2026}
+
+\newcommand{\refbox}[1]{\vfill\begin{beamercolorbox}[wd=\textwidth,sep=3pt]{block body}\tiny #1\end{beamercolorbox}}
+\tikzset{
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  ag/.style={circle, draw, fill=blue!10, minimum size=0.6cm, font=\scriptsize},
+  ob/.style={draw, rounded corners, fill=green!10, font=\scriptsize, minimum width=1.1cm, minimum height=0.45cm},
+  ph/.style={font=\scriptsize\bfseries, text=red!70!black},
+  bx/.style={draw, rounded corners, align=center, font=\footnotesize, minimum height=0.75cm},
+}
+
+\begin{document}
+
+% ===============================================================
+\begin{frame}[title_D]
+  \titlepage
+\end{frame}
+
+% ===============================================================
+\begin{frame}{Background: Agreeing Is Not Enough}
+  \centering
+  \begin{tikzpicture}[
+      pan/.style={draw, rounded corners, minimum width=3.7cm, minimum height=3.3cm},
+      tag/.style={font=\scriptsize\bfseries},
+      captxt/.style={font=\scriptsize, align=center}]
+    % ---- panel 1: leader-based
+    \node[pan] (P1) at (0,0) {};
+    \node[tag, anchor=north] at (P1.north) {Leader-based};
+    \node[ag, fill=gray!25, dashed] (L) at (0,0.6) {L};
+    \node[ag] (a1) at (-0.9,-0.6) {A}; \node[ag] (b1) at (0,-0.6) {B}; \node[ag] (c1) at (0.9,-0.6) {C};
+    \draw[arr, gray] (L)--(a1); \draw[arr, gray] (L)--(b1); \draw[arr, gray] (L)--(c1);
+    \node[font=\tiny] at (-0.9,-1.05) {Org 1}; \node[font=\tiny] at (0,-1.05) {Org 2}; \node[font=\tiny] at (0.9,-1.05) {Org 3};
+    \draw[red!80!black, line width=1.6pt] (-0.35,0.25)--(0.35,0.95) (-0.35,0.95)--(0.35,0.25);
+    \node[captxt, anchor=north] at (0,-1.75) {different orgs [1], own rules\\$\Rightarrow$ hard to rely on one leader};
+    % ---- panel 2: agree among themselves
+    \uncover<2->{
+    \draw[arr] (2.0,0)--(2.4,0);
+    \node[pan] (P2) at (4.4,0) {};
+    \node[tag, anchor=north] at (P2.north) {Phase 1: agree};
+    \node[ag] (a2) at (3.8,0.35) {A}; \node[ag] (b2) at (5.0,0.35) {B}; \node[ag] (c2) at (4.4,-0.6) {C};
+    \draw[<->, thin] (a2)--(b2); \draw[<->, thin] (a2)--(c2); \draw[<->, thin] (b2)--(c2);
+    \node[font=\scriptsize] at (4.4,-1.25) {all: ``reject''};
+    \node[captxt, anchor=north] at (4.4,-1.75) {agree among themselves};
+    }
+    % ---- panel 3: act
+    \uncover<3->{
+    \draw[arr] (6.4,0)--(6.8,0);
+    \node[pan] (P3) at (8.8,0) {};
+    \node[tag, anchor=north] at (P3.north) {Phase 2: act};
+    \node[ag] (a3) at (7.9,0.55) {A}; \node[ag] (b3) at (7.9,-0.15) {B}; \node[ag] (c3) at (7.9,-0.85) {C};
+    \node[ob] (oa) at (9.4,0.55) {reject}; \node[ob] (ob) at (9.4,-0.15) {reject};
+    \node[ob, fill=red!15] (oc) at (9.4,-0.85) {accept};
+    \draw[arr] (a3)--(oa); \draw[arr] (b3)--(ob); \draw[arr] (c3)--(oc);
+    \node[font=\small\bfseries, text=red!80!black] at (10.35,-0.85) {$\times$};
+    \node[captxt, anchor=north] at (8.8,-1.75) {C follows its own rule};
+    }
+  \end{tikzpicture}
+
+  \medskip
+  \raggedright\footnotesize
+  \uncover<3->{Inter-agent misalignment: 32.3\% of failures, incl.\ 13.2\% reasoning--action mismatch [2]}
+  \refbox{%
+  [1] Linux Foundation, ``A2A Protocol Surpasses 150 Organizations, Lands in Major Cloud Platforms, and Sees Enterprise Production Use in First Year,'' press release, Apr.\ 2026. \url{https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year} (accessed Nov.\ 25, 2026).\\
+  \uncover<3->{[2] M. Cemri et al., ``Why Do Multi-Agent LLM Systems Fail?,'' in Proc.\ NeurIPS (Datasets and Benchmarks Track), 2025.}}
+\end{frame}
+
+% ===============================================================
+\begin{frame}{Prior Work Evaluates Only Phase 1}
+  \small
+  \begin{itemize}
+    \item \textbf{Phase 1 (agree)}: agents share information and converge on a value
+    \item \textbf{Phase 2 (act)}: each agent sends its own output to its own user
+  \end{itemize}
+  \smallskip
+  \centering
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{lccccc}
+    \toprule
+     & Agents & \shortstack{No shared\\memory} & \shortstack{Agents\\decide} & \shortstack{Phase 1\\agree} & \shortstack{Phase 2\\act} \\
+    \midrule
+    Berdoz et al.\ [3] & 4--16 & \yes & \yes & \yes & \no \\
+    De Marzo et al.\ [4] & 10--1000 & \no & \no & \yes & \no \\
+    Ashery et al.\ [5] & 24--200 & \yes & \no & \yes & \no \\
+    \midrule
+    \uncover<2->{\textbf{This work}} & \uncover<2->{\textbf{10--1000}} & \uncover<2->{\yes} & \uncover<2->{\yes} & \uncover<2->{\yes} & \uncover<2->{\yes} \\
+    \bottomrule
+  \end{tabular}
+
+  \smallskip
+  \footnotesize \yes\ = setting used / phase evaluated in the paper
+  \refbox{%
+  [3] F. Berdoz et al., ``Can AI Agents Agree?,'' arXiv:2603.01213, 2026.\\
+  {}[4] G. De Marzo et al., ``AI Agents Can Coordinate via Majority-Following Beyond Human Scale,'' Science Advances 12(33), eaea6091, 2026.\\
+  {}[5] A. Flint Ashery et al., ``Emergent Social Conventions and Collective Bias in LLM Populations,'' Science Advances 11(20), eadu9368, 2025.}
+\end{frame}
+
+% ===============================================================
+\begin{frame}{Where LLM Agents Differ from\\State Machine Replication}
+  \centering
+  \begin{tikzpicture}[
+      pan/.style={draw, rounded corners, minimum width=5.4cm, minimum height=4.5cm},
+      rep/.style={draw, rounded corners=1pt, fill=blue!10, minimum size=0.6cm, font=\scriptsize},
+      val/.style={font=\scriptsize, text=gray!30!black},
+      phl/.style={font=\scriptsize\bfseries, text=red!70!black, align=center}]
+    % phase labels
+    \node[phl] at (-3.55,0.75) {Phase 1\\agree};
+    \node[phl] at (-3.55,-1.0) {Phase 2\\act};
+    % ---- SMR
+    \node[pan] (P1) at (0,0) {};
+    \node[font=\small\bfseries, anchor=north] at (P1.north) {State machine replication [6]};
+    \foreach \x/\n in {-1.5/A, 0/B, 1.5/C}{
+      \node[ag] (r\n) at (\x,0.75) {\n};
+      \node[val] at (\x,1.4) {``reject''};
+      \node[ob] (o\n) at (\x,-1.0) {reject};
+      \draw[arr] (r\n) -- (o\n);
+    }
+    \draw[<->, thin] (rA)--(rB); \draw[<->, thin] (rB)--(rC); \draw[<->, thin] (rA) to[bend left=20] (rC);
+    \draw[dashed, gray] (-2.6,-0.15)--(2.6,-0.15);
+    \node[font=\scriptsize, text=green!40!black] at (0,-1.75) {deterministic $\Rightarrow$ same output};
+    % ---- LLM agents
+    \uncover<2->{
+    \node[pan] (P2) at (6.2,0) {};
+    \node[font=\small\bfseries, anchor=north] at (P2.north) {LLM agents};
+    \foreach \x/\n in {4.7/A, 6.2/B, 7.7/C}{
+      \node[ag] (a\n) at (\x,0.75) {\n};
+      \node[val] at (\x,1.4) {``reject''};
+    }
+    \draw[<->, thin] (aA)--(aB); \draw[<->, thin] (aB)--(aC); \draw[<->, thin] (aA) to[bend left=20] (aC);
+    \draw[dashed, gray] (3.6,-0.15)--(8.8,-0.15);
+    \node[ob] (oA) at (4.7,-1.0) {reject}; \draw[arr] (aA)--(oA);
+    \node[ob] (oB) at (6.2,-1.0) {reject}; \draw[arr] (aB)--(oB);
+    \node[ob, fill=red!15] (oC) at (7.7,-1.0) {accept}; \draw[arr] (aC)--(oC);
+    \node[font=\scriptsize, text=red!70!black] at (6.2,-1.75) {not deterministic [7] $\Rightarrow$ may differ};
+    }
+  \end{tikzpicture}
+
+  \smallskip
+  \uncover<3->{For LLM agents, \textbf{Phase 2} becomes a problem}
+  \refbox{%
+  [6] F. B. Schneider, ``Implementing Fault-Tolerant Services Using the State Machine Approach,'' ACM Computing Surveys 22(4), 299--319, 1990.\\
+  \uncover<2->{[7] S. Ouyang et al., ``An Empirical Study of the Non-determinism of ChatGPT in Code Generation,'' ACM Trans.\ Softw.\ Eng.\ Methodol.\ 34(2), 42, 2025.}}
+\end{frame}
+
+% ===============================================================
+\begin{frame}{The Core: Advisory vs.\ Enforced, in Both Phases}
+  \centering
+  \begin{tikzpicture}[
+      pan/.style={draw, rounded corners, minimum width=5.4cm, minimum height=4.3cm},
+      chk/.style={draw, fill=white, font=\tiny, inner sep=2pt},
+      phl/.style={font=\scriptsize\bfseries, text=red!70!black, align=center}]
+    \node[phl] at (-3.55,0.6) {Phase 1\\agree};
+    \node[phl] at (-3.55,-1.15) {Phase 2\\act};
+    % ---- Advisory
+    \node[pan] (P1) at (0,-0.15) {};
+    \node[font=\small\bfseries, anchor=north, align=center] at (P1.north) {Advisory\\[-2pt]\scriptsize rule in the prompt};
+    \foreach \x/\n in {-1.5/A, 0/B, 1.5/C}{
+      \node[ag] (v\n) at (\x,0.6) {\n};
+    }
+    \draw[<->, thin] (vA)--(vB); \draw[<->, thin] (vB)--(vC); \draw[<->, thin] (vA) to[bend left=20] (vC);
+    \draw[dashed, gray] (-2.6,-0.3)--(2.6,-0.3);
+    \node[ob] (pA) at (-1.5,-1.15) {reject}; \draw[arr] (vA)--(pA);
+    \node[ob] (pB) at (0,-1.15) {reject}; \draw[arr] (vB)--(pB);
+    \node[ob, fill=red!15] (pC) at (1.5,-1.15) {accept}; \draw[arr] (vC)--(pC);
+    % ---- Enforced
+    \uncover<2->{
+    \node[pan] (P2) at (6.2,-0.15) {};
+    \node[font=\small\bfseries, anchor=north, align=center] at (P2.north) {Enforced\\[-2pt]\scriptsize rule in each agent's \textcolor{orange!80!black}{program}};
+    \foreach \x/\n in {4.7/A, 6.2/B, 7.7/C}{
+      \node[ag, draw=orange!80!black, line width=1.6pt] (e\n) at (\x,0.6) {\n};
+      \node[chk, draw=orange!80!black, line width=1pt, fill=orange!10] (c\n) at (\x,-0.85) {check};
+      \draw[->] (e\n)--(c\n);
+    }
+    \draw[<->, thin] (eA)--(eB); \draw[<->, thin] (eB)--(eC); \draw[<->, thin] (eA) to[bend left=20] (eC);
+    \draw[dashed, gray] (3.6,-0.3)--(8.8,-0.3);
+    \node[ob] (qA) at (4.7,-1.6) {reject}; \draw[arr] (cA)--(qA);
+    \node[ob] (qB) at (6.2,-1.6) {reject}; \draw[arr] (cB)--(qB);
+    \node[ob] (qC) at (7.7,-1.6) {reject}; \draw[arr] (cC)--(qC);
+    \draw[->, red!70!black, thick] (cC.east) to[bend right=60] (eC.east);
+    }
+  \end{tikzpicture}
+
+  \smallskip
+  \uncover<3->{%
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+     & Low cost & Outputs match the agreement & Never aborts \\
+    \midrule
+    Advisory & \yes & \no & \yes \\
+    Enforced & \no & \yes & \no \\
+    \bottomrule
+  \end{tabular}}
+\end{frame}
+
+% ===============================================================
+\begin{frame}{Research Questions and One-Year Plan}
+  \small
+  \renewcommand{\arraystretch}{1.7}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{11.0cm}}
+    \toprule
+    \leavevmode\uncover<1->{\textbf{RQ1}\newline\footnotesize Phase 1} & \leavevmode\uncover<1->{As the team grows, how do \kw{agreement success} and \kw{token cost} change?} \\
+    \leavevmode\uncover<2->{\textbf{RQ2}\newline\footnotesize Phase 2} & \leavevmode\uncover<2->{After agreeing, how often do \kw{outputs match} the agreement?} \\
+    \leavevmode\uncover<3->{\textbf{RQ3}\newline\footnotesize both} & \leavevmode\uncover<3->{\kw{advisory vs.\ enforced}: which reaches agreement \emph{and} makes outputs follow it at lower \kw{cost}?} \\
+    \bottomrule
+  \end{tabular}
+
+  \medskip
+  \uncover<4->{%
+  \centering
+  \begin{tikzpicture}[t/.style={draw, rounded corners, align=center, font=\footnotesize, text width=2.6cm, minimum height=1.15cm}]
+    \node[t] (a) {\textbf{Dec--Jan}\\task, system model, survey};
+    \node[t, right=0.25cm of a] (b) {\textbf{Feb--Apr}\\RQ1, RQ2\\10 $\rightarrow$ 100 agents};
+    \node[t, right=0.25cm of b] (c) {\textbf{May--Jul}\\RQ3; up to 1000 agents};
+    \node[t, right=0.25cm of c] (d) {\textbf{Summer}\\submit to a conference};
+    \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
+  \end{tikzpicture}}
+\end{frame}
+
+% ===============================================================
+
+
+\end{document}
