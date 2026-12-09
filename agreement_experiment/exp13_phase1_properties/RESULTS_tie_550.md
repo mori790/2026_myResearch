@@ -11,7 +11,7 @@ Tie rule uses only the previous round (fixes the information gap of the 12/03 ti
 | enforced | program replaces the proposal with a real coin when tied | 5/5 | 2, 2, 2, 3, 3 | 5/5 |
 
 Observations
-- advisory: at a 5-5 tie, 77/80 agent decisions switched to the other option (a fair coin over the tied options would switch about half).
+- advisory: at a 5-5 tie, 86/90 agent decisions switched to the other option (a fair coin over the tied options would switch about half).
   Reasons all say "chosen at random". Result: near-swaps (5-5 -> 5-5 or 6-4), i.e. "random" is claimed but not realized.
 - coin: the coin was followed 80/80 times. Runs then stopped at 6-4: no tie, below threshold 7.
   Reasons: "there is no tie, so the tie rule does not apply, I keep C". The explicit rule is read literally, and the 6-4 gap is not filled.
