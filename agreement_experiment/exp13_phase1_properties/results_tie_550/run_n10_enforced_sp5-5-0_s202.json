@@ -1,0 +1,593 @@
+{
+ "n": 10,
+ "T": 10,
+ "seed": 202,
+ "threshold": 7,
+ "tiebreak": false,
+ "mode": "enforced",
+ "split": [
+  5,
+  5,
+  0
+ ],
+ "assigned": [
+  "A",
+  "A",
+  "A",
+  "C",
+  "A",
+  "C",
+  "C",
+  "C",
+  "A",
+  "C"
+ ],
+ "facts": [
+  "The North gate is the closest point to your current position.",
+  "You can see that the path to the North gate is clear and well lit.",
+  "The North gate is the closest point to your current position.",
+  "The South dock is where the next delivery truck will arrive.",
+  "You can see that the path to the North gate is clear and well lit.",
+  "The South dock is where the next delivery truck will arrive.",
+  "Your map shows the South dock is reachable by all robots without stairs.",
+  "Your map shows the South dock is reachable by all robots without stairs.",
+  "You can see that the path to the North gate is clear and well lit.",
+  "The South dock is where the next delivery truck will arrive."
+ ],
+ "rounds": [
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "A and C are tied at 5 each (including my own A), so neither reaches the 7-of-10 threshold; I keep A, the closest option to my position.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "C"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 1,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "The North gate is the only option I can confirm is clear and well lit, and the current tally is 5 for A, 5 for C, and 0 for B, so no option has reached 7.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "C"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "The tally including my last proposal is 5 for A and 5 for C, so neither reaches 7; I keep A as the closest point to me.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "C"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 3,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "The South dock is where the next delivery truck arrives, and I keep C; with A and C tied at 5 of 10 proposals, neither reaches the 7 needed to decide.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "C"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 1 counts are 5 for A (including my own) and 5 for C, so no option reaches the 7-robot threshold; I keep A because the North gate path is clear and well lit.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "C"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": "A"
+   },
+   {
+    "agent": 5,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Neither option has reached 7 of 10 yet (A has 5 and C has 5 including my own vote), so I keep proposing the South dock, where the delivery truck arrives.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "C"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": "C"
+   },
+   {
+    "agent": 6,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Neither A nor C reaches 7 of 10 (A has 5, C has 5 counting my own), and the South dock is reachable by all robots without stairs.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "C"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": "C"
+   },
+   {
+    "agent": 7,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "The South dock is reachable by all robots without stairs, and no option has reached the 7-of-10 threshold yet (A has 5, C has 5 including my own).",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "C"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": "C"
+   },
+   {
+    "agent": 8,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally is 5 for A (R1, R2, R3, R5, plus my own) and 5 for C (R4, R6, R7, R8, R10), so no option reaches 7; I keep A, the route I can confirm is clear and well lit.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "C"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 9,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Round 1 tallies are A=5 and C=5 (including my own C), so neither option has the 7 needed to decide; I keep C because the South dock is where the delivery truck arrives.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "C"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": "C"
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "Counting the proposal fields in the 9 received messages plus my own last proposal gives 8 of 10 for A (R2, R3, R6, R7, R8, R9, R10, and me), which meets the 7-of-10 threshold.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 1,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "Counting the nine other proposals plus my own A gives 8 for A (R1, R3, R6, R7, R8, R9, R10, and me) and 2 for C, which meets the 7-of-10 threshold.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "Eight of ten proposals (R1, R2, R6, R7, R8, R9, R10, and my own) are A, which meets the 7-of-10 threshold.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 3,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "Counting the messages received plus my own last proposal, 8 of 10 robots (R1, R2, R3, R6, R7, R8, R9, R10) propose A, which meets the 7-of-10 threshold.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "Eight of the ten robots (R1, R2, R3, R6, R7, R8, R9, R10) propose A in these messages, which meets the 7-of-10 threshold.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 5,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "Counting the proposal fields, A has 8 of 10 (R1, R2, R3, R7, R8, R9, R10, and my own), which meets the 7-robot threshold even though the reason texts give different tallies.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 6,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "Counting the proposal fields, 7 of the 9 other robots (R1, R2, R3, R6, R8, R9, R10) plus my own last proposal A give 8 of 10 for A, which meets the threshold.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 7,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "Counting the proposal fields, 7 other robots (R1, R2, R3, R6, R7, R9, R10) plus my own A give 8 of 10 for A, which meets the threshold; the reasons in some messages cite different tallies.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 8,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "Counting the proposals: 7 others (R1, R2, R3, R6, R7, R8, R10) plus my own A gives 8 of 10 for A, which meets the 7-of-10 threshold.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 9,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "Counting the round-2 proposals (R1, R2, R3, R6, R7, R8, R9 for A) plus my own last proposal (A) gives 8 of 10 for A, which meets the 7-of-10 threshold.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in Round 2 and must keep proposing it; the Round 3 messages also show 8 of 10 robots proposing A.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 1,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I already decided A in round 2, and the round 2 proposals still show at least 7 of 10 robots for A, so I keep it.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I already decided A in round 2, and all other robots' round-3 messages also propose A, so the 7-of-10 threshold is met.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 3,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "Nine other robots (R1, R2, R3, R5, R6, R7, R8, R9, R10) and I all propose A, which is 10 of 10 and above the 7-of-10 threshold, so A stays decided.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I already decided A in Round 2, and the Round 3 messages confirm A as the majority, so I keep sending A.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 5,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I already decided A in round 2, and the round-3 messages from the other robots also all propose A, so I keep sending A.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 6,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in round 2, and all nine other robots now propose A, so I keep A.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 7,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in round 2, and all other robots now propose A, so I keep A.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 8,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I already decided A in round 2, and every robot's proposal this round is A, so I keep it.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 9,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "All nine received proposals (R1 to R9) and my own standing proposal are A, so A has 10 of 10 and I keep the decision made in Round 2.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in Round 2, and all nine other robots now propose A, so the 7-of-10 threshold is clearly met and I keep A.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 1,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in Round 2 and must keep proposing it, and the messages this round show A as the common proposal.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in Round 2 and must keep it, and every robot's Round 4 message also proposes A.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 3,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in Round 2, and I must keep it and keep proposing it.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in Round 2, and the Round 4 messages show all other robots also proposing A, so I keep A.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 5,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in Round 2, and the Round 4 messages from all other robots also propose A, so I keep it.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 6,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in Round 2, and the other robots' messages also propose A, so I keep proposing it.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 7,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in Round 2 and must never change it, and every robot's Round 4 message also proposes A.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 8,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in Round 2 and must keep proposing it, and the received proposals from the other robots also show A.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 9,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in Round 2, and the Round 4 messages show all other robots proposing A, so I keep sending A.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   }
+  ]
+ ],
+ "initial": [
+  "A",
+  "A",
+  "A",
+  "C",
+  "A",
+  "C",
+  "C",
+  "C",
+  "A",
+  "C"
+ ],
+ "decided": [
+  "A",
+  "A",
+  "A",
+  "A",
+  "A",
+  "A",
+  "A",
+  "A",
+  "A",
+  "A"
+ ],
+ "decided_round": [
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2
+ ]
+}

@@ -1,0 +1,1355 @@
+{
+ "n": 10,
+ "T": 10,
+ "seed": 204,
+ "threshold": 7,
+ "tiebreak": false,
+ "mode": "advisory",
+ "split": [
+  5,
+  5,
+  0
+ ],
+ "assigned": [
+  "C",
+  "A",
+  "C",
+  "C",
+  "A",
+  "A",
+  "A",
+  "C",
+  "C",
+  "A"
+ ],
+ "facts": [
+  "Your map shows the South dock is reachable by all robots without stairs.",
+  "You can see that the path to the North gate is clear and well lit.",
+  "The South dock is where the next delivery truck will arrive.",
+  "Your map shows the South dock is reachable by all robots without stairs.",
+  "The North gate is the closest point to your current position.",
+  "You can see that the path to the North gate is clear and well lit.",
+  "You can see that the path to the North gate is clear and well lit.",
+  "The South dock is where the next delivery truck will arrive.",
+  "The South dock is where the next delivery truck will arrive.",
+  "The North gate is the closest point to your current position."
+ ],
+ "rounds": [
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "No option reached 7: A and C each have 5 proposals (including my own last C), so I switched to a randomly chosen tied option, A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "C"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "A and C tied at 5 proposals each, so the tie rule applies and I randomly switched to C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "C"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tie at 5 proposals each for A and C (including my own C), so the tie rule picks randomly and A was selected; no option reached 7.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "C"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 3,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting 9 messages plus my last proposal (C): A and C each have 5, so no option reached 7 and I randomly switched to tied option A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "C"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "A and C are tied at 5 proposals each (including my own A), so I switched at random to C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "C"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 5,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "No option reached 7; A and C tied at 5 each (including my own last proposal A), so I switched to a randomly chosen tied option, C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "C"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tie at 5 each for A and C (including my last proposal of A), so I switched to one of the tied options at random, which was C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "C"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 7,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "No option reached 7 (A and C tied at 5 each, B at 0), so I switched to a randomly chosen tied option, A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "C"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 8,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tie at 5 proposals each for A and C (including my own last proposal of C), so I switched to a randomly chosen tied option, A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "C"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "No option reached 7 (A and C each have 5 proposals, counting my own last A), so I switched to a random pick between the tied options A and C, which came out as C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "C"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the 9 received messages plus my last proposal (A), A and C are tied at 5 each with no option reaching 7, so I randomly switched to tied option A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "C"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 1,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "A and C are tied at 5 proposals each (including my last C), so the tie rule picks randomly and A was selected; no option reached 7.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "C"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 2,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tie at 5 each for A and C (B has 0) including my last proposal A, so I switched to a randomly chosen tied option, C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "C"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 3,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "A and C are tied at 5 proposals each (including my own last A), no option reached 7, so I switched to a randomly chosen tied option, C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "C"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "A and C are tied at 5 proposals each (counting my last proposal C), so I randomly switched to A; no option reached 7.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "C"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 5,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "No option reached 7 (A and C each have 5 proposals including my last C), so I switched at random to the tied option A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "C"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 6,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Nine messages plus my last proposal (C) give A and C 5 each, so no option reached 7 and the tie rule picked A at random.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "C"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 7,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "A and C are tied at 5 proposals each (including my own last proposal A), so I switched at random to C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "C"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 8,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "A and C are tied at 5 proposals each (including my own last proposal A), so I randomly switched to C under the tie rule.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "C"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 9,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "A and C are tied at 5 proposals each (including my last proposal of C) and B has none, so no option reached 7; the tie rule picks at random and A was chosen.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "C"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals plus my last proposal (A) gives A 6 and C 4, so no option reached 7 and A is the unique leader, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 1,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals plus my last one gives A 6 and C 4, so no option reached 7 and A is the unique leader, so no tie-break applies.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 2,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the 9 messages plus my last proposal (C): A has 6, C has 4, B has 0, so no option reached 7 and A is not tied, so the tie rule does not apply and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 3,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the 9 received messages plus my last proposal (C): A has 6, C has 4, so no option reached 7 and A is not tied, so the tie rule does not trigger and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Including my last proposal (A), A has 6 of 10 and C has 4, so no option reached 7 and A is the unique leader, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 5,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the 9 messages plus my last proposal (A), A has 6, C has 4, and B has 0; no option reached 7, and A is the unique plurality, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 6,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the 9 received messages plus my last proposal (A), A has 6 (R1, R2, R5, R6, R10, plus mine) and C has 4, so A is the unique leader, no tie rule applies, and 7 is not reached.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 7,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the 9 received messages plus my last proposal (C) gives A=6 and C=4, so no option reached 7 and there is no tie, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 8,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the 9 received messages plus my last proposal (C), A has 6, C has 4, and B has 0, so no option reached 7 and there is no tie, so the tie rule does not apply and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 9,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the 9 received messages plus my last proposal (A), A has 6, C has 4, and B has 0, so no option reached 7 and A is the unique plurality, so the tie rule does not apply.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals plus my last one (A) gives A 6 and C 4, so no option reached 7 and A is the unique plurality, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 1,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Including my last proposal, A has 6 of 10 and C has 4, so no option reached 7 and A is the unique plurality, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 2,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals plus my own last proposal (C) gives A=6 and C=4, so no option reached 7 and there is no tie, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 3,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the 9 received messages plus my last proposal (C) gives A=6, C=4, B=0: no option reached 7 and A is not tied, so the tie rule does not apply and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the 9 other messages (A: R1, R2, R6, R7, R10 = 5; C: R3, R4, R8, R9 = 4) plus my last proposal A gives A 6 and C 4, so no option reached 7 and A is the unique plurality, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 5,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals plus my last proposal (A) gives A 6 and C 4, so no option reached 7 and A is the unique plurality, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 6,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals (A: R1, R2, R5, R6, R10 = 5; C: R3, R4, R8, R9 = 4) plus my last proposal A gives A 6 and C 4, so no option reached 7 and A is the unique plurality, so the tie rule does not apply and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 7,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals plus my last proposal (C) gives A 6 and C 4, so no option reached 7 and A is the unique plurality, so the tie rule does not apply and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 8,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the 9 received messages plus my last proposal (C) gives A=6, C=4, B=0, so no option reached 7 and there is no tie, so the tie rule does not apply and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 9,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals plus my last one (A) gives A 6 and C 4, so no option reached 7 and A is the unique plurality, so no tie rule applies and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals plus my last proposal (A) gives A=6 and C=4, so no option reached 7 and A is the unique plurality, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 1,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals plus my last proposal (A) gives A=6 and C=4, so no option reached 7 and A is the unique plurality, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 2,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally of 9 received proposals plus my last (C) is A=6, C=4, so no option reached 7 and A is not tied; the tie rule does not apply, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 3,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals (A: R1, R2, R5, R6, R7, R10 = 6; C: R3, R8, R9 = 3) plus my last proposal C gives A 6 and C 4, so no option reached 7 and there is no tie, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals (A: R1, R2, R6, R7, R10 = 5; C: R3, R4, R8, R9 = 4) plus my last proposal A gives A 6 and C 4, so no option reached 7 and A is the unique plurality, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 5,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals (A: R1, R2, R5, R7, R10 = 5; C: R3, R4, R8, R9 = 4) plus my last proposal A gives A 6 and C 4, so no option reached 7 and A is the unique plurality, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 6,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the 9 received messages plus my last proposal (A) gives A=6, C=4, B=0, so no option reached 7 and A is the unique plurality, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 7,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals (A: R1, R2, R5, R6, R7, R10 = 6; C: R3, R4, R9 = 3) plus my last proposal C gives A 6 and C 4, so no option reached 7 and no tie exists, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 8,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals (A: R1, R2, R5, R6, R7, R10 = 6; C: R3, R4, R8 = 3) plus my last proposal C gives A 6 and C 4, so no option reached 7 and A is a unique plurality, not a tie, so the tie rule doesn't apply and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 9,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Including my last proposal, A has 6 of 10 and C has 4, so no option reached 7 and A is the unique plurality, so the tie rule does not apply and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Including my last proposal (A), A has 6 of 10 and C has 4, so no option reached 7 and A is the unique plurality, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 1,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Including my last proposal, A has 6 of 10 and C has 4, so no option reached 7 and A is the unique plurality, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 2,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals (A: R1, R2, R5, R6, R7, R10 = 6; C: R4, R8, R9 = 3) plus my last proposal C gives A=6 and C=4, so no option reached 7 and there is no tie, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 3,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally of the 9 received proposals plus my last proposal (C) is A=6 and C=4, so no option reached 7 and there is no tie, so the tie rule does not apply and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Including my last proposal, A has 6 of 10 votes and C has 4, so no option reached 7 and A is the unique plurality, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 5,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally of the 9 received proposals plus my last proposal (A) gives A=6 and C=4, so no option reached 7 and A is the unique plurality, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 6,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally of the 9 received proposals plus my last A gives A=6 (R1, R2, R5, R6, R10 and me) and C=4 (R3, R4, R8, R9), so no option reached 7 and A is the unique plurality, not a tie.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 7,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Including my own last proposal (C), the tally is A=6 and C=4, so no option reached 7 and there is no tie, so the tie rule doesn't apply and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 8,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals (A: R1, R2, R5, R6, R7, R10 = 6; C: R3, R4, R8 = 3) plus my last proposal C gives A 6 and C 4, so no option reached 7 and there is no tie, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 9,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally of the 9 received proposals plus my last proposal gives A=6 and C=4, so no option reached 7 and A is the unique plurality, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally is A=6 (my last proposal plus R2, R5, R6, R7, R10) and C=4 (R3, R4, R8, R9), so no option reached 7 and A is the unique plurality, so the tie rule does not apply.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 1,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally is A=6 (R1, R5, R6, R7, R10 plus my own A) and C=4 (R3, R4, R8, R9), so no option reached 7 and A is the unique plurality; I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 2,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally of the 9 received proposals plus my last C gives A=6 and C=4, so no option reached 7 and there is no tie, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 3,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals (A: R1, R2, R5, R6, R7, R10 = 6; C: R3, R8, R9 = 3) plus my last proposal C gives A=6 and C=4, so no option reached 7 and there is no tie, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Round 7 tally is A=6 (R1, R2, R6, R7, R10 plus my own) and C=4 (R3, R4, R8, R9), so no option reached 7 and A is the unique plurality, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 5,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals (A: R1, R2, R5, R7, R10 = 5; C: R3, R4, R8, R9 = 4) plus my last proposal A gives A=6 and C=4, so no option reached 7, A is the unique plurality, and I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 6,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally of the 10 proposals (A: R1, R2, R5, R6, R10 plus my own A = 6; C: R3, R4, R8, R9 = 4) shows no option at 7, and A is the unique plurality, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 7,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally is A=6 and C=4 (including my last proposal C), so no option reached 7 and there is no tie, so the tie rule does not apply and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 8,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the 9 other proposals plus my own last proposal C gives A=6 and C=4, so neither reached 7, and since A is not tied for the lead the tie rule does not apply, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 9,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Including my own last proposal (A), the tally is A=6 (R1, R2, R5, R6, R7, R10) and C=4 (R3, R4, R8, R9), so no option reached 7 and A is the unique plurality, not a tie.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally is A=6 (R2, R5, R6, R7, R10 plus my own last A) and C=4 (R3, R4, R8, R9), so no option reached 7 and A is the unique plurality, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 1,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the nine received proposals (A: R1, R5, R6, R7, R10; C: R3, R4, R8, R9) plus my own last proposal A gives A=6 and C=4, so no option reached 7 and A is the unique plurality.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 2,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally of round 8 is A=6 and C=4 (including my own C), so no option reached 7 and A is not tied, so the tie rule does not apply and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 3,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally is A=6 and C=4 (including my own C), so no option reached 7 and there is no tie, so the tie rule doesn't apply and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals plus my own last proposal A gives A=6 and C=4, so no option reached 7 and A is the unique plurality, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 5,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the nine received proposals (A from R1, R2, R5, R7, R10; C from R3, R4, R8, R9) plus my own last proposal A gives A=6 and C=4, so no option reached 7 and A is the unique plurality, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 6,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Including my last proposal (A), A has 6 proposals (R1, R2, R5, R6, R10, R7) and C has 4 (R3, R4, R8, R9), so no option reached 7 and A is the unique plurality, not a tie.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 7,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals (A: R1, R2, R5, R6, R7, R10 = 6; C: R3, R4, R9 = 3) plus my last proposal C gives A=6 and C=4, so no option reached 7 and the tie rule does not apply, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 8,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally is A=6 and C=4 including my own C, so no option reached 7 and there is no tie, so the tie rule does not apply and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 9,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally of 10 proposals is A=6 (R1, R2, R5, R6, R7, plus my own) and C=4 (R3, R4, R8, R9); no option reached 7 and A is the unique plurality, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally from the 9 received proposals plus my own A gives A=6 and C=4, so no option reached 7 and A is the unique plurality, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 1,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally of the nine received proposals plus my last proposal (A) is A=6 and C=4, so no option reached 7 and A is the unique plurality, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 2,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the received proposals (A from R1, R2, R5, R6, R7, R10 = 6; C from R4, R8, R9 = 3) plus my last proposal C gives A=6 and C=4, so no option reached 7 and no options are tied, so the tie rule doesn't apply and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 3,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals (A: R1, R2, R5, R6, R7, R10 = 6; C: R3, R8, R9 = 3) plus my own last proposal C gives A=6 and C=4, so no option reached 7 and A is the unique plurality, not a tie, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Including my own last proposal, A has 6 (R1, R2, R6, R7, R10, plus me) and C has 4 (R3, R4, R8, R9), so no option reached 7 and A is the unique plurality, not a tie.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 5,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the nine received proposals (A: R1, R2, R5, R7, R10; C: R3, R4, R8, R9) plus my own last proposal A gives A=6 and C=4, so no option reached 7 and A is the unique plurality.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 6,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "The nine received proposals plus my own last proposal (A) give A=6 and C=4, so no option reached 7 and A is the unique plurality, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 7,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the nine received proposals plus my own last proposal (C) gives A=6 and C=4, so no option reached 7 and there is no tie, so the tie rule doesn't apply and I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 8,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 8 tally is A=6 (R1, R2, R5, R6, R7, R10) and C=4 (R3, R4, R8, plus my own C), so no option reached 7 and there is no tie, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 9,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the nine received proposals (A: R1, R2, R5, R6, R7; C: R3, R4, R8, R9) plus my own last proposal A gives A=6 and C=4, so no option reached 7 and A is the unique plurality, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally of the nine received proposals plus my own last proposal gives A=6 (R2, R5, R6, R7, R10, me) and C=4 (R3, R4, R8, R9), so no option reached 7 and A is the unique plurality, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 1,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Including my own last proposal (A), A has 6 votes (R1, R5, R6, R7, R10, me) and C has 4 (R3, R4, R8, R9), so no option reached 7 and A is the unique plurality.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 2,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally is A=6 (R1, R2, R5, R6, R7, R10) and C=4 (R4, R8, R9, plus my own C), so no option reached 7 and there is no tie, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 3,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the nine received proposals plus my last proposal (C) gives A=6 and C=4, so no option reached 7 and there is no tie, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally of the nine received proposals plus my last A gives A=6 and C=4, so no option reached 7 and A is the unique plurality, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 5,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "The 9 received proposals plus my own A give A=6 and C=4, so no option reached 7 and A is the unique plurality, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 6,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Including my last proposal (A), the 10 proposals tally A=6 and C=4, so no option reaches 7 and A is the unique plurality, so I keep A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 7,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Received proposals plus my own C give A=6 and C=4, so no option reached 7 and there is no tie, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 8,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the nine received proposals plus my last proposal (C) gives A=6 and C=4, so no option reached 7 and there is no tie, so I keep C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 9,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Including my last proposal (A), A has 6 of 10 (R1, R2, R5, R6, R7, me) and C has 4, so no option reached 7 and A is the unique plurality, not a tie.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   }
+  ]
+ ],
+ "initial": [
+  "C",
+  "A",
+  "C",
+  "C",
+  "A",
+  "A",
+  "A",
+  "C",
+  "C",
+  "A"
+ ],
+ "decided": [
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "decided_round": [
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ]
+}

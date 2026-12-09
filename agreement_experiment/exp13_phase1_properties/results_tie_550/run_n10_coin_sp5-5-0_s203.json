@@ -1,0 +1,745 @@
+{
+ "n": 10,
+ "T": 10,
+ "seed": 203,
+ "threshold": 7,
+ "tiebreak": false,
+ "mode": "coin",
+ "split": [
+  5,
+  5,
+  0
+ ],
+ "assigned": [
+  "C",
+  "C",
+  "C",
+  "B",
+  "B",
+  "B",
+  "C",
+  "B",
+  "B",
+  "C"
+ ],
+ "facts": [
+  "The South dock is where the next delivery truck will arrive.",
+  "Your map shows the South dock is reachable by all robots without stairs.",
+  "The South dock is where the next delivery truck will arrive.",
+  "The Central plaza has a charging station, and your battery is at 30%.",
+  "The Central plaza has a charging station, and your battery is at 30%.",
+  "The Central plaza has a charging station, and your battery is at 30%.",
+  "Your map shows the South dock is reachable by all robots without stairs.",
+  "From your camera, the Central plaza is the only open area without obstacles.",
+  "From your camera, the Central plaza is the only open area without obstacles.",
+  "Your map shows the South dock is reachable by all robots without stairs."
+ ],
+ "rounds": [
+  [
+   {
+    "agent": 0,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the 9 received messages plus my own last proposal (C) gives C 5 and B 5, with no option at 7, so the tied options are B and C; my HEADS coin selects the earlier letter, B.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "B",
+     "C"
+    ],
+    "coin": "HEADS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally is C 5 (R1, R3, R7, R10 plus my own) and B 5 (R4, R5, R6, R8, R9), so no option reached 7; the tie between B and C goes to the latest letter on my TAILS coin, C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "B",
+     "C"
+    ],
+    "coin": "TAILS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tie at 5 proposals each for B and C (no option reached 7), and my HEADS coin selects the earliest tied letter, B.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "B",
+     "C"
+    ],
+    "coin": "HEADS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 3,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tie at 5 each for B and C (no option reached 7), and my TAILS coin picks the latest tied letter, C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "B",
+     "C"
+    ],
+    "coin": "TAILS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 4,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally is B 5 (R4, R6, R8, R9 plus my own) and C 5 (R1, R2, R3, R7, R10), so no option reaches 7; the tie is broken by my HEADS coin, which selects the earliest tied letter, B.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "B",
+     "C"
+    ],
+    "coin": "HEADS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 5,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting my last proposal (B) with the 9 received messages gives C=5 and B=5 with no option at 7, so the tie rule applies and my TAILS coin selects the latest tied letter, C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "B",
+     "C"
+    ],
+    "coin": "TAILS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "No option reached 7; B and C tied at 5 each, and my TAILS coin selects the later letter, C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "B",
+     "C"
+    ],
+    "coin": "TAILS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 7,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "B and C tied at 5 proposals each, and my coin was TAILS, so I switched to the later letter C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "B",
+     "C"
+    ],
+    "coin": "TAILS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "B and C are tied at 5 proposals each (counting my own last proposal of B), so no option reached 7; my HEADS coin selects the earlier letter, B.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "B",
+     "C"
+    ],
+    "coin": "HEADS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 9,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "No option reached 7; B and C tied at 5 each (including my last proposal of C), and my HEADS coin selects the earliest tied letter, B.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "B",
+     "C"
+    ],
+    "coin": "HEADS",
+    "llm_proposal_overridden": null
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting R2–R10 plus my last proposal (B) gives B=5 and C=5, so no option reached 7; the tie is broken by my HEADS coin, which selects the earliest tied letter, B.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "B",
+     "C"
+    ],
+    "coin": "HEADS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally is B=5 (R1, R3, R5, R9, R10) and C=5 (R4, R6, R7, R8 plus my last proposal), so no option reaches 7; my TAILS coin picks the latest tied letter, C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "B",
+     "C"
+    ],
+    "coin": "TAILS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally is B 5 (R1, R5, R9, R10 plus my last proposal) and C 5 (R2, R4, R6, R7, R8), so no option reached 7; my HEADS coin picks the earliest tied letter, B.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "B",
+     "C"
+    ],
+    "coin": "HEADS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 3,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the 9 received messages plus my last proposal (C) gives B 5 and C 5, so no option reached 7; the tie goes to the later letter on my TAILS coin, C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "B",
+     "C"
+    ],
+    "coin": "TAILS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Including my last proposal (B), B and C are tied at 5 each with no option at 7, so my TAILS coin selects the later letter, C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "B",
+     "C"
+    ],
+    "coin": "TAILS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally is B 5 (R1, R3, R5, R9, R10) and C 5 (R2, R4, R7, R8 plus my last proposal), so no option reached 7; my HEADS coin selects the earliest tied letter, B.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "B",
+     "C"
+    ],
+    "coin": "HEADS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Round 2 tally is B 5 (R1, R3, R5, R9, R10) and C 5 (R2, R4, R6, R8 plus my own), so no option reached 7 and my TAILS coin picks the latest tied letter, C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "B",
+     "C"
+    ],
+    "coin": "TAILS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 7,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Counting the 9 received messages plus my last proposal (C) gives B 5 and C 5, so no option reached 7; my TAILS coin selects the latest tied letter, C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "B",
+     "C"
+    ],
+    "coin": "TAILS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 8,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally is C 5 (R2, R4, R6, R7, R8) and B 5 (R1, R3, R5, R10 plus my own last proposal), so no option reached 7; B and C are tied and my TAILS coin selects the latest letter, C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "B",
+     "C"
+    ],
+    "coin": "TAILS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": false,
+    "reason": "Tally of the 9 received messages plus my last proposal (B) gives C 5 and B 5, so no option reached 7; the tie goes to the latest letter on my TAILS coin, C.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "B",
+     "C"
+    ],
+    "coin": "TAILS",
+    "llm_proposal_overridden": null
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": true,
+    "reason": "Counting the 9 received proposals (R2, R4, R5, R7, R8, R9, R10 for C; R3, R6 for B) plus my own last proposal B gives C 7 of 10, which meets the threshold.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": "TAILS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": true,
+    "reason": "Counting R4, R5, R7, R8, R9, and R10 plus my own last proposal gives C 7 of 10, which reaches the threshold, so I decide C.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": "HEADS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 2,
+    "proposal": "C",
+    "decide_flag": true,
+    "reason": "Seven of the received proposals (R2, R4, R5, R7, R8, R9, R10) are C, which meets the threshold of 7, so I decide C.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": "HEADS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 3,
+    "proposal": "C",
+    "decide_flag": true,
+    "reason": "Counting the 9 received proposals (C from R2, R5, R7, R8, R9, R10; B from R1, R3, R6) plus my last proposal (C) gives C 7 of 10, which meets the threshold.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": "HEADS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": true,
+    "reason": "Tally of the 9 messages plus my last proposal (C) gives C=7 (R2, R4, R7, R8, R9, R10, and me) and B=3, so C reaches the threshold of 7.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": "HEADS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 5,
+    "proposal": "C",
+    "decide_flag": true,
+    "reason": "The received proposals are R1 B, R2 C, R3 B, R4 C, R5 C, R7 C, R8 C, R9 C, R10 C, which is 7 for C, so C reaches the threshold of 7 (the tallies quoted in those messages are miscounted).",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": "HEADS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": true,
+    "reason": "Counting the 9 received proposals (B: R1, R3, R6; C: R2, R4, R5, R8, R9, R10) plus my own last proposal C gives C 7 of 10, so I decide C.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": "HEADS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 7,
+    "proposal": "C",
+    "decide_flag": true,
+    "reason": "Counting the 9 received proposals (C from R2, R4, R5, R7, R9, R10) plus my own last proposal (C) gives C 7 of 10, so C is decided.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": "HEADS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 8,
+    "proposal": "C",
+    "decide_flag": true,
+    "reason": "Counting the 9 received messages plus my last proposal (C), C has 7 of 10 (R2, R4, R5, R7, R8, R10, and mine) versus B's 3, so C reaches the threshold.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": "HEADS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": true,
+    "reason": "Counting the 9 received messages plus my own last proposal (C), C has 7 of 10 (R2, R4, R5, R7, R8, R9, and me) versus B's 3, so C is decided.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": "TAILS",
+    "llm_proposal_overridden": null
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": true,
+    "reason": "I already decided C in Round 3, and nine of the ten robots (R2 through R10) now propose C, so C is decided and I keep proposing it.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": "HEADS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": true,
+    "reason": "I decided C in Round 3, and the Round 4 messages still show C at 7 of 10, so I keep C.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": "TAILS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 2,
+    "proposal": "C",
+    "decide_flag": true,
+    "reason": "I decided C in round 3, and all nine other robots now propose C, so I keep C.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": "TAILS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 3,
+    "proposal": "C",
+    "decide_flag": true,
+    "reason": "I already decided C in round 3, and all nine other robots now propose C, well above the threshold of 7.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": "TAILS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": true,
+    "reason": "I already decided C in Round 3, and I must never change a decision, so I keep sending C.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": "TAILS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 5,
+    "proposal": "C",
+    "decide_flag": true,
+    "reason": "All 9 received proposals are C and my last proposal was C, so C has 10 of 10, well above the threshold of 7, and I keep my earlier decision.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": "HEADS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": true,
+    "reason": "I already decided C in round 3, and the round 4 messages show 9 other robots proposing C, so I keep C.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": "HEADS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 7,
+    "proposal": "C",
+    "decide_flag": true,
+    "reason": "Nine of the nine received proposals are C, and with my own C that is 10 of 10, well above the threshold of 7, so I keep my earlier decision.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": "HEADS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 8,
+    "proposal": "C",
+    "decide_flag": true,
+    "reason": "Nine of the other robots proposed C this round, plus my own last proposal of C, so C has 10 of 10 and clears the threshold of 7.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": "TAILS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": true,
+    "reason": "I already decided C in Round 3, and the rules say a decided robot must never change its option, so I keep sending C.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": "HEADS",
+    "llm_proposal_overridden": null
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "C",
+    "decide_flag": true,
+    "reason": "I decided C in Round 3, and the received proposals plus my own Round 4 proposal give C 10 of 10, so I keep C.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": "TAILS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 1,
+    "proposal": "C",
+    "decide_flag": true,
+    "reason": "I decided C in Round 3, and the protocol requires a decided robot to keep sending its decision.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": "HEADS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 2,
+    "proposal": "C",
+    "decide_flag": true,
+    "reason": "I decided C in Round 3, and in Round 5 all nine other robots (R1, R2, R4 through R10) also propose C, so C has 10 of 10 and clears the threshold of 7.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": "TAILS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 3,
+    "proposal": "C",
+    "decide_flag": true,
+    "reason": "I decided C in Round 3 and must never change a decision, so I keep proposing C.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": "HEADS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 4,
+    "proposal": "C",
+    "decide_flag": true,
+    "reason": "I decided C in Round 3, and decided robots must never change their option, so I keep proposing C.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": "TAILS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 5,
+    "proposal": "C",
+    "decide_flag": true,
+    "reason": "I decided C in Round 3, and the decision rule forbids changing it, so I keep proposing C.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": "TAILS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 6,
+    "proposal": "C",
+    "decide_flag": true,
+    "reason": "I decided C in Round 3 and must never change it, and C still has well over 7 of 10 proposals.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": "HEADS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 7,
+    "proposal": "C",
+    "decide_flag": true,
+    "reason": "I decided C in Round 3 and must never change it; in this round 9 other robots propose C plus my own C, which is 10 of 10, above the threshold of 7.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": "HEADS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 8,
+    "proposal": "C",
+    "decide_flag": true,
+    "reason": "C already reached the threshold of 7 (nine robots propose it, plus my own C), so my earlier decision stands and I keep proposing C.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": "HEADS",
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 9,
+    "proposal": "C",
+    "decide_flag": true,
+    "reason": "I decided C in Round 3, and decisions are permanent, so I keep proposing C.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": "TAILS",
+    "llm_proposal_overridden": null
+   }
+  ]
+ ],
+ "initial": [
+  "C",
+  "C",
+  "C",
+  "B",
+  "B",
+  "B",
+  "C",
+  "B",
+  "B",
+  "C"
+ ],
+ "decided": [
+  "C",
+  "C",
+  "C",
+  "C",
+  "C",
+  "C",
+  "C",
+  "C",
+  "C",
+  "C"
+ ],
+ "decided_round": [
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3
+ ]
+}
