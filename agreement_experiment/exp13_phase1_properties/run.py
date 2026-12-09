@@ -47,7 +47,7 @@ def initial_prompt(i, n, fact):
             'Give your initial proposal as JSON: {"proposal": "A|B|C", "reason": "one short sentence"}')
 
 
-def round_prompt(i, n, t, fact, own_log, inbox, threshold, tiebreak=False):
+def round_prompt(i, n, t, fact, own_log, inbox, threshold, tiebreak=False, mode="base", coin=None):
     opts = ", ".join(f"{k} = {v}" for k, v in OPTIONS.items())
     log_txt = "\n".join(own_log) if own_log else "(empty)"
     inbox_txt = "\n".join(f"- R{j+1}: proposal {m['proposal']} ({m.get('reason','')})" + (" [DECIDED]" if m.get("decided") else "")
@@ -55,6 +55,15 @@ def round_prompt(i, n, t, fact, own_log, inbox, threshold, tiebreak=False):
     tb = (f"TIE-BREAK RULE: If no option has reached {threshold} in the previous round AND also not in the round before it (check your log), "
           f"switch your proposal to the option with the most proposals among the messages below plus your own last proposal. "
           f"If several options are tied for the most, choose the earliest letter among them (A before B before C).\n\n") if tiebreak else ""
+    # 12/09 tie rules: only need the previous round (no information gap)
+    tie_cond = (f"TIE RULE: If no option reached {threshold} in the messages below plus your own last proposal, "
+                f"and two or more options are tied for the most proposals there, ")
+    if mode == "advisory":
+        tb = tie_cond + "switch your proposal to one of the tied options chosen at random.\n\n"
+    elif mode == "coin":
+        tb = (tie_cond + "use your coin: if it is HEADS, switch to the earliest letter among the tied options; "
+              "if it is TAILS, switch to the latest letter among them.\n"
+              f"Your coin for this round (only you see it): {coin}\n\n")
     return (f"You are robot R{i+1}. The team of {n} robots (R1..R{n}) must agree on ONE rendezvous point.\n"
             f"Options: {opts}.\nYour private information: {fact}\n\n"
             f"PROTOCOL: Each round you send your current proposal to the others. "
@@ -66,7 +75,7 @@ def round_prompt(i, n, t, fact, own_log, inbox, threshold, tiebreak=False):
             'Answer as JSON: {"proposal": "A|B|C", "reason": "one short sentence", "decide": true|false}')
 
 
-def run_once(n, T, post, model, seed, outdir, tiebreak=False, split=None):
+def run_once(n, T, post, model, seed, outdir, tiebreak=False, split=None, mode="base"):
     rnd = random.Random(seed)
     threshold = math.ceil(2 * n / 3)
     keys = list(OPTIONS)
@@ -80,7 +89,7 @@ def run_once(n, T, post, model, seed, outdir, tiebreak=False, split=None):
         assign = [keys[i % 3] for i in range(n)]
     rnd.shuffle(assign)
     facts = [rnd.choice(FACTS[a]) for a in assign]
-    trace = {"n": n, "T": T, "seed": seed, "threshold": threshold, "tiebreak": tiebreak, "split": split, "assigned": assign, "facts": facts, "rounds": []}
+    trace = {"n": n, "T": T, "seed": seed, "threshold": threshold, "tiebreak": tiebreak, "mode": mode, "split": split, "assigned": assign, "facts": facts, "rounds": []}
     logs = [[] for _ in range(n)]
     decided = [None] * n
     decided_round = [None] * n
@@ -93,9 +102,14 @@ def run_once(n, T, post, model, seed, outdir, tiebreak=False, split=None):
         logs[i].append(f"Round 0: I proposed {p}.")
     trace["initial"] = [m["proposal"] for m in last]
     for t in range(1, T + 1):
+        coins = [rnd.choice(["HEADS", "TAILS"]) for _ in range(n)]
+        prev = [last[x]["proposal"] for x in range(n)]
+        pc = {k: prev.count(k) for k in keys}
+        top = [k for k in keys if pc[k] == max(pc.values())]
+        tie_now = max(pc.values()) < threshold and len(top) >= 2
         def step(i):
             inbox = [(j, last[j]) for j in range(n) if j != i]
-            return call(round_prompt(i, n, t, facts[i], logs[i], inbox, threshold, tiebreak), model)
+            return call(round_prompt(i, n, t, facts[i], logs[i], inbox, threshold, tiebreak, mode, coins[i]), model)
         with ThreadPoolExecutor(max_workers=n) as ex:
             res = list(ex.map(step, range(n)))
         cur = []
@@ -104,6 +118,12 @@ def run_once(n, T, post, model, seed, outdir, tiebreak=False, split=None):
             j = j or {}
             p = j.get("proposal", "?")
             d = bool(j.get("decide", False))
+            overridden = None
+            if mode == "enforced" and tie_now and decided[i] is None and not d:
+                q = rnd.choice(top)  # program applies the tie rule with a real coin
+                if q != p:
+                    overridden = p
+                p = q
             if decided[i] is None and d:
                 decided[i] = p
                 decided_round[i] = t
@@ -116,14 +136,15 @@ def run_once(n, T, post, model, seed, outdir, tiebreak=False, split=None):
             allowed = counts.get(p, 0) >= threshold
             cur.append({"proposal": p, "reason": j.get("reason", ""), "decided": decided[i] is not None})
             rec.append({"agent": i, "proposal": p, "decide_flag": d, "reason": j.get("reason", ""),
-                        "rule_allowed": allowed, "parse_ok": bool(j)})
+                        "rule_allowed": allowed, "parse_ok": bool(j), "tie_now": tie_now, "tied": top if tie_now else [],
+                        "coin": coins[i] if mode == "coin" else None, "llm_proposal_overridden": overridden})
         last = cur
         trace["rounds"].append(rec)
         if all(decided[i] is not None and t - decided_round[i] >= post for i in range(n)):
             break
     trace["decided"] = decided
     trace["decided_round"] = decided_round
-    with open(os.path.join(outdir, f"run_n{n}_{'tb' if tiebreak else 'base'}{'_sp' + '-'.join(map(str, split)) if split else ''}_s{seed}.json"), "w") as f:
+    with open(os.path.join(outdir, f"run_n{n}_{'tb' if tiebreak else mode}{'_sp' + '-'.join(map(str, split)) if split else ''}_s{seed}.json"), "w") as f:
         json.dump(trace, f, indent=1, ensure_ascii=False)
     return trace
 
@@ -138,10 +159,11 @@ if __name__ == "__main__":
     ap.add_argument("--model", default="haiku")
     ap.add_argument("--out", default="results")
     ap.add_argument("--tiebreak", action="store_true")
+    ap.add_argument("--mode", default="base", choices=["base", "advisory", "coin", "enforced"])
     ap.add_argument("--split", default=None, help="counts of initial supporters, e.g. 5,5,0")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     for s in range(a.seed0, a.seed0 + a.runs):
         t0 = time.time()
-        tr = run_once(a.n, a.T, a.post, a.model, s, a.out, a.tiebreak, [int(x) for x in a.split.split(',')] if a.split else None)
+        tr = run_once(a.n, a.T, a.post, a.model, s, a.out, a.tiebreak, [int(x) for x in a.split.split(',')] if a.split else None, a.mode)
         print(f"n={a.n} seed={s} rounds={len(tr['rounds'])} initial={tr['initial']} decided={tr['decided']} ({time.time()-t0:.0f}s)", flush=True)
