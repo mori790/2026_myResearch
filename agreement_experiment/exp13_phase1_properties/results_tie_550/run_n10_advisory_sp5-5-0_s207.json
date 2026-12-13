@@ -1,0 +1,1353 @@
+{
+ "n": 10,
+ "T": 10,
+ "seed": 207,
+ "threshold": 7,
+ "tiebreak": false,
+ "mode": "advisory",
+ "split": [
+  5,
+  5,
+  0
+ ],
+ "assigned": [
+  "A",
+  "A",
+  "B",
+  "A",
+  "B",
+  "A",
+  "B",
+  "A",
+  "B",
+  "B"
+ ],
+ "facts": [
+  "You can see that the path to the North gate is clear and well lit.",
+  "The North gate is the closest point to your current position.",
+  "The Central plaza has a charging station, and your battery is at 30%.",
+  "The North gate is the closest point to your current position.",
+  "From your camera, the Central plaza is the only open area without obstacles.",
+  "You can see that the path to the North gate is clear and well lit.",
+  "The Central plaza has a charging station, and your battery is at 30%.",
+  "You can see that the path to the North gate is clear and well lit.",
+  "From your camera, the Central plaza is the only open area without obstacles.",
+  "The Central plaza has a charging station, and your battery is at 30%."
+ ],
+ "rounds": [
+  [
+   {
+    "agent": 0,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the 9 messages plus my own last proposal gives A 5 and B 5, a tie, so I switched to one tied option at random (B).",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "A and B tied at 5 proposals each (including my last proposal A), so no option reached 7; I switched to B under the tie rule.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "A and B are tied at 5 proposals each (B includes my own last proposal), so I switched to a randomly chosen tied option, A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the others plus my own last proposal gives A 5 and B 5 with no option at 7, so the tie rule applies and I randomly switched to B.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "No option reached 7 (A and B each have 5 including my last proposal B), so I switched to a randomly chosen tied option, A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "A and B are tied at 5 proposals each (including my own A), so no option reached 7 and I switched to one of the tied options at random.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 6,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "No option reached 7 (A=5, B=5 including my last proposal, C=0), so I switched at random between the tied options A and B and chose A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "No option reached 7; A and B tied at 5 each (including my own last proposal of A), so I switched to a randomly chosen tied option, B.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 8,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "A and B tied at 5 proposals each (including my last B), so no option reached 7; under the tie rule I switched to one of the tied options, picked at random as A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 9,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tie at 5 for A and 5 for B (including my own last proposal B), so I randomly switched to A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tie at 5 proposals each for A and B (including my last proposal B), with no option reaching 7, so I switched at random to A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 1,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "A and B are tied at 5 each (including my last proposal B), so no option reached 7 and I switched to a randomly chosen tied option, A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "A and B are tied at 5 proposals each (4 others plus my last A for A; 5 others for B), so no option reached 7 and I switched to a tied option at random, choosing B.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 3,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals plus my last proposal (B) gives A 5 and B 5, with no option at 7, so I switched at random to tied option A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 4,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "A and B are tied at 5 proposals each (including my last proposal A), so no option reached 7 and I switched at random to B.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 5,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "A and B are tied at 5 each (counting my last proposal B), so under the tie rule I randomly switched to A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 6,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the 9 received messages plus my last proposal (A) gives A 5 and B 5 with no option at 7, so I randomly switched to tied option B.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 7,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "A and B are tied at 5 proposals each (including my last B), so no option reached 7 and I switched to A at random under the tie rule.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals plus my own last proposal A gives A=5 and B=5 with no option reaching 7, so the tie rule applies and I randomly switched to B.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 9,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the 9 messages plus my last proposal (A) gives A 5 and B 5, a tie with no option at 7, so I randomly switched to B.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals plus my last proposal (A) gives A 5 and B 5, a tie with no option at 7, so I randomly switched to B.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals (A: 4, B: 5) plus my last proposal A gives A=5 and B=5, so no option reached 7 and I randomly switched to tied option B.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals (A=5, B=4) plus my last proposal B gives A=5 and B=5, a tie with no option at 7, so I randomly switched to A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals plus my last proposal (A) gives A=5 and B=5 with no option at 7, so the tie rule applies and I randomly switched to B.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals (A=5, B=4) plus my last proposal B gives A=5 and B=5, so no option reached 7 and I randomly switched to tied option A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals plus my last proposal (A) gives A 5 and B 5 with no option at 7, so I randomly switched to tied option B.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 6,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "A and B are tied at 5 proposals each (including my last proposal B), so no option reached 7 and I switched to a randomly chosen tied option, A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Including my last proposal (A), A and B are tied at 5 each with no option reaching 7, so I randomly switched to B.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 8,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "A and B are tied at 5 proposals each (A from R1, R2, R4, R6, R8; B from R3, R5, R7, R10 plus my last B), so no option reached 7 and I switched to A at random under the tie rule.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 9,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals plus my last proposal (B) gives A 5 and B 5, with no option at 7, so I randomly switched to tied option A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals (A=5, B=4) plus my last proposal B gives A=5 and B=5, a tie with no option at 7, so I randomly chose A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 1,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals (A=5, B=4) plus my last proposal (B) gives A=5 and B=5, a tie with no option at 7, so I randomly switched to tied option A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals (B: 5, A: 4) plus my last proposal A gives A=5 and B=5, so no option reached 7 and I randomly switched to tied option B.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 3,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Including my last proposal (B), A and B are tied at 5 each with no option reaching 7, so I randomly switched to tied option A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 4,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals (A=4, B=5) plus my last proposal A gives A=5 and B=5, a tie with no option at 7, so I randomly switched to tied option B.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 5,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals (A=5, B=4) plus my last proposal B gives A=5 and B=5, so no option reached 7 and I randomly switched to tied option A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 6,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Nine received proposals (B: 5, A: 4) plus my last proposal A gives A=5 and B=5, so no option reached 7 and I randomly switched to tied option B.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 7,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals (A=5, B=4) plus my last proposal B gives A=5 and B=5, a tie with no option at 7, so I randomly switched to A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 8,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals (A=4, B=5) plus my last proposal A gives A=5 and B=5, so no option reached 7 and I randomly switched to tied option B.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 9,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "The 9 received proposals give B 5 and A 4, and adding my last proposal A gives A 5 and B 5, so no option reached 7 and I randomly switched to tied option B.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals (A=4, B=5) plus my last proposal A gives A=5 and B=5, so no option reached 7 and I randomly switched to tied option A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 1,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals (A=4, B=5) plus my last proposal A gives A=5 and B=5, so no option reached 7 and I randomly switched to tied option B.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the 9 received round-4 proposals (A=5, B=4) plus my last proposal B gives A=5 and B=5, a tie with no option at 7, so I randomly switched to tied option A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 3,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Received 9 proposals (A=4, B=5) plus my last proposal A gives A=5 and B=5, a tie with no option at 7, so I randomly switched to tied option B.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "The 9 received proposals give A=5 and B=4, and adding my last proposal (B) gives A=5 and B=5, so no option reached 7 and I randomly switched to tied option A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 5,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals (B=5, A=4) plus my last proposal A gives A=5 and B=5, so no option reached 7 and I randomly chose tied option B.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 6,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals (A=5, B=4) plus my last proposal B gives A=5 and B=5, so no option reached 7 and I randomly switched to tied option A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 7,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Received proposals give B=5 and A=4, plus my last proposal A makes A=5 and B=5, so no option reached 7 and I randomly switched to tied option B.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 8,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals (A=5, B=4) plus my last proposal B gives A=5 and B=5, so no option reached 7 and I randomly switched to tied option A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 9,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Round 5 tally is A=5 and B=5 (including my last proposal B), so no option reached 7 and I picked one of the tied options, B.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Counting the 9 received proposals (B=5, A=4) plus my last proposal A gives A=5 and B=5, so no option reached 7 and I randomly switched to tied option B.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 1,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "The received proposals give A=5 and B=4, and adding my last proposal (B) gives A=5 and B=5, so no option reached 7 and I randomly switched to tied option A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 2,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "The tally is A=5 and B=5 (9 received proposals plus my last proposal A), so no option reached 7 and I randomly chose tied option B.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 3,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "The 9 received proposals give A=5 and B=4, plus my last proposal B makes A=5 and B=5, so no option reached 7 and I randomly chose tied option A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally is A=5 (R1, R3, R7, R9 plus my last proposal) and B=5, so no option reached 7 and I randomly chose tied option A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 5,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Including my last proposal (B), the tally is A=5 and B=5, a tie with no option at 7, so I randomly switched to A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 6,
+    "proposal": "B",
+    "decide_flag": false,
+    "reason": "Tally is A=5 (R1, R3, R5, R9 plus my last proposal A) and B=5 (R2, R4, R6, R8, R10), a tie with no option at 7, so I randomly picked B.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 7,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Received 9 proposals give A=5 and B=4, and my last proposal (B) makes A=5 and B=5, so no option reached 7 and I randomly switched to tied option A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 8,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Tally is A=5 and B=5 (the 9 received proposals plus my last proposal A), so no option reached 7 and I randomly switched to tied option A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 9,
+    "proposal": "A",
+    "decide_flag": false,
+    "reason": "Round 5 messages gave A=5 and B=4, and my last proposal B makes A=5 and B=5, a tie with no option at 7, so I randomly picked tied option A.",
+    "rule_allowed": false,
+    "parse_ok": true,
+    "tie_now": true,
+    "tied": [
+     "A",
+     "B"
+    ],
+    "coin": null,
+    "llm_proposal_overridden": null
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "The received messages contain 7 proposals for A (R2, R4, R5, R6, R8, R9, R10) and 2 for B (R3, R7), so A reaches the threshold of 7 even with my last proposal (B) counted.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 1,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "Tallying the 9 received proposals (A from R4, R5, R6, R8, R9, R10; B from R1, R3, R7) plus my last proposal A gives A=7 of 10, so A is decided.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "Round 7 messages from R2, R4, R5, R6, R8, R9, R10 propose A (7 of 10 including my last proposal B makes A=7, B=3), which reaches the threshold.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 3,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "Counting the proposals directly, A has 7 (R2, R5, R6, R8, R9, R10 plus my own A) and B has 3 (R1, R3, R7), so A reaches the threshold of 7.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "Counting R2, R4, R6, R8, R9, R10 (6 proposals for A) plus my last proposal A gives A 7 of 10, so A is decided.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 5,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "Counting only the proposal fields, A has 6 of the 9 received plus my last proposal A, giving 7 of 10, so A is decided.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 6,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "Tally of the 9 received proposals plus my last proposal (B) gives A=7 and B=3, so A reached the threshold of 7.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 7,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "Counting the 9 received proposals (A from R2, R4, R5, R6, R9, R10; B from R1, R3, R7) plus my last proposal A gives A=7, which reaches the threshold.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 8,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "Counting proposals: A has 7 (R2, R4, R5, R6, R8, R10 plus my last proposal A) and B has 3 (R1, R3, R7), so A reaches the threshold of 7.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 9,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "Counting the 9 received proposals (A from R2, R4, R5, R6, R8, R9 = 6; B from R1, R3, R7 = 3) plus my last proposal A gives A=7, which meets the threshold.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in Round 7 and must never change a decided option, so I keep proposing A.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 1,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in Round 7 and must keep sending it; the Round 8 messages show 7 of 10 robots proposing A.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in Round 7 and must keep it, and Round 8 messages show 7 or more robots proposing A.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 3,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in Round 7 and must keep it; all nine other robots now propose A.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in Round 7, and all nine received Round 8 messages plus my own A make 10 of 10 for A, so I keep sending A.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 5,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in Round 7 and must keep proposing it; the Round 8 messages show 7 of 10 for A.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 6,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "Nine received round-8 messages propose A, plus my own last proposal A, so A reaches the threshold of 7 and I keep my earlier decision.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 7,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in round 7, and the round 8 messages show 9 of the other robots proposing A, so I keep sending it.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 8,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I had already decided A in round 7, and all nine round-8 proposals from the others are also A, so A is well above the threshold of 7.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 9,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in round 7, and all nine received round-8 proposals are also A, so I keep proposing A.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   }
+  ],
+  [
+   {
+    "agent": 0,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "A already has 10 of 10 in the Round 8 messages plus my own last proposal, and I decided A in Round 7, so I keep it.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 1,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in Round 7, and the Round 9 messages from all nine other robots also propose A, so A is well above the threshold of 7.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 2,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I already decided A in Round 7, and the other nine robots' Round 9 messages plus my own A give 10 of 10 for A, well above the threshold of 7, so I keep proposing A.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 3,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in Round 7 and must never change a decided option, and the other robots' Round 8 and Round 9 messages keep A above the threshold of 7.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 4,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in Round 7 and must keep it; in the Round 9 messages, all nine other robots propose A, well above the threshold of 7.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 5,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in Round 7 and must never change a decided option; the other nine robots also propose A.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 6,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in Round 7 and must keep it; all nine other robots now propose A, so A has 10 of 10 proposals.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 7,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in Round 7, and all nine other robots' messages also propose A, so I keep sending A.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 8,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I decided A in Round 7, and in Round 9 nine received proposals plus my own last proposal all show A, so I keep it.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   },
+   {
+    "agent": 9,
+    "proposal": "A",
+    "decide_flag": true,
+    "reason": "I had already decided A in Round 7, and all nine Round 9 messages plus my own Round 8 proposal are A, well above the threshold of 7.",
+    "rule_allowed": true,
+    "parse_ok": true,
+    "tie_now": false,
+    "tied": [],
+    "coin": null,
+    "llm_proposal_overridden": null
+   }
+  ]
+ ],
+ "initial": [
+  "A",
+  "A",
+  "B",
+  "A",
+  "B",
+  "A",
+  "B",
+  "A",
+  "B",
+  "B"
+ ],
+ "decided": [
+  "A",
+  "A",
+  "A",
+  "A",
+  "A",
+  "A",
+  "A",
+  "A",
+  "A",
+  "A"
+ ],
+ "decided_round": [
+  7,
+  7,
+  7,
+  7,
+  7,
+  7,
+  7,
+  7,
+  7,
+  7
+ ]
+}
