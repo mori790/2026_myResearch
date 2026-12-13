@@ -1,0 +1,295 @@
+\documentclass[aspectratio=169,xcolor=table]{beamer}
+\usetheme{isct}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{positioning,arrows.meta}
+
+\title[Breaking Ties Without a Leader]{\LARGE Weekly Report: Breaking Ties Without a Leader --- Advisory vs.\ Enforced Rules for LLM Agents}
+\author{Chiharu Tomimori}
+\institute{Science Tokyo --- D\'efago-Lab}
+\date{December 2026}
+
+\newcommand{\refbox}[1]{\vfill\begin{beamercolorbox}[wd=\textwidth,sep=3pt]{block body}\tiny #1\end{beamercolorbox}}
+\newcommand{\kw}[1]{\textbf{\textcolor{red!75!black}{#1}}}
+\newcommand{\yes}{\textcolor{green!50!black}{\checkmark}}
+\newcommand{\no}{\textcolor{red!70!black}{$\times$}}
+\tikzset{
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  box/.style={draw, rounded corners, align=center, font=\footnotesize, minimum height=0.9cm},
+}
+\pgfplotsset{wk/.style={ybar, ymin=0, axis lines*=left, nodes near coords,
+  nodes near coords style={font=\scriptsize}, label style={font=\scriptsize},
+  tick label style={font=\scriptsize}, enlarge x limits=0.25}}
+
+\begin{document}
+
+% =============================================================== 1
+\begin{frame}[title_D]
+  \titlepage
+\end{frame}
+
+% =============================================================== 2
+\begin{frame}{This Week at a Glance}
+  \centering
+  \begin{tikzpicture}[s/.style={box, text width=2.6cm, minimum height=1.6cm}]
+    \node[s] (a) {\textbf{Feedback}\\timeout too short;\\position the work};
+    \node[s, right=0.35cm of a] (b) {\textbf{Related work}\\leaderless consensus;\\LLM agreement};
+    \node[s, right=0.35cm of b] (c) {\textbf{Exp.\ A}\\timeout from the\\completion times};
+    \node[s, right=0.35cm of c] (d) {\textbf{Exp.\ B}\\tie rule: advisory\\vs.\ enforced};
+    \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
+  \end{tikzpicture}
+
+  \bigskip
+  \raggedright
+  Main finding: a tie rule \kw{written in the prompt} fails; the \kw{same rule enforced} by a program always terminates
+\end{frame}
+
+% =============================================================== 3
+\begin{frame}{Last Meeting: Feedback and This Week's Response}
+  \small
+  \centering
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{7.4cm}}
+    \toprule
+    Feedback (Dec 7) & Response this week \\
+    \midrule
+    Timeout is too short; set it from the distribution & \textbf{Exp.\ A}: completion times of all runs, plus runs up to 30 rounds \\
+    Show related methods, their results, and your position & Two surveys: classical leaderless consensus; LLM agent agreement \\
+    For AI, intent and process matter, not only the outcome & Logged reasons compared with actual behaviour (Exp.\ B) \\
+    Adapting consensus to LLMs is the research itself & \textbf{Exp.\ B}: the same tie rule, advisory vs.\ enforced \\
+    Validity needs several use cases & Not yet done: next week \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\section{Introduction}
+% =============================================================== 4
+\begin{frame}{Background: Without a Leader, Something Must Break Ties}
+  \small
+  Paxos and Raft rely on a \textbf{leader}. Leaderless consensus breaks symmetric states with \kw{randomness}
+
+  \medskip
+  \centering
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{4.4cm}}
+    \toprule
+    Method & How a tie is broken & Result \\
+    \midrule
+    Ben-Or [1] & flip a coin & terminates with probability 1 \\
+    3-Majority dynamics [2] & sample 3 agents at random & time set by the largest initial group \\
+    Snowball / Avalanche [3] & sample $k$ agents at random & cost per agent independent of $n$ \\
+    \textbf{This work (LLM agents)} & \textbf{the LLM decides} & \textbf{?} \\
+    \bottomrule
+  \end{tabular}
+
+  \medskip
+  \raggedright
+  Last week: with an even split (5--5), LLM agents \kw{froze}. Question: can an LLM replace the coin?
+  \refbox{[1] M. Ben-Or, ``Another Advantage of Free Choice: Completely Asynchronous Agreement Protocols,'' in Proc.\ ACM PODC, 1983.\par
+  [2] N. D'Archivio, ``Consensus Time in 3-Majority and 2-Choices Is Determined by the Maximum Initial Opinion Density,'' arXiv:2606.11778, 2026.\par
+  [3] Team Rocket et al., ``Scalable and Probabilistic Leaderless BFT Consensus through Metastability,'' arXiv:1906.08936, 2019.}
+\end{frame}
+
+% =============================================================== 5
+\begin{frame}{Related Work: Where This Work Stands}
+  \footnotesize
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{4.0cm}ccccc}
+    \toprule
+    & Debate / vote [4] & Berdoz [5] & Anand [6] & Aegean [7] & \textbf{This work} \\
+    \midrule
+    Goal: agree, not find a correct answer & \no & \yes & \yes & \no & \yes \\
+    No leader & \yes & \yes & \yes & \no & \yes \\
+    Measures termination failures & \no & \yes & \yes & --- & \yes \\
+    Compares advisory vs.\ enforced rules & \no & \no & \yes & \no & \yes \\
+    Studies \textbf{how a tie is broken} & \no & \no & \no & \no & \yes \\
+    \bottomrule
+  \end{tabular}
+
+  \medskip
+  \raggedright
+  \begin{itemize}
+    \item Shared finding: the main failure is \kw{not terminating}, not a wrong value [5, 6]
+    \item Anand [6]: a prompt-only rule fails, a program filter succeeds; more rounds do not help
+  \end{itemize}
+  \refbox{[4] H. K. Choi et al., ``Debate or Vote: Which Yields Better Decisions in Multi-Agent Large Language Models?,'' in Proc.\ NeurIPS, 2025.\par
+  [5] M. Berdoz et al., ``Can AI Agents Agree?,'' arXiv:2603.01213, 2026.\par
+  [6] S. C. Anand et al., ``Resilient Consensus in Agentic AI,'' arXiv:2606.15024, 2026.\par
+  [7] C. Ruan et al., ``Reaching Agreement Among Reasoning LLM Agents,'' arXiv:2512.20184, 2025.}
+\end{frame}
+
+\section{Methods}
+% =============================================================== 6
+\begin{frame}{Methods: Model and Environment}
+  \centering
+  \includegraphics[width=0.84\textwidth]{fig1213/env_diagram.png}
+
+  \raggedright\footnotesize
+  10 robots choose a rendezvous point A/B/C. Rule: decide when \textbf{7 of 10} propose the same option. The LLM has no state; the program keeps each robot's log
+\end{frame}
+
+% =============================================================== 7
+\begin{frame}{Methods: Two Experiments}
+  \small
+  \centering
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{4.9cm}}
+    \toprule
+    & \textbf{Exp.\ A: timeout} & \textbf{Exp.\ B: tie rule} \\
+    \midrule
+    Question & When do runs end? Is the timeout cutting them short? & Does a tie rule end the freeze? Does it matter who applies it? \\
+    Initial split & 5--5--0 and 4--3--3, plus all earlier runs & 5--5--0 (the hardest case) \\
+    Round limit & \textbf{30} (was 10) & 10 \\
+    Runs & 3 per split; 46 runs in total & 10 per condition (same seeds) \\
+    Baseline & 3-Majority, coin, no update (program, no LLM) & --- \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+% =============================================================== 8
+\begin{frame}{Methods: Three Ways to Apply the Same Tie Rule}
+  \small
+  Rule: ``if no option has 7 and two options are tied for the most, \textbf{pick one of the tied options at random}''
+
+  \medskip
+  \centering
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.0cm}}
+    \toprule
+    Condition & Rule written in the prompt? & Who makes the random choice? & Who applies the rule? \\
+    \midrule
+    \textbf{Advisory} & yes & LLM & LLM \\
+    \textbf{Coin} & yes, plus a private coin (heads/tails) & program & LLM \\
+    \textbf{Enforced} & no & program & program (overwrites the proposal) \\
+    \bottomrule
+  \end{tabular}
+
+  \medskip
+  \raggedright
+  The rule uses only the \textbf{previous round}, which every robot can see (last week's rule needed two rounds)
+\end{frame}
+
+\section{Results}
+% =============================================================== 9
+\begin{frame}{Results A: Runs End by Round 5, or They Never End}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[wk, width=8.8cm, height=5.0cm, ymax=12, bar width=14pt,
+      symbolic x coords={2,3,4,5,6--10,11--30}, xtick=data,
+      xlabel={round in which the last robot decided}, ylabel={runs}]
+      \addplot[fill=blue!40] coordinates {(2,10) (3,8) (4,1) (5,2) (6--10,0) (11--30,0)};
+    \end{axis}
+  \end{tikzpicture}
+
+  \raggedright\small
+  \begin{itemize}
+    \item 21 of 46 runs terminated, all by round 5. Upper fence $Q_3 + 1.5\,\mathrm{IQR} = 4.5$
+    \item With 30 rounds, the 5--5--0 runs \kw{never} ended: \textbf{0 of 900} robot decisions changed the proposal
+    \item The failures are real deadlocks, not a short timeout. We keep \textbf{10 rounds} (2$\times$ the observed maximum)
+  \end{itemize}
+\end{frame}
+
+% =============================================================== 10
+\begin{frame}{Results B1: Only the Enforced Rule Always Terminates}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[wk, width=10cm, height=5.0cm, ymax=11.5, bar width=20pt,
+      symbolic x coords={No rule, Advisory, Coin, Enforced, 3-Majority (program)}, xtick=data,
+      ylabel={runs that terminated (of 10)}, x tick label style={font=\scriptsize, align=center, text width=2cm}]
+      \addplot[fill=blue!40] coordinates {(No rule,0) (Advisory,3) (Coin,5) (Enforced,10) (3-Majority (program),10)};
+    \end{axis}
+  \end{tikzpicture}
+
+  \raggedright\small
+  5--5--0 start. ``No rule'': 0 of 3 runs (30 rounds). 3-Majority: 10\,000 simulated runs, 100\%.
+  Enforced vs.\ coin: $p=0.03$; enforced vs.\ advisory: $p=0.003$ (Fisher). Safety held in all 30 runs
+\end{frame}
+
+% =============================================================== 11
+\begin{frame}{Results B2: Asked to Choose ``at Random'', the LLM Does Not}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[wk, width=9cm, height=5.0cm, ymax=110, bar width=24pt,
+      symbolic x coords={Advisory, Coin}, xtick=data,
+      ylabel={robots that switched at a tie (\%)}]
+      \addplot[fill=orange!55] coordinates {(Advisory,96) (Coin,52)};
+      \draw[dashed, thick, red!70!black] (rel axis cs:0,0.4545) -- (rel axis cs:1,0.4545)
+        node[pos=0.5, above, font=\scriptsize, fill=white, inner sep=1pt] {fair random choice: 50\%};
+    \end{axis}
+  \end{tikzpicture}
+
+  \raggedright\small
+  Advisory: \textbf{297 of 310} robots switched; \textbf{300} reasons say ``chosen at random'' ($p<10^{-70}$ vs.\ 50\%).
+  The result is a near swap: 5--5 becomes 5--5 or 6--4.
+  With the program's coin, robots followed the coin \textbf{every time}
+\end{frame}
+
+% =============================================================== 12
+\begin{frame}{Results B3: A Written Rule Stops Agents Outside Its Scope}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[wk, width=9cm, height=5.0cm, ymax=65, bar width=24pt,
+      symbolic x coords={No tie rule in prompt, Tie rule in prompt}, xtick=data,
+      ylabel={minority robots that moved to the leader (\%)}]
+      \addplot[fill=green!45!black!40] coordinates {(No tie rule in prompt,50) (Tie rule in prompt,0.5)};
+    \end{axis}
+  \end{tikzpicture}
+
+  \raggedright\small
+  State: \textbf{no tie, nobody at 7} (e.g.\ 6--4). Without the rule: 69 of 139. With the rule: \textbf{2 of 422} ($p<10^{-12}$).
+  Typical reason: ``there is no tie, so the tie rule does not apply; I keep C.'' All stuck coin runs ended at \kw{6--4}
+\end{frame}
+
+\section{Discussion}
+% =============================================================== 13
+\begin{frame}{Discussion: What We Can and Cannot Say}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Can say}
+      \begin{itemize}\footnotesize
+        \item An LLM \textbf{cannot replace the coin}: it claims randomness but acts the same way as the others
+        \item A \textbf{partial} written rule is read as complete. Goal-directed gap filling stops, and a new deadlock appears just outside the rule (6--4)
+        \item Enforcing the rule restores termination, as with the program filter in [6]
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Cannot say yet}
+      \begin{itemize}\footnotesize
+        \item Whether a \textbf{complete} written rule (covering 6--4) would work
+        \item Generality: one model (Haiku), 10 agents, one split, 10 runs
+        \item The ``no rule'' group in B3 mixes runs with different splits
+        \item The reasons are self-reports; they may not show the real cause
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \refbox{[6] S. C. Anand et al., ``Resilient Consensus in Agentic AI,'' arXiv:2606.15024, 2026.}
+\end{frame}
+
+% =============================================================== 14
+\begin{frame}{Next Week}
+  \centering
+  \begin{tikzpicture}[s/.style={box, text width=3.4cm, minimum height=1.5cm}]
+    \node[s] (a) {\textbf{1. Complete rule}\\cover 6--4 too:\\advisory vs.\ enforced};
+    \node[s, right=0.4cm of a] (b) {\textbf{2. Reasons}\\classify why robots\\switched (intent)};
+    \node[s, right=0.4cm of b] (c) {\textbf{3. Validity}\\draft 2--3 use cases\\and definitions};
+  \end{tikzpicture}
+\end{frame}
+
+% =============================================================== 15
+\begin{frame}{Question List}
+  \small
+  \begin{enumerate}
+    \item In the \textbf{enforced} condition the program makes the random choice. Is this still ``agreement among LLM agents''? Where should the line be?
+    \item Should the proposed method be a \textbf{complete written rule} or an \textbf{enforcement layer}? Which is the stronger research contribution?
+    \item Before the midterm, should I test another model family, or more splits and agent counts with Haiku?
+    \item Is comparing the logged reasons with actual behaviour enough to discuss \textbf{intent}?
+  \end{enumerate}
+\end{frame}
+
+\end{document}
