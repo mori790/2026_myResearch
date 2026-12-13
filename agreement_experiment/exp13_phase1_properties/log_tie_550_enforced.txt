@@ -4,3 +4,9 @@ n=10 seed=202 rounds=4 initial=['A', 'A', 'A', 'C', 'A', 'C', 'C', 'C', 'A', 'C'
 n=10 seed=203 rounds=4 initial=['C', 'C', 'C', 'B', 'B', 'B', 'C', 'B', 'B', 'C'] decided=['C', 'C', 'C', 'C', 'C', 'C', 'C', 'C', 'C', 'C'] (24s)
 n=10 seed=204 rounds=5 initial=['C', 'A', 'C', 'C', 'A', 'A', 'A', 'C', 'C', 'A'] decided=['C', 'C', 'C', 'C', 'C', 'C', 'C', 'C', 'C', 'C'] (30s)
 DONE
+n=10 seed=205 rounds=5 initial=['C', 'A', 'A', 'A', 'C', 'C', 'A', 'C', 'C', 'A'] decided=['C', 'C', 'C', 'C', 'C', 'C', 'C', 'C', 'C', 'C'] (36s)
+n=10 seed=206 rounds=5 initial=['C', 'B', 'C', 'C', 'C', 'C', 'B', 'B', 'B', 'B'] decided=['B', 'B', 'B', 'B', 'B', 'B', 'B', 'B', 'B', 'B'] (33s)
+n=10 seed=207 rounds=4 initial=['A', 'A', 'B', 'A', 'B', 'A', 'B', 'A', 'B', 'B'] decided=['B', 'B', 'B', 'B', 'B', 'B', 'B', 'B', 'B', 'B'] (28s)
+n=10 seed=208 rounds=5 initial=['A', 'A', 'C', 'A', 'C', 'A', 'C', 'A', 'C', 'C'] decided=['C', 'C', 'C', 'C', 'C', 'C', 'C', 'C', 'C', 'C'] (30s)
+n=10 seed=209 rounds=6 initial=['A', 'B', 'A', 'B', 'A', 'A', 'A', 'B', 'B', 'B'] decided=['B', 'B', 'B', 'B', 'B', 'B', 'B', 'B', 'B', 'B'] (45s)
+DONE2
