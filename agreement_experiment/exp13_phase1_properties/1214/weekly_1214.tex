@@ -154,21 +154,16 @@
 
 \section{Results}
 % =============================================================== 9
-\begin{frame}{Results A: Runs End by Round 5, or They Never End}
+\begin{frame}{Results A: Completion Times as Censored Data}
   \centering
-  \begin{tikzpicture}
-    \begin{axis}[wk, width=8.8cm, height=5.0cm, ymax=12, bar width=14pt,
-      symbolic x coords={2,3,4,5,6--10,11--30}, xtick=data,
-      xlabel={round in which the last robot decided}, ylabel={runs}]
-      \addplot[fill=blue!40] coordinates {(2,10) (3,8) (4,1) (5,2) (6--10,0) (11--30,0)};
-    \end{axis}
-  \end{tikzpicture}
+  \includegraphics[width=0.66\textwidth]{fig1213/timeout_km.png}
 
-  \raggedright\small
+  \raggedright\footnotesize
   \begin{itemize}
-    \item 21 of 46 runs terminated, all by round 5. Upper fence $Q_3 + 1.5\,\mathrm{IQR} = 4.5$
-    \item With 30 rounds, the 5--5--0 runs \kw{never} ended: \textbf{0 of 900} robot decisions changed the proposal
-    \item The failures are real deadlocks, not a short timeout. We keep \textbf{10 rounds} (2$\times$ the observed maximum)
+    \item Kaplan--Meier, 46 runs; a run that hits the round limit is \textbf{censored} (red mark), not dropped
+    \item 21 runs terminated, all by round 5. With 95\% confidence, $\geq$\textbf{87\%} of terminating runs end by round 5 ($n=21$)
+    \item None of the 25 runs still going at round 6 terminated (22 up to round 10, 3 up to round 30)
+    \item \kw{Cannot claim} that 5--5--0 never ends: 0 of 3 runs at 30 rounds gives a 95\% upper bound of \textbf{71\%}
   \end{itemize}
 \end{frame}
 
@@ -176,16 +171,28 @@
 \begin{frame}{Results B1: Only the Enforced Rule Always Terminates}
   \centering
   \begin{tikzpicture}
-    \begin{axis}[wk, width=10cm, height=5.0cm, ymax=11.5, bar width=20pt,
-      symbolic x coords={No rule, Advisory, Coin, Enforced, 3-Majority (program)}, xtick=data,
-      ylabel={runs that terminated (of 10)}, x tick label style={font=\scriptsize, align=center, text width=2cm}]
-      \addplot[fill=blue!40] coordinates {(No rule,0) (Advisory,3) (Coin,5) (Enforced,10) (3-Majority (program),10)};
+    \begin{axis}[wk, width=10cm, height=5.0cm, ymax=122, bar width=20pt, nodes near coords={},
+      symbolic x coords={No rule, Advisory, Coin, Enforced, Maj}, xtick=data,
+      xticklabels={No rule, Advisory, Coin, Enforced, 3-Majority (program)},
+      ylabel={runs that terminated (\%)}, x tick label style={font=\scriptsize, align=center, text width=2cm},
+      error bars/y dir=both, error bars/y explicit, error bars/error bar style={thick, black}]
+      \addplot[fill=blue!40] coordinates {
+        (No rule,0) += (0,71) -= (0,0)
+        (Advisory,30) += (0,35) -= (0,23)
+        (Coin,50) += (0,31) -= (0,31)
+        (Enforced,100) += (0,0) -= (0,31)
+        (Maj,100)};
+      \node[font=\scriptsize, above] at (axis cs:No rule,71) {0/3};
+      \node[font=\scriptsize, above] at (axis cs:Advisory,65) {3/10};
+      \node[font=\scriptsize, above] at (axis cs:Coin,81) {5/10};
+      \node[font=\scriptsize, above] at (axis cs:Enforced,100) {10/10};
+      \node[font=\scriptsize, above] at (axis cs:Maj,100) {sim.};
     \end{axis}
   \end{tikzpicture}
 
-  \raggedright\small
-  5--5--0 start. ``No rule'': 0 of 3 runs (30 rounds). 3-Majority: 10\,000 simulated runs, 100\%.
-  Enforced vs.\ coin: $p=0.03$; enforced vs.\ advisory: $p=0.003$ (Fisher). Safety held in all 30 runs
+  \raggedright\footnotesize
+  5--5--0 start. Error bars: 95\% Clopper--Pearson intervals. With 10 runs the intervals are wide and overlap,
+  but enforced vs.\ coin ($p=0.03$) and enforced vs.\ advisory ($p=0.003$) differ (Fisher). Safety held in all 30 runs
 \end{frame}
 
 % =============================================================== 11
