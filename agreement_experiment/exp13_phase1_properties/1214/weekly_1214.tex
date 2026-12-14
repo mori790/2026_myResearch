@@ -45,72 +45,77 @@
     \hline
     Timeout is too short & \textbf{Exp.\ A}: completion times; up to 30 rounds & Runs end by round 5, or \textbf{never} \\
     \hline
-    Show related work and your position & Surveyed leaderless consensus and LLM agreement & No work studies \textbf{how ties are broken} \\
+    Show related work and your position & Read Anand et al.\ [1] (prompt-only vs.\ MSR filter) & Prompt-only fails; a \textbf{program filter} succeeds \\
     \hline
     Adapting consensus is the research & \textbf{Exp.\ B}: one tie rule, advisory vs.\ enforced & Written rule: 3--5 of 10 end; enforced: \textbf{10 of 10} \\
-    \hline
-    Intent and process matter & Compared logged reasons with behaviour & Robots say ``random'' but \textbf{do not act randomly} \\
-    \hline
-    Validity needs use cases & --- & Next week \\
     \hline
   \end{tabular}
 \end{frame}
 
 \section{Introduction}
-% =============================================================== 4
-\begin{frame}{Background: Without a Leader, Something Must Break Ties}
+% =============================================================== 3
+\begin{frame}{Background: Positioning This Work with Anand et al.\ [1]}
   \small
-  Paxos and Raft rely on a \textbf{leader}. Leaderless consensus breaks symmetric states with \kw{randomness}
+  Goal of this week's reading: find \textbf{where this work stands} in LLM agent consensus
 
   \medskip
   \centering
-  \renewcommand{\arraystretch}{1.25}
-  \begin{tabular}{>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{4.4cm}}
-    \toprule
-    Method & How a tie is broken & Result \\
-    \midrule
-    Ben-Or [1] & flip a coin & terminates with probability 1 \\
-    3-Majority dynamics [2] & sample 3 agents at random & time set by the largest initial group \\
-    Snowball / Avalanche [3] & sample $k$ agents at random & cost per agent independent of $n$ \\
-    \textbf{This work (LLM agents)} & \textbf{the LLM decides} & \textbf{?} \\
-    \bottomrule
+  \renewcommand{\arraystretch}{1.3}
+  \rowcolors{2}{white}{blue!6}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{4.9cm}|>{\raggedright\arraybackslash}p{4.6cm}}
+    \hline
+    \rowcolor{blue!20} & \textbf{Anand et al.\ [1]} & \textbf{This work} \\
+    \hline
+    Agents & 15 honest + $B$ Byzantine, no leader & 10 honest, no leader \\
+    \hline
+    Values & integers 0--50 (\textbf{ordered}) & A / B / C (\textbf{no order}) \\
+    \hline
+    Why agreement fails & Byzantine agents pull to extremes & ties freeze the agents \\
+    \hline
+    Program-side rule & MSR filter & tie rule: advisory / coin / enforced \\
+    \hline
+    Main result & prompt-only: 0--80\%; filter: $\approx$100\% & written: 3--5 of 10; enforced: 10 of 10 \\
+    \hline
   \end{tabular}
 
   \medskip
   \raggedright
-  Last week: with an even split (5--5), LLM agents \kw{froze}. Question: can an LLM replace the coin?
-  \refbox{[1] M. Ben-Or, ``Another Advantage of Free Choice: Completely Asynchronous Agreement Protocols,'' in Proc.\ ACM PODC, 1983.\par
-  [2] N. D'Archivio, ``Consensus Time in 3-Majority and 2-Choices Is Determined by the Maximum Initial Opinion Density,'' arXiv:2606.11778, 2026.\par
-  [3] Team Rocket et al., ``Scalable and Probabilistic Leaderless BFT Consensus through Metastability,'' arXiv:1906.08936, 2019.}
+  Shared: a rule in the prompt is not enough; \kw{a rule run by the program} makes agreement reliable.
+  More rounds do not help in either work
+  \refbox{[1] S. C. Anand et al., ``Resilient Consensus in Agentic AI,'' arXiv:2606.15024, 2026.}
 \end{frame}
 
-% =============================================================== 5
-\begin{frame}{Related Work: Where This Work Stands}
-  \footnotesize
+% =============================================================== 4
+\begin{frame}{MSR Filter in [1] and What It Suggests for This Work}
+  \small
+  \textbf{MSR filter} (with $f=B=2$): the program sorts the received values and \kw{removes the $f$ lowest and $f$ highest}, then the LLM sees only the rest
+
+  \smallskip
   \centering
-  \renewcommand{\arraystretch}{1.2}
-  \begin{tabular}{>{\raggedright\arraybackslash}p{4.0cm}ccccc}
-    \toprule
-    & Debate / vote [4] & Berdoz [5] & Anand [6] & Aegean [7] & \textbf{This work} \\
-    \midrule
-    Goal: agree, not find a correct answer & \no & \yes & \yes & \no & \yes \\
-    No leader & \yes & \yes & \yes & \no & \yes \\
-    Measures termination failures & \no & \yes & \yes & --- & \yes \\
-    Compares advisory vs.\ enforced rules & \no & \no & \yes & \no & \yes \\
-    Studies \textbf{how a tie is broken} & \no & \no & \no & \no & \yes \\
-    \bottomrule
-  \end{tabular}
+  \begin{tikzpicture}[v/.style={draw, minimum width=0.8cm, minimum height=0.6cm, font=\footnotesize},
+                      cut/.style={v, fill=red!15, text=red!60!black}]
+    \foreach \val/\k [count=\i] in {0/cut,3/cut,18/v,20/v,21/v,22/v,25/v,47/cut,50/cut}
+      \node[\k] (n\i) at (0.95*\i,0) {\val};
+    \foreach \i in {1,2,8,9} \draw[red!70!black, thick] (n\i.south west)--(n\i.north east);
+    \node[font=\scriptsize, below=0.05cm of n2, xshift=-0.45cm] {$f$ lowest};
+    \node[font=\scriptsize, below=0.05cm of n8, xshift=0.45cm] {$f$ highest};
+    \node[font=\scriptsize, below=0.05cm of n5] {the LLM sees only these};
+    \node[draw, rounded corners, font=\scriptsize, align=center, right=0.5cm of n9] (llm) {LLM picks\\next value};
+    \draw[arr] (n9.east)--(llm.west);
+  \end{tikzpicture}
 
   \medskip
   \raggedright
-  \begin{itemize}
-    \item Shared finding: the main failure is \kw{not terminating}, not a wrong value [5, 6]
-    \item Anand [6]: a prompt-only rule fails, a program filter succeeds; more rounds do not help
-  \end{itemize}
-  \refbox{[4] H. K. Choi et al., ``Debate or Vote: Which Yields Better Decisions in Multi-Agent Large Language Models?,'' in Proc.\ NeurIPS, 2025.\par
-  [5] M. Berdoz et al., ``Can AI Agents Agree?,'' arXiv:2603.01213, 2026.\par
-  [6] S. C. Anand et al., ``Resilient Consensus in Agentic AI,'' arXiv:2606.15024, 2026.\par
-  [7] C. Ruan et al., ``Reaching Agreement Among Reasoning LLM Agents,'' arXiv:2512.20184, 2025.}
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{9.3cm}}
+    \toprule
+    Hint for this work & Why \\
+    \midrule
+    Enforced works & In both works the program applies the rule and the LLM only proposes \\
+    Cannot reuse MSR as is & A/B/C have no lowest or highest value, so a \textbf{categorical} filter is needed \\
+    Filter the \textbf{input} & MSR changes what the LLM \textbf{sees}; my enforced changes what it \textbf{sends}. Next: show a tie-broken tally and let the LLM still decide \\
+    \bottomrule
+  \end{tabular}
 \end{frame}
 
 \section{Methods}
@@ -218,7 +223,7 @@
       \begin{itemize}\footnotesize
         \item An LLM \textbf{cannot replace the coin}: it claims randomness but acts the same way as the others
         \item A \textbf{partial} written rule is read as complete. Goal-directed gap filling stops, and a new deadlock appears just outside the rule (6--4)
-        \item Enforcing the rule restores termination, as with the program filter in [6]
+        \item Enforcing the rule restores termination, as with the MSR filter in [1]
       \end{itemize}
     \end{column}
     \begin{column}{0.48\textwidth}
@@ -231,7 +236,7 @@
       \end{itemize}
     \end{column}
   \end{columns}
-  \refbox{[6] S. C. Anand et al., ``Resilient Consensus in Agentic AI,'' arXiv:2606.15024, 2026.}
+  \refbox{[1] S. C. Anand et al., ``Resilient Consensus in Agentic AI,'' arXiv:2606.15024, 2026.}
 \end{frame}
 
 % =============================================================== 14
