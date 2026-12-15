@@ -10,7 +10,7 @@ import glob, json
 from collections import defaultdict
 from scipy.stats import beta
 
-DIRS = ["results_v2_n10/*base*.json", "results_split_n10/*.json", "results_timeout_T30/*.json"]
+DIRS = ["results_v2_n10/*base*.json", "results_split_n10/*.json", "results_timeout_T30/*.json", "results_timeout_T50/*.json"]
 
 
 def cp(k, n, a=0.05):
@@ -41,7 +41,7 @@ at_risk = len(runs)
 S = 1.0
 print("Kaplan-Meier: P(not yet terminated after round t), all splits pooled, n =", len(runs))
 km = []
-for t in range(1, 31):
+for t in range(1, max(t for _, t, _ in runs) + 1):
     d = sum(1 for _, tt, e in runs if e and tt == t)
     c = sum(1 for _, tt, e in runs if not e and tt == t)
     if d:
@@ -65,8 +65,14 @@ for k, (s, n, lim) in sorted(by.items()):
 succ = [t for _, t, e in runs if e]
 n = len(succ)
 print(f"\nTerminated runs: {n}, max round {max(succ)}; 95% confidence that >= {0.05 ** (1 / n):.1%} of terminating runs end by round {max(succ)}")
-t30 = [(k, e) for k, t, e in runs if t == 30 and not e]
-print(f"5-5-0 runs given 30 rounds: terminated 0/{len(t30)}; 95% upper bound on P(terminate within 30) = {cp(0, len(t30))[1]:.0%}")
+# Runs still going after round R that were followed to at least L rounds: did any terminate later?
+R = 5
+for L in (10, 30, 50):
+    alive = [(k, t, e) for k, t, e in runs if t > R and (e or t >= L)]
+    late = sum(1 for _, t, e in alive if e and t <= L)
+    if alive:
+        lo, hi = cp(late, len(alive))
+        print(f"Not terminated by round {R}, followed to round {L}: {late}/{len(alive)} terminated later; 95% CI [{lo:.0%}, {hi:.0%}]")
 
 # Kaplan-Meier plot
 import matplotlib
@@ -79,11 +85,13 @@ ax.step(xs, ys, where="post", color="#3b5ba5", lw=2)
 for k, t, e in runs:
     if not e:
         ax.plot(t, ys[t], "|", color="#c0392b", ms=12, mew=2)
-ax.axvspan(5.5, 30, color="#f2f2f2", zorder=0)
-ax.text(17.5, 0.75, "no run terminated after round 5\n(25 runs still running at round 6)", ha="center", fontsize=9)
-ax.set_xlim(0, 30.5); ax.set_ylim(0, 1.05)
+ax.axvspan(5.5, max(t for _, t, _ in runs), color="#f2f2f2", zorder=0)
+n6 = sum(1 for _, t, e in runs if t > 5)
+late = sum(1 for _, t, e in runs if e and t > 5)
+ax.text((5.5 + max(t for _, t, _ in runs)) / 2, 0.8, f"after round 5: {late} of {n6} runs terminated", ha="center", fontsize=9)
+ax.set_xlim(0, max(t for _, t, _ in runs) + 0.5); ax.set_ylim(0, 1.05)
 ax.set_xlabel("round"); ax.set_ylabel("runs not yet terminated")
-ax.set_xticks([0, 2, 3, 4, 5, 10, 20, 30])
+ax.set_xticks([0, 5, 10, 20, 30, 40, 50])
 ax.plot([], [], "|", color="#c0392b", ms=10, mew=2, label="round limit reached (censored)")
 ax.legend(loc="lower left", fontsize=8, frameon=False)
 for sp in ("top", "right"):
