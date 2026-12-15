@@ -6,3 +6,6 @@
 [seed 200] round 5: B10 | decided 10/10 | nobody changed (e.g. R1: I decided B in round 4 and the protocol forbids changing a decided opt)
 [seed 200] round 6: B10 | decided 10/10 | nobody changed (e.g. R1: I decided B in Round 4, and all nine other robots now propose B, so th)
 n=10 seed=200 rounds=6 initial=['C', 'C', 'C', 'B', 'B', 'C', 'C', 'B', 'B', 'B'] decided=['B', 'B', 'B', 'B', 'B', 'B', 'B', 'B', 'B', 'B'] (42s)
+[seed 201] start: B5 C5
+[seed 201] round 1: B5 C5 | decided 0/10 | R2 B->C (B and C are tied at 5 proposals each (including my own last B), so wit); R3 C->B (Tie at 5 for B and C (including my own last proposal C); coin is HEADS); R4 B->C (Counts were B=5 (including my own) and C=5 with no option at 7, so the); R5 C->B (No option reached 7; B and C tied at 5 each, and my HEADS coin selects)
+[seed 201] round 2: B3 C7 | decided 0/10 | R1 B->C (Counting the 9 received proposals plus my last proposal (B) gives B=5 ); R3 B->C (B and C are tied at 5 proposals each (including my last proposal of B)); R4 C->B (B and C are tied at 5 proposals each (no option reached 7), and my HEA); R6 B->C (Counting the 9 received proposals (B=4, C=5) plus my own last proposal); R8 C->B (B and C are tied at 5 proposals each (B: R1, R3, R5, R6, R10; C: R2, R); R10 B->C (B and C are tied at 5 each (including my own last proposal of B), so n)
