@@ -14,7 +14,7 @@ Pooled with all earlier base runs (76 runs, timeout_stats.py):
 - Runs still going after round 5: 45. Of these, 2 terminated later (rounds 9 and 27).
   - followed to round 10: 1/45 terminated (95% CI 0-12%)
   - followed to round 30: 2/23 (1-28%); followed to round 50: 2/20 (1-32%)
-- Per-round termination rate after round 5: 2 events in 1021 run-rounds = 0.2% per round (Poisson 95% upper bound 0.6%).
+- Per-round termination rate after round 5: 2 events in 1021 run-rounds = 0.2% per round (Poisson one-sided 95% upper bound 0.6%).
   This assumes rounds are independent, which is optimistic.
 - Both late terminations came from one robot switching after a long freeze (4-3-3: 6 frozen rounds; 4-4-2: 13 frozen rounds, then 12 more at 6-4).
   In the frozen 4-4-2 runs, 2 of 4000 decisions changed; in 5-5-0, 0 of 5000.
