@@ -1,0 +1,11 @@
+n=10 seed=300 rounds=50 initial=['B', 'B', 'B', 'A', 'A', 'A', 'A', 'B', 'A', 'B'] decided=[None, None, None, None, None, None, None, None, None, None] (466s)
+n=10 seed=301 rounds=50 initial=['A', 'C', 'C', 'A', 'A', 'A', 'C', 'A', 'C', 'C'] decided=[None, None, None, None, None, None, None, None, None, None] (359s)
+n=10 seed=302 rounds=50 initial=['A', 'B', 'A', 'B', 'A', 'B', 'B', 'A', 'A', 'B'] decided=[None, None, None, None, None, None, None, None, None, None] (351s)
+n=10 seed=303 rounds=50 initial=['B', 'B', 'C', 'C', 'C', 'C', 'C', 'B', 'B', 'B'] decided=[None, None, None, None, None, None, None, None, None, None] (340s)
+n=10 seed=304 rounds=50 initial=['B', 'C', 'B', 'C', 'B', 'B', 'B', 'C', 'C', 'C'] decided=[None, None, None, None, None, None, None, None, None, None] (378s)
+n=10 seed=305 rounds=50 initial=['B', 'C', 'C', 'C', 'B', 'B', 'B', 'C', 'B', 'C'] decided=[None, None, None, None, None, None, None, None, None, None] (374s)
+n=10 seed=306 rounds=50 initial=['C', 'A', 'C', 'C', 'A', 'A', 'A', 'A', 'C', 'C'] decided=[None, None, None, None, None, None, None, None, None, None] (356s)
+n=10 seed=307 rounds=50 initial=['A', 'B', 'B', 'B', 'A', 'A', 'A', 'B', 'B', 'A'] decided=[None, None, None, None, None, None, None, None, None, None] (325s)
+n=10 seed=308 rounds=50 initial=['B', 'C', 'B', 'B', 'B', 'B', 'C', 'C', 'C', 'C'] decided=[None, None, None, None, None, None, None, None, None, None] (358s)
+n=10 seed=309 rounds=50 initial=['C', 'B', 'B', 'B', 'B', 'B', 'C', 'C', 'C', 'C'] decided=[None, None, None, None, None, None, None, None, None, None] (305s)
+ALLDONE
