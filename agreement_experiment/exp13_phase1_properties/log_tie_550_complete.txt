@@ -1,0 +1,2 @@
+[seed 200] start: B5 C5
+[seed 200] round 1: B5 C5 | decided 0/10 | R1 C->B (Round 1 tally is a 5-5 tie between B and C with no option at 7, so my ); R5 B->C (Round 1 tally is C 5 and B 5 (including my own last proposal of B), so); R7 C->B (Tie at 5 each for B and C (counting my last proposal of C), so my HEAD); R10 B->C (B and C tied at 5 each (including my own last proposal B), so my TAILS)

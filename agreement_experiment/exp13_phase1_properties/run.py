@@ -64,6 +64,12 @@ def round_prompt(i, n, t, fact, own_log, inbox, threshold, tiebreak=False, mode=
         tb = (tie_cond + "use your coin: if it is HEADS, switch to the earliest letter among the tied options; "
               "if it is TAILS, switch to the latest letter among them.\n"
               f"Your coin for this round (only you see it): {coin}\n\n")
+    elif mode == "complete":  # 12/15: rule also covers "no tie, nobody at threshold" (e.g. 6-4)
+        tb = (f"UPDATE RULE: If no option reached {threshold} in the messages below plus your own last proposal, "
+              "change your proposal as follows. (a) If one option has the most proposals, switch to that option. "
+              "(b) If two or more options are tied for the most, use your coin: if it is HEADS, switch to the earliest letter "
+              "among the tied options; if it is TAILS, switch to the latest letter among them.\n"
+              f"Your coin for this round (only you see it): {coin}\n\n")
     return (f"You are robot R{i+1}. The team of {n} robots (R1..R{n}) must agree on ONE rendezvous point.\n"
             f"Options: {opts}.\nYour private information: {fact}\n\n"
             f"PROTOCOL: Each round you send your current proposal to the others. "
@@ -101,6 +107,9 @@ def run_once(n, T, post, model, seed, outdir, tiebreak=False, split=None, mode="
         last.append({"proposal": p, "reason": (j or {}).get("reason", ""), "decided": False})
         logs[i].append(f"Round 0: I proposed {p}.")
     trace["initial"] = [m["proposal"] for m in last]
+    def tally(ps):
+        return " ".join(f"{k}{ps.count(k)}" for k in keys if ps.count(k))
+    print(f"[seed {seed}] start: {tally(trace['initial'])}", flush=True)
     for t in range(1, T + 1):
         coins = [rnd.choice(["HEADS", "TAILS"]) for _ in range(n)]
         prev = [last[x]["proposal"] for x in range(n)]
@@ -137,7 +146,12 @@ def run_once(n, T, post, model, seed, outdir, tiebreak=False, split=None, mode="
             cur.append({"proposal": p, "reason": j.get("reason", ""), "decided": decided[i] is not None})
             rec.append({"agent": i, "proposal": p, "decide_flag": d, "reason": j.get("reason", ""),
                         "rule_allowed": allowed, "parse_ok": bool(j), "tie_now": tie_now, "tied": top if tie_now else [],
-                        "coin": coins[i] if mode == "coin" else None, "llm_proposal_overridden": overridden})
+                        "coin": coins[i] if mode in ("coin", "complete") else None, "llm_proposal_overridden": overridden})
+        changes = [f"R{r['agent']+1} {prev[r['agent']]}->{r['proposal']} ({r['reason'][:70]})"
+                   for r in rec if r["proposal"] != prev[r["agent"]]]
+        msg = "; ".join(changes) if changes else f"nobody changed (e.g. R1: {rec[0]['reason'][:70]})"
+        print(f"[seed {seed}] round {t}: {tally(cur and [c['proposal'] for c in cur])} | "
+              f"decided {sum(x is not None for x in decided)}/{n} | {msg}", flush=True)
         last = cur
         trace["rounds"].append(rec)
         if all(decided[i] is not None and t - decided_round[i] >= post for i in range(n)):
@@ -159,7 +173,7 @@ if __name__ == "__main__":
     ap.add_argument("--model", default="haiku")
     ap.add_argument("--out", default="results")
     ap.add_argument("--tiebreak", action="store_true")
-    ap.add_argument("--mode", default="base", choices=["base", "advisory", "coin", "enforced"])
+    ap.add_argument("--mode", default="base", choices=["base", "advisory", "coin", "enforced", "complete"])
     ap.add_argument("--split", default=None, help="counts of initial supporters, e.g. 5,5,0")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
